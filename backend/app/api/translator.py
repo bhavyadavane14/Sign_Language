@@ -7,7 +7,7 @@ Endpoints for sign language translation and model information.
 import logging
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, Any, List
 
 from app.ml.inference import get_inference_engine
 
@@ -16,8 +16,10 @@ router = APIRouter(tags=["translator"])
 
 
 class FrameRequest(BaseModel):
-    """Request body for single frame translation."""
-    frame: str  # Base64-encoded image
+    """Request body for single frame or landmark translation."""
+    frame: Optional[str] = None
+    image: Optional[str] = None
+    landmarks: Optional[Any] = None
     session_id: Optional[str] = None
 
 
@@ -27,19 +29,25 @@ class SessionResetRequest(BaseModel):
 
 
 @router.post("/translate/frame")
+@router.post("/translate/predict")
 async def translate_frame(request: FrameRequest):
     """
-    Translate a single camera frame.
+    Translate a single camera frame or landmark array.
     
-    Receives a base64-encoded image, runs the full inference pipeline,
-    and returns the prediction result.
+    Receives base64 image or pre-extracted landmarks, runs the trained
+    high-accuracy model pipeline, and returns prediction.
     """
     try:
-        if not request.frame:
-            raise HTTPException(status_code=400, detail="No frame data provided")
-
         engine = get_inference_engine()
-        result = engine.process_frame(request.frame)
+        if request.landmarks is not None and len(request.landmarks) > 0:
+            result = engine.process_landmarks(request.landmarks)
+            return result
+
+        raw_image = request.frame or request.image
+        if not raw_image:
+            raise HTTPException(status_code=400, detail="No frame, image, or landmarks provided")
+
+        result = engine.process_frame(raw_image)
         return result
 
     except HTTPException:

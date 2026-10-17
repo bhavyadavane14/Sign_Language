@@ -3,18 +3,33 @@ import { RecognitionResult } from '../types/translation';
 
 export const translatorService = {
   predictSign: async (base64Image: string): Promise<RecognitionResult> => {
-    // Fake prediction for UI mock
-    const classes = ['A', 'B', 'C', '1', '2'];
-    const randomClass = classes[Math.floor(Math.random() * classes.length)];
-    const randomConfidence = 0.5 + Math.random() * 0.49;
-    
-    return new Promise(resolve => {
-      setTimeout(() => {
-        resolve({ sign: randomClass, confidence: randomConfidence });
-      }, 500);
-    });
-    
-    // const response = await api.post<RecognitionResult>('/translate/predict', { image: base64Image });
-    // return response.data;
+    try {
+      const response = await api.post('/api/translate/predict', { frame: base64Image });
+      if (response.data && response.data.sign) {
+        return {
+          sign: response.data.sign,
+          confidence: response.data.confidence ?? 0.9,
+        };
+      }
+      return { sign: '', confidence: 0 };
+    } catch (err) {
+      console.warn('Backend translation failed, falling back:', err);
+      return { sign: '', confidence: 0 };
+    }
+  },
+
+  predictLandmarks: async (landmarks: any[]): Promise<RecognitionResult> => {
+    try {
+      const response = await api.post('/api/translate/predict', { landmarks });
+      if (response.data && response.data.sign) {
+        return {
+          sign: response.data.sign,
+          confidence: response.data.confidence ?? 0.9,
+        };
+      }
+      return { sign: '', confidence: 0 };
+    } catch (err) {
+      return { sign: '', confidence: 0 };
+    }
   }
 };

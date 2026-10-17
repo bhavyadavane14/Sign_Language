@@ -2,56 +2,75 @@
 SIGNX Preprocessing
 ====================
 Extracts hand landmarks from camera frames using MediaPipe.
+Computes 72-dimensional rotation-, translation-, and scale-invariant biomechanical features.
 
 Pipeline:
-1. Decode base64 image → OpenCV image
-2. Convert BGR → RGB
-3. Run MediaPipe Hands detection
-4. Extract 21 hand landmarks × 3 coordinates = 63 features
-5. Return as numpy array for model input
+1. Decode base64 image -> OpenCV BGR image
+2. Convert BGR -> RGB
+3. Run MediaPipe Hands detection (Tasks or Solutions)
+4. Extract 21 hand landmarks x 3 coordinates
+5. Apply invariant normalization & biomechanical metrics -> 72 features
 """
 
+import os
+import math
 import logging
-from typing import Optional
-
+from typing import Optional, Tuple
 import cv2
 import numpy as np
 import base64
 
 logger = logging.getLogger(__name__)
 
-# MediaPipe initialization (lazy to avoid import issues)
-_mp_hands = None
-_hands_detector = None
+# Detector singletons
+_detector_type = None
+_detector_instance = None
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+APP_DIR = os.path.dirname(SCRIPT_DIR)
+BACKEND_DIR = os.path.dirname(APP_DIR)
+TASK_MODEL_PATH = os.path.join(BACKEND_DIR, "model", "hand_landmarker.task")
 
 
-def _get_hands_detector():
-    """Lazy-initialize MediaPipe Hands to avoid import-time failures."""
-    global _mp_hands, _hands_detector
-    if _hands_detector is None:
+def _get_detector():
+    """Lazy-initialize MediaPipe detector with fallback."""
+    global _detector_type, _detector_instance
+    if _detector_instance is not None:
+        return _detector_type, _detector_instance
+
+    import mediapipe as mp
+
+    if os.path.exists(TASK_MODEL_PATH):
         try:
-            import mediapipe as mp
-            _mp_hands = mp.solutions.hands
-            _hands_detector = _mp_hands.Hands(
+            from mediapipe.tasks.python import vision
+            detector = vision.HandLandmarker.create_from_model_path(TASK_MODEL_PATH)
+            _detector_type = "tasks"
+            _detector_instance = detector
+            logger.info("Initialized MediaPipe Tasks HandLandmarker from .task model")
+            return _detector_type, _detector_instance
+        except Exception as e:
+            logger.warning(f"Could not init MediaPipe Tasks: {e}")
+
+    if hasattr(mp, "solutions") and hasattr(mp.solutions, "hands"):
+        try:
+            hands = mp.solutions.hands.Hands(
                 static_image_mode=True,
                 max_num_hands=1,
-                min_detection_confidence=0.5,
+                min_detection_confidence=0.45,
             )
-            logger.info("MediaPipe Hands initialized successfully")
-        except ImportError:
-            logger.error("MediaPipe is not installed. Install with: pip install mediapipe")
-            raise
-    return _hands_detector
+            _detector_type = "solutions"
+            _detector_instance = hands
+            logger.info("Initialized MediaPipe Solutions Hands")
+            return _detector_type, _detector_instance
+        except Exception as e:
+            logger.error(f"Could not init MediaPipe Solutions: {e}")
+
+    raise RuntimeError("No MediaPipe detector available.")
 
 
 def decode_base64_image(image_b64: str) -> Optional[np.ndarray]:
-    """
-    Decode a base64-encoded image string to an OpenCV image.
-    
-    Handles both raw base64 and data-URI format (data:image/...;base64,...).
-    """
+    """Decode a base64-encoded image string to an OpenCV BGR image."""
     try:
-        # Strip data URI prefix if present
         if "," in image_b64:
             image_b64 = image_b64.split(",", 1)[1]
 
@@ -64,56 +83,109 @@ def decode_base64_image(image_b64: str) -> Optional[np.ndarray]:
             return None
 
         return img
-
     except Exception as e:
         logger.error(f"Base64 decode error: {e}")
         return None
 
 
+def canonicalize_landmarks(coords: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Transforms 21x3 coordinates into canonical invariant pose:
+    1. Wrist relative (landmark 0 = [0, 0, 0])
+    2. Handedness mirroring
+    3. 2D rotation alignment (wrist to middle MCP straight UP)
+    4. Palm length scale normalization
+    5. 9 Invariant biomechanical features
+    """
+    pts = coords.copy()
+
+    # 1. Wrist-relative
+    wrist = pts[0].copy()
+    pts = pts - wrist
+
+    # 2. Handedness mirroring
+    if pts[17, 0] < pts[5, 0]:
+        pts[:, 0] = -pts[:, 0]
+
+    # 3. 2D rotation alignment
+    v_mid = pts[9, :2]
+    current_angle = math.atan2(v_mid[1], v_mid[0])
+    target_angle = -math.pi / 2.0
+    delta_theta = target_angle - current_angle
+    c, s = math.cos(delta_theta), math.sin(delta_theta)
+    R = np.array([[c, -s], [s, c]])
+    pts[:, :2] = pts[:, :2] @ R.T
+
+    # 4. Scale normalization
+    palm_len = float(np.linalg.norm(pts[9]))
+    if palm_len < 1e-4:
+        dists = np.linalg.norm(pts, axis=1)
+        palm_len = float(np.max(dists)) if np.max(dists) > 1e-4 else 1.0
+    pts = pts / palm_len
+
+    # 5. Biomechanical features
+    is_thumb_ext = 1.0 if (pts[4, 0] < pts[2, 0] - 0.15 or pts[4, 1] < pts[2, 1]) else 0.0
+    is_index_ext = 1.0 if pts[8, 1] < pts[6, 1] - 0.10 else 0.0
+    is_middle_ext = 1.0 if pts[12, 1] < pts[10, 1] - 0.10 else 0.0
+    is_ring_ext = 1.0 if pts[16, 1] < pts[14, 1] - 0.10 else 0.0
+    is_pinky_ext = 1.0 if pts[20, 1] < pts[18, 1] - 0.10 else 0.0
+    ext_count = is_thumb_ext + is_index_ext + is_middle_ext + is_ring_ext + is_pinky_ext
+
+    pinch_dist = float(np.linalg.norm(pts[4] - pts[8]))
+    spread_dist = float(np.linalg.norm(pts[8] - pts[20]))
+    d_8_12 = float(np.linalg.norm(pts[8] - pts[12]))
+    d_12_16 = float(np.linalg.norm(pts[12] - pts[16]))
+    d_16_20 = float(np.linalg.norm(pts[16] - pts[20]))
+    tightness = (d_8_12 + d_12_16 + d_16_20) / 3.0
+
+    geom = np.array([
+        is_thumb_ext, is_index_ext, is_middle_ext, is_ring_ext, is_pinky_ext,
+        ext_count, pinch_dist, spread_dist, tightness
+    ], dtype=np.float32)
+
+    return pts.flatten(), geom
+
+
+def extract_features_from_coords(coords_21x3: np.ndarray) -> np.ndarray:
+    """Combines canonical 63 coordinates and 9 biomechanical features into 72-vector."""
+    can_pts, geom = canonicalize_landmarks(coords_21x3)
+    return np.concatenate([can_pts, geom]).astype(np.float32)
+
+
 def extract_landmarks(image_b64: str) -> Optional[np.ndarray]:
     """
-    Extract hand landmarks from a base64-encoded image.
+    Extract 72-feature invariant biomechanical hand vector from a base64-encoded image.
     
-    Args:
-        image_b64: Base64-encoded camera frame
-        
     Returns:
-        NumPy array of shape (1, 63) with landmark coordinates,
-        or None if no hand is detected
+        NumPy array of shape (1, 72) with invariant features, or None if no hand detected.
     """
     try:
-        # Decode image
-        img = decode_base64_image(image_b64)
-        if img is None:
+        img_bgr = decode_base64_image(image_b64)
+        if img_bgr is None:
             return None
 
-        # Convert BGR to RGB for MediaPipe
-        img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+        det_type, detector = _get_detector()
+        landmarks_raw = None
 
-        # Run hand detection
-        detector = _get_hands_detector()
-        results = detector.process(img_rgb)
+        if det_type == "tasks":
+            import mediapipe as mp
+            mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=img_rgb)
+            res = detector.detect(mp_img)
+            if res.hand_landmarks and len(res.hand_landmarks) > 0:
+                landmarks_raw = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.hand_landmarks[0]])
+        else:
+            res = detector.process(img_rgb)
+            if res.multi_hand_landmarks and len(res.multi_hand_landmarks) > 0:
+                landmarks_raw = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.multi_hand_landmarks[0].landmark])
 
-        if not results.multi_hand_landmarks:
+        if landmarks_raw is None or len(landmarks_raw) != 21:
             return None
 
-        # Extract landmarks from the first detected hand
-        hand_landmarks = results.multi_hand_landmarks[0]
-        landmarks = []
+        # Compute 72 invariant features
+        features_72 = extract_features_from_coords(landmarks_raw)
+        return features_72.reshape(1, -1)
 
-        for landmark in hand_landmarks.landmark:
-            landmarks.extend([landmark.x, landmark.y, landmark.z])
-
-        # Should have 63 values (21 landmarks × 3 coordinates)
-        if len(landmarks) != 63:
-            logger.warning(f"Unexpected landmark count: {len(landmarks)} (expected 63)")
-            return None
-
-        return np.array([landmarks], dtype=np.float32)
-
-    except ImportError:
-        logger.error("MediaPipe not available for preprocessing")
-        return None
     except Exception as e:
         logger.error(f"Landmark extraction error: {e}")
         return None
@@ -122,13 +194,14 @@ def extract_landmarks(image_b64: str) -> Optional[np.ndarray]:
 def get_preprocessing_info() -> dict:
     """Return information about the preprocessing pipeline."""
     return {
-        "method": "MediaPipe Hands",
-        "features": 63,
+        "method": "MediaPipe Hands + Invariant Biomechanical Normalization",
+        "features": 72,
         "landmarks": 21,
         "coordinates_per_landmark": 3,
-        "coordinate_types": ["x (normalized)", "y (normalized)", "z (depth)"],
+        "biomechanical_features": 9,
+        "invariance": ["wrist-relative", "rotation-aligned", "palm-scaled", "handedness-mirrored"],
         "max_hands": 1,
-        "min_detection_confidence": 0.5,
+        "min_detection_confidence": 0.45,
         "input_format": "Base64-encoded image (JPEG/PNG)",
-        "output_format": "NumPy array of shape (1, 63)",
+        "output_format": "NumPy array of shape (1, 72)",
     }

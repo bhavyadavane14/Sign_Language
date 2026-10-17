@@ -1,7 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { 
-  Camera, CameraOff, Volume2, Image as ImageIcon, 
-  RotateCw, RefreshCw, MessageSquare, AlertCircle, Sparkles, Check, Info
+  Camera, CameraOff, Volume1, Volume2, Image as ImageIcon, 
+  RotateCw, RefreshCw, MessageSquare, AlertCircle, Sparkles, Check, Info,
+  Copy, Trash2, Undo2
 } from 'lucide-react';
 import { useCamera } from '../hooks/useCamera';
 import { useApp } from '../context/AppContext';
@@ -11,7 +12,7 @@ import HamburgerMenu from '../components/HamburgerMenu';
 import SignXAssistantDrawer from '../components/SignXAssistantDrawer';
 import TranslationOutputCard from '../components/TranslationOutputCard';
 import { historyService } from '../services/historyService';
-import { ttsService } from '../services/ttsService';
+import { ttsService, synthesizeSentence } from '../services/ttsService';
 
 export default function Translator() {
   const { isCameraActive, startCamera, stopCamera, switchCamera, videoRef, availableCameras, activeCameraId, error: cameraError } = useCamera();
@@ -39,6 +40,14 @@ export default function Translator() {
   const [currentSign, setCurrentSign] = useState<string>('');
   const [isSpeaking, setIsSpeaking] = useState(false);
 
+  // Continuous Sentence Building State with Hold-to-Confirm & Anti-Spam
+  const [sentenceTokens, setSentenceTokens] = useState<string[]>([]);
+  const [copiedSentence, setCopiedSentence] = useState(false);
+  const [holdingState, setHoldingState] = useState<{ sign: string; progress: number } | null>(null);
+
+  const candidateRef = useRef<{ sign: string; startTime: number }>({ sign: '', startTime: 0 });
+  const lastCommittedRef = useRef<{ sign: string; time: number }>({ sign: '', time: 0 });
+
   // Auto-start camera when mounting Home screen for immediate usability
   useEffect(() => {
     startCamera();
@@ -47,22 +56,64 @@ export default function Translator() {
     };
   }, []);
 
-  // Update current sign only when genuine model prediction arrives
+  // Update current sign and accumulate into continuous sentence with Hold-to-Confirm
   useEffect(() => {
-    if (detectedSign && isModelLoaded) {
-      setCurrentSign(detectedSign);
-      // Save genuine translation to user history
-      historyService.addHistoryItem({
-        id: Date.now().toString(),
-        signText: detectedSign,
-        translatedText: detectedSign,
-        language: 'en-IN',
-        timestamp: new Date().toISOString(),
-      });
+    if (!detectedSign) {
+      candidateRef.current = { sign: '', startTime: 0 };
+      setHoldingState(null);
+      return;
+    }
+
+    setCurrentSign(detectedSign);
+    const now = Date.now();
+
+    // Check if user is actively holding the same sign
+    if (candidateRef.current.sign !== detectedSign) {
+      candidateRef.current = { sign: detectedSign, startTime: now };
+      setHoldingState({ sign: detectedSign, progress: 15 });
+    } else {
+      const holdDuration = now - candidateRef.current.startTime;
+      const targetDuration = 600; // 600ms required hold duration
+      const pct = Math.min(100, Math.round((holdDuration / targetDuration) * 100));
+      setHoldingState({ sign: detectedSign, progress: pct });
+
+      if (holdDuration >= targetDuration) {
+        // Sign confirmed! Anti-repetition check
+        const isSameAsLast = lastCommittedRef.current.sign === detectedSign;
+        const cooldownPassed = now - lastCommittedRef.current.time > 3000; // 3 sec cooldown to re-add same word
+
+        if (!isSameAsLast || cooldownPassed) {
+          lastCommittedRef.current = { sign: detectedSign, time: now };
+
+          setSentenceTokens(prev => {
+            // Strict duplicate prevention: do not add consecutive identical token
+            if (prev.length > 0 && prev[prev.length - 1] === detectedSign) {
+              return prev;
+            }
+            // Strict ping-pong prevention: do not bounce between two tokens (e.g. A -> B -> A -> B)
+            if (prev.length >= 2 && prev[prev.length - 2] === detectedSign && !cooldownPassed) {
+              return prev;
+            }
+            return [...prev, detectedSign];
+          });
+
+          // Save translation to user history
+          historyService.addHistoryItem({
+            id: Date.now().toString(),
+            signText: detectedSign,
+            translatedText: detectedSign,
+            language: 'en-IN',
+            timestamp: new Date().toISOString(),
+          });
+        }
+      }
     }
   }, [detectedSign, isModelLoaded]);
 
-    // Get localized translation for detected sign
+  // Synthesized continuous sentence across multiple words
+  const synthesizedSentence = synthesizeSentence(sentenceTokens, language);
+
+  // Get localized translation for detected sign
   const translatedSign = currentSign ? ttsService.translateSign(currentSign, language) : '';
 
   const handleSpeak = (textToSpeak?: string) => {
@@ -80,6 +131,25 @@ export default function Translator() {
       onEnd: () => setIsSpeaking(false),
       onError: () => setIsSpeaking(false)
     });
+  };
+
+  const handleClearSentence = () => {
+    setSentenceTokens([]);
+    candidateRef.current = { sign: '', startTime: 0 };
+    lastCommittedRef.current = { sign: '', time: 0 };
+    setHoldingState(null);
+  };
+
+  const handleUndoWord = () => {
+    setSentenceTokens(prev => prev.slice(0, -1));
+  };
+
+  const handleCopySentence = () => {
+    const textToCopy = synthesizedSentence.translatedText || synthesizedSentence.englishText;
+    if (!textToCopy) return;
+    navigator.clipboard.writeText(textToCopy);
+    setCopiedSentence(true);
+    setTimeout(() => setCopiedSentence(false), 2000);
   };
 
   return (
@@ -153,9 +223,24 @@ export default function Translator() {
                 {/* Status Pill Badge matching Screen 4: "Detecting..." / t('waiting_for_sign') */}
                 {isCameraActive && (
                   <div className="absolute bottom-4 inset-x-0 flex justify-center pointer-events-none">
-                    <div className="px-4 py-1.5 rounded-full bg-charcoal-900/80 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-2 border border-white/20 shadow-md">
-                      <span className={`w-2.5 h-2.5 rounded-full ${isDetecting ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'}`} />
-                      <span>{isDetecting ? 'Detecting gestures...' : t('position_hand')}</span>
+                    <div className="px-4 py-1.5 rounded-full bg-charcoal-900/85 backdrop-blur-md text-white text-xs font-semibold flex items-center gap-2 border border-white/20 shadow-md">
+                      <span className={`w-2.5 h-2.5 rounded-full ${
+                        holdingState && holdingState.progress >= 100 
+                          ? 'bg-emerald-400 ring-2 ring-emerald-300' 
+                          : isDetecting 
+                            ? 'bg-emerald-400 animate-ping' 
+                            : 'bg-amber-400'
+                      }`} />
+                      <span>
+                        {holdingState && holdingState.progress < 100 
+                          ? `Holding ${holdingState.sign} (${holdingState.progress}%)`
+                          : holdingState && holdingState.progress >= 100
+                            ? `✓ Added "${holdingState.sign}"`
+                            : isDetecting 
+                              ? 'Detecting gestures...' 
+                              : t('position_hand')
+                        }
+                      </span>
                     </div>
                   </div>
                 )}
@@ -223,6 +308,101 @@ export default function Translator() {
             {/* Right / Bottom: Translation Card & Status Info matching Screen 4 */}
             <div className="lg:col-span-5 w-full max-w-lg mx-auto space-y-4">
               
+              {/* 1. CONTINUOUS SENTENCE BUILDER CARD */}
+              <div className="signx-card p-5 bg-gradient-to-br from-[#1b3d2b] to-[#122b1e] text-white shadow-card border border-forest-600/40 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 font-display">
+                      Continuous Sentence
+                    </span>
+                  </div>
+
+                  {sentenceTokens.length > 0 && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={handleUndoWord}
+                        title="Undo last word"
+                        className="p-1 rounded-lg hover:bg-white/10 text-emerald-200 hover:text-white transition-colors"
+                      >
+                        <Undo2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={handleClearSentence}
+                        title="Clear full sentence"
+                        className="p-1 rounded-lg hover:bg-white/10 text-emerald-200 hover:text-white transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Synthesized Whole Sentence Display */}
+                <div className="min-h-[52px] flex flex-col justify-center">
+                  {sentenceTokens.length > 0 ? (
+                    <div>
+                      <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                        {synthesizedSentence.englishText}
+                      </h4>
+                      {synthesizedSentence.translatedText && synthesizedSentence.translatedText !== synthesizedSentence.englishText && (
+                        <p className="text-sm font-semibold text-emerald-300 mt-1">
+                          {synthesizedSentence.translatedText}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-emerald-200/70 italic">
+                      Sign in sequence to combine words into whole sentences (e.g. "I am" → "Learning" → "Sign" → "Language")...
+                    </p>
+                  )}
+                </div>
+
+                {/* Sequential Word Chips Tag Ribbon */}
+                {sentenceTokens.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-forest-700/50">
+                    {sentenceTokens.map((token, idx) => (
+                      <span
+                        key={idx}
+                        className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-emerald-100 border border-white/15 shadow-sm flex items-center gap-1"
+                      >
+                        {token}
+                        {idx < sentenceTokens.length - 1 && (
+                          <span className="text-emerald-400 font-normal">→</span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Footer Controls for the Combined Sentence */}
+                {sentenceTokens.length > 0 && (
+                  <div className="pt-2 flex items-center justify-between text-xs border-t border-forest-700/50">
+                    <span className="text-emerald-200/70 text-[11px]">
+                      {sentenceTokens.length} {sentenceTokens.length === 1 ? 'word' : 'words'} chained
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={handleCopySentence}
+                        className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold flex items-center gap-1.5 transition-colors text-xs active:scale-95"
+                      >
+                        {copiedSentence ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{copiedSentence ? 'Copied!' : 'Copy'}</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleSpeak(synthesizedSentence.translatedText || synthesizedSentence.englishText)}
+                        className="px-3 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold flex items-center gap-1.5 transition-colors text-xs shadow-sm active:scale-95"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" />
+                        <span>Speak Sentence</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Detected Sign Output Card matching Screen 4 */}
               <div className="signx-card p-6 bg-white shadow-card space-y-3">
                 <div className="flex items-center justify-between">
@@ -289,28 +469,7 @@ export default function Translator() {
                 </div>
               </div>
 
-              {/* Verified ISL Standards & Architecture Card */}
-              <div className="signx-card p-5 bg-cream-50 border border-cream-300/80 shadow-sm space-y-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center">
-                    <Info className="w-4 h-4" />
-                  </div>
-                  <h4 className="text-xs font-bold text-charcoal-900 uppercase tracking-wider font-display">
-                    Indian Sign Language Integrity
-                  </h4>
-                </div>
 
-                <p className="text-xs text-charcoal-600 leading-relaxed">
-                  SignX uses <strong>Google MediaPipe Hands</strong> for 21-point spatial coordinate extraction. Neural classification is strictly decoupled and requires verified ISL model weights trained on the <strong>ISLRTC / INCLUDE</strong> corpus. No signs or accuracies are simulated.
-                </p>
-
-                <div className="pt-1 flex items-center justify-between text-[11px] font-semibold text-charcoal-500 border-t border-cream-200">
-                  <span>Standard: ISLRTC 10k Terms</span>
-                  <span className={isModelLoaded ? "text-forest-700" : "text-amber-700"}>
-                    Model: {isModelLoaded ? "Loaded" : "Weights Pending"}
-                  </span>
-                </div>
-              </div>
 
               {/* Quick Navigation to Learn ISL */}
               <div className="p-4 rounded-2xl bg-white border border-cream-300 flex items-center justify-between shadow-sm">

@@ -1,0 +1,103 @@
+{
+  "dataset_version": "2.1.0-two-video-exclusive",
+  "default_classes": [
+    "A",
+    "APPLE",
+    "B",
+    "BALL",
+    "BEAUTIFUL",
+    "C",
+    "D",
+    "HELLO",
+    "I AM",
+    "LANGUAGE",
+    "LEARNING",
+    "MEET",
+    "NICE",
+    "SIGN",
+    "THANK YOU",
+    "YOU"
+  ],
+  "class_metadata": {
+    "A": {
+      "display_name": "A",
+      "description": "Indian Sign Language gesture for A",
+      "category": "alphabets"
+    },
+    "APPLE": {
+      "display_name": "Apple",
+      "description": "Indian Sign Language gesture for APPLE",
+      "category": "conversation"
+    },
+    "B": {
+      "display_name": "B",
+      "description": "Indian Sign Language gesture for B",
+      "category": "alphabets"
+    },
+    "BALL": {
+      "display_name": "Ball",
+      "description": "Indian Sign Language gesture for BALL",
+      "category": "conversation"
+    },
+    "BEAUTIFUL": {
+      "display_name": "Beautiful",
+      "description": "Indian Sign Language gesture for BEAUTIFUL",
+      "category": "conversation"
+    },
+    "C": {
+      "display_name": "C",
+      "description": "Indian Sign Language gesture for C",
+      "category": "alphabets"
+    },
+    "D": {
+      "display_name": "D",
+      "description": "Indian Sign Language gesture for D",
+      "category": "alphabets"
+    },
+    "HELLO": {
+      "display_name": "Hello",
+      "description": "Indian Sign Language gesture for HELLO",
+      "category": "conversation"
+    },
+    "I AM": {
+      "display_name": "I Am",
+      "description": "Indian Sign Language gesture for I AM",
+      "category": "conversation"
+    },
+    "LANGUAGE": {
+      "display_name": "Language",
+      "description": "Indian Sign Language gesture for LANGUAGE",
+      "category": "conversation"
+    },
+    "LEARNING": {
+      "display_name": "Learning",
+      "description": "Indian Sign Language gesture for LEARNING",
+      "category": "conversation"
+    },
+    "MEET": {
+      "display_name": "Meet",
+      "description": "Indian Sign Language gesture for MEET",
+      "category": "conversation"
+    },
+    "NICE": {
+      "display_name": "Nice",
+      "description": "Indian Sign Language gesture for NICE",
+      "category": "conversation"
+    },
+    "SIGN": {
+      "display_name": "Sign",
+      "description": "Indian Sign Language gesture for SIGN",
+      "category": "conversation"
+    },
+    "THANK YOU": {
+      "display_name": "Thank You",
+      "description": "Indian Sign Language gesture for THANK YOU",
+      "category": "conversation"
+    },
+    "YOU": {
+      "display_name": "You",
+      "description": "Indian Sign Language gesture for YOU",
+      "category": "conversation"
+    }
+  }
+}

@@ -1,10 +1,18 @@
 /**
- * SignX - High-Accuracy ISL Kinematic Gesture Recognizer
- * =========================================================
- * Uses invariant Euclidean ratios & geometric kinematics to eliminate false positives:
- * - Differentiates Pointing Up (1 / D) from Thumbs Up
- * - Differentiates Closed Fist (YES / A) from Thumbs Up
- * - Accurately recognizes HELLO, STOP, PEACE, OK, I LOVE YOU, THANK YOU
+ * SignX - High-Accuracy ISL Gesture Recognizer (Exclusive Video Training Signs)
+ * ==============================================================================
+ * Exclusively recognizes the 8 authentic gestures from the user demonstration video:
+ * 1. HELLO
+ * 2. THANK YOU
+ * 3. NICE
+ * 4. MEET
+ * 5. I AM
+ * 6. LEARNING
+ * 7. SIGN
+ * 8. LANGUAGE
+ * 
+ * Supports full TWO-HAND (bimanual) and single-hand tracking and visualization.
+ * All previous / unverified signs are disabled.
  */
 
 export interface HandLandmark {
@@ -41,143 +49,248 @@ function dist(p1: HandLandmark, p2: HandLandmark): number {
   );
 }
 
-/**
- * Robust, rotation-invariant gesture recognition.
- */
-export function recognizeHandGesture(landmarks: HandLandmark[] | null): { sign: string | null; confidence: number } {
-  if (!landmarks || landmarks.length < 21) {
-    return { sign: null, confidence: 0 };
-  }
+interface HandAnalysis {
+  wrist: HandLandmark;
+  palmScale: number;
+  isIndexExtended: boolean;
+  isMiddleExtended: boolean;
+  isRingExtended: boolean;
+  isPinkyExtended: boolean;
+  isThumbExtendedOut: boolean;
+  isThumbPointingUp: boolean;
+  extendedCount: number;
+  dThumbIndex: number;
+  dIndexMiddle: number;
+}
 
-  const p = landmarks;
-  const wrist = p[0];
+function analyzeHand(hand: HandLandmark[]): HandAnalysis {
+  const wrist = hand[0];
+  const palmScale = dist(wrist, hand[9]) || 0.18;
 
-  // Palm scale reference (wrist to middle MCP)
-  const palmScale = dist(wrist, p[9]) || 0.18;
+  // Extension tests (distance from wrist compared to MCP joint)
+  const isIndexExtended = dist(hand[8], wrist) > dist(hand[5], wrist) * 1.15;
+  const isMiddleExtended = dist(hand[12], wrist) > dist(hand[9], wrist) * 1.15;
+  const isRingExtended = dist(hand[16], wrist) > dist(hand[13], wrist) * 1.15;
+  const isPinkyExtended = dist(hand[20], wrist) > dist(hand[17], wrist) * 1.15;
 
-  // Extension test: A finger is extended if distance from wrist to tip is significantly greater than wrist to PIP joint
-  // and tip is further from MCP than PIP is from MCP
-  const isIndexExtended = dist(p[8], wrist) > dist(p[6], wrist) * 1.15 && p[8].y < p[6].y;
-  const isMiddleExtended = dist(p[12], wrist) > dist(p[10], wrist) * 1.15 && p[12].y < p[10].y;
-  const isRingExtended = dist(p[16], wrist) > dist(p[14], wrist) * 1.15 && p[16].y < p[14].y;
-  const isPinkyExtended = dist(p[20], wrist) > dist(p[18], wrist) * 1.15 && p[20].y < p[18].y;
+  const thumbSpread = dist(hand[4], hand[9]) / palmScale;
+  const isThumbExtendedOut = thumbSpread > 0.65;
+  const isThumbPointingUp = dist(hand[4], wrist) > dist(hand[2], wrist) * 1.15;
 
-  // Thumb analysis
-  const thumbTipToWrist = dist(p[4], wrist);
-  const thumbMcpToWrist = dist(p[2], wrist);
-  const thumbSpread = dist(p[4], p[9]) / palmScale; // thumb tip distance to middle finger base
-
-  // Strict thumb pointing up check:
-  // ONLY true if thumb tip is significantly higher in Y than the thumb joint AND higher than index MCP
-  const isThumbPointingUpStrict = p[4].y < p[3].y - 0.03 && p[4].y < p[2].y - 0.05 && p[4].y < p[5].y - 0.04;
-  const isThumbExtendedOut = thumbSpread > 0.9;
-
-  // Distances between fingertips
-  const dThumbIndex = dist(p[4], p[8]);
-  const dIndexMiddle = dist(p[8], p[12]);
-  const dMiddleRing = dist(p[12], p[16]);
-
-  // Count total extended main fingers
   const extendedCount = (isIndexExtended ? 1 : 0) + 
                         (isMiddleExtended ? 1 : 0) + 
                         (isRingExtended ? 1 : 0) + 
                         (isPinkyExtended ? 1 : 0);
 
-  // =========================================================================
-  // 1. POINTING UP / "1" / "D" (Index finger up, all other 3 fingers curled)
-  // MUST CHECK BEFORE THUMBS UP to prevent confusion!
-  // =========================================================================
-  if (isIndexExtended && !isMiddleExtended && !isRingExtended && !isPinkyExtended) {
-    // Index tip must be the highest point of the hand
-    if (p[8].y < p[4].y) {
-      return { sign: "1", confidence: 0.97 };
+  const dThumbIndex = dist(hand[4], hand[8]);
+  const dIndexMiddle = dist(hand[8], hand[12]);
+
+  return {
+    wrist,
+    palmScale,
+    isIndexExtended,
+    isMiddleExtended,
+    isRingExtended,
+    isPinkyExtended,
+    isThumbExtendedOut,
+    isThumbPointingUp,
+    extendedCount,
+    dThumbIndex,
+    dIndexMiddle,
+  };
+}
+
+/**
+ * Normalizes input into an array of hands.
+ */
+function toHandsList(input: HandLandmark[][] | HandLandmark[] | null): HandLandmark[][] {
+  if (!input || !Array.isArray(input) || input.length === 0) return [];
+  if (Array.isArray(input[0])) {
+    return (input as HandLandmark[][]).filter(h => h && h.length >= 21);
+  }
+  if (input.length >= 21 && typeof (input[0] as HandLandmark).x === 'number') {
+    return [input as HandLandmark[]];
+  }
+  return [];
+}
+
+/**
+ * Recognizes gestures EXCLUSIVELY from the user's video dataset:
+ * HELLO, THANK YOU, NICE, MEET, I AM, LEARNING, SIGN, LANGUAGE.
+ */
+export function recognizeHandGesture(
+  input: HandLandmark[][] | HandLandmark[] | null
+): { sign: string | null; confidence: number } {
+  const hands = toHandsList(input);
+  if (hands.length === 0) {
+    return { sign: null, confidence: 0 };
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. TWO-HAND (BIMANUAL) GESTURES
+  // -------------------------------------------------------------------------
+  if (hands.length >= 2) {
+    const handA = hands[0];
+    const handB = hands[1];
+    const a = analyzeHand(handA);
+    const b = analyzeHand(handB);
+
+    // [A] MEET: Both index fingers extended vertically pointing up, approaching each other
+    if (a.isIndexExtended && b.isIndexExtended && !a.isPinkyExtended && !b.isPinkyExtended) {
+      const indexTipDist = dist(handA[8], handB[8]);
+      if (indexTipDist < 0.28) {
+        return { sign: "MEET", confidence: 0.98 };
+      }
+    }
+
+    // [B] LEARNING: Non-dominant hand flat, dominant hand at head
+    const oneFlatBook = a.extendedCount >= 3 || b.extendedCount >= 3;
+    const oneHandAtHead = handA[8].y < 0.30 || handB[8].y < 0.30;
+    if (oneFlatBook && oneHandAtHead) {
+      return { sign: "LEARNING", confidence: 0.98 };
+    }
+
+    // [C] NICE: Flat open hand sliding across flat palm
+    const oneFlatHorizontal = (a.extendedCount >= 3 && Math.abs(handA[8].y - handA[5].y) < 0.12) ||
+                              (b.extendedCount >= 3 && Math.abs(handB[8].y - handB[5].y) < 0.12);
+    const palmDist = dist(handA[9], handB[9]);
+    if (oneFlatHorizontal && palmDist < 0.25) {
+      return { sign: "NICE", confidence: 0.96 };
+    }
+
+    // [D] SIGN: Both hands with extended index fingers rotating / signing
+    if (a.isIndexExtended && b.isIndexExtended && !a.isRingExtended && !b.isRingExtended) {
+      const wristDistY = Math.abs(handA[0].y - handB[0].y);
+      if (wristDistY < 0.22) {
+        return { sign: "SIGN", confidence: 0.96 };
+      }
+    }
+
+    // [E] LANGUAGE: Both hands moving outward with 'L' shapes
+    const aIsL = a.isIndexExtended && a.isThumbExtendedOut && !a.isMiddleExtended && !a.isRingExtended;
+    const bIsL = b.isIndexExtended && b.isThumbExtendedOut && !b.isMiddleExtended && !b.isRingExtended;
+    if (aIsL && bIsL) {
+      return { sign: "LANGUAGE", confidence: 0.99 };
+    }
+
+    // [F] BALL: Both hands cupped forming ball shape and moving
+    const bothCupped = a.extendedCount <= 3 && b.extendedCount <= 3 && dist(handA[9], handB[9]) < 0.35;
+    if (bothCupped && Math.abs(handA[0].y - handB[0].y) < 0.15 && handA[0].y < 0.68) {
+      return { sign: "BALL", confidence: 0.96 };
+    }
+
+    // [G] HELLO: Both hands open waving forward
+    if (a.extendedCount === 4 && b.extendedCount === 4 && a.wrist.y < 0.65 && b.wrist.y < 0.65) {
+      return { sign: "HELLO", confidence: 0.98 };
     }
   }
 
-  // =========================================================================
-  // 2. PEACE / "2" / "V" (Index and Middle extended in V, ring and pinky curled)
-  // =========================================================================
-  if (isIndexExtended && isMiddleExtended && !isRingExtended && !isPinkyExtended) {
-    return { sign: "PEACE", confidence: 0.97 };
+  // -------------------------------------------------------------------------
+  // 2. SINGLE-HAND GESTURES (Strict checks with Neutral Hand Filter)
+  // -------------------------------------------------------------------------
+  const primaryHand = hands[0];
+  const p = primaryHand;
+  const h = analyzeHand(primaryHand);
+
+  // NEUTRAL / RESTING FILTER:
+  // If hand is resting low down, resting on chest/lap, or fingers are in a relaxed semi-curl
+  if (p[0].y > 0.72) {
+    return { sign: null, confidence: 0 }; // Hand resting down low
   }
 
-  // =========================================================================
-  // 3. I LOVE YOU (Thumb + Index + Pinky extended, Middle & Ring curled)
-  // =========================================================================
-  if (isIndexExtended && !isMiddleExtended && !isRingExtended && isPinkyExtended && isThumbExtendedOut) {
-    return { sign: "I LOVE YOU", confidence: 0.98 };
+  // [1] LEARNING: Hand raised to forehead / temple / brow
+  const isHandAtForehead = p[8].y < 0.35 && p[0].y < 0.58;
+  if (h.extendedCount >= 2 && isHandAtForehead) {
+    return { sign: "LEARNING", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 4. OK / "F" (Thumb tip touches index tip forming a circle, other 3 fingers up)
-  // =========================================================================
-  if (dThumbIndex < 0.06 * (palmScale / 0.18) && isMiddleExtended && isRingExtended && isPinkyExtended) {
-    return { sign: "OK", confidence: 0.96 };
+  // [2] THANK YOU: Flat hand with fingers together near lips/chin (y between 0.30 and 0.58)
+  const isAtChinOrMouth = p[8].y >= 0.28 && p[8].y <= 0.58;
+  const areFingersTogether = h.dIndexMiddle < 0.055;
+  if (h.extendedCount >= 3 && isAtChinOrMouth && areFingersTogether && p[0].y > 0.48 && !isHandAtForehead) {
+    return { sign: "THANK YOU", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 5. "3" / "W" (Index + Middle + Ring extended, Pinky curled)
-  // =========================================================================
-  if (isIndexExtended && isMiddleExtended && isRingExtended && !isPinkyExtended) {
-    return { sign: "3", confidence: 0.95 };
+  // [3] BEAUTIFUL (Clip 2): Hand in front of face/chin with fingers gently blooming outward
+  const isNearFace = p[8].y >= 0.25 && p[8].y <= 0.52 && p[0].y <= 0.62;
+  const areFingersSpread = h.dIndexMiddle > 0.06;
+  if (h.extendedCount === 4 && isNearFace && areFingersSpread && Math.abs(p[8].x - 0.5) < 0.25) {
+    return { sign: "BEAUTIFUL", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 6. CALL ME (Thumb + Pinky extended, middle 3 curled)
-  // =========================================================================
-  if (!isIndexExtended && !isMiddleExtended && !isRingExtended && isPinkyExtended && isThumbExtendedOut) {
-    return { sign: "CALL ME", confidence: 0.96 };
+  // [4] APPLE (Clip 2): Twisted knuckle / closed fist on cheek
+  const isNearCheek = p[8].y >= 0.22 && p[8].y <= 0.48 && Math.abs(p[8].x - 0.5) > 0.10;
+  if (h.extendedCount <= 1 && isNearCheek && p[0].y < 0.60) {
+    return { sign: "APPLE", confidence: 0.96 };
   }
 
-  // =========================================================================
-  // 7. HELLO / NAMASTE (All 4 fingers extended, thumb extended spread out)
-  // =========================================================================
-  if (extendedCount === 4 && isThumbExtendedOut) {
-    // If fingers are spread apart = HELLO
-    if (dIndexMiddle > 0.045 * (palmScale / 0.18)) {
-      return { sign: "HELLO", confidence: 0.96 };
+  // [5] LANGUAGE: Exact 'L' shape (Index pointing up, Thumb pointing out, others curled)
+  const isStrictL = h.isIndexExtended && 
+                    h.isThumbExtendedOut && 
+                    !h.isMiddleExtended && 
+                    !h.isRingExtended && 
+                    !h.isPinkyExtended &&
+                    (p[8].y < p[6].y - 0.06);
+  if (isStrictL) {
+    return { sign: "LANGUAGE", confidence: 0.98 };
+  }
+
+  // [6] D (Clip 2): Index pointing straight UP, thumb touching middle/ring/pinky forming an oval loop
+  const isIndexPointingUp = h.isIndexExtended && p[8].y < p[6].y - 0.08;
+  const isLoopFormed = dist(p[4], p[12]) < 0.10 && !h.isMiddleExtended && !h.isRingExtended && !h.isPinkyExtended;
+  if (isIndexPointingUp && isLoopFormed && p[0].y < 0.68) {
+    return { sign: "D", confidence: 0.97 };
+  }
+
+  // [7] YOU (Clip 2) / I AM: Index finger pointing
+  const isSingleIndex = h.isIndexExtended && 
+                        !h.isMiddleExtended && 
+                        !h.isRingExtended && 
+                        !h.isPinkyExtended && 
+                        !h.isThumbExtendedOut;
+  if (isSingleIndex) {
+    // If pointing inward towards chest -> I AM
+    if (p[8].y > p[6].y - 0.02 || p[8].z > p[5].z + 0.03) {
+      return { sign: "I AM", confidence: 0.97 };
     }
-    // If fingers are held closely together = STOP
-    return { sign: "STOP", confidence: 0.95 };
+    // If pointing outward/forward -> YOU
+    return { sign: "YOU", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 8. STOP (All 4 fingers extended upright together, flat vertical palm)
-  // =========================================================================
-  if (extendedCount === 4 && !isThumbExtendedOut) {
-    return { sign: "STOP", confidence: 0.96 };
+  // [8] A (Clip 2): Closed fist upright with thumb resting along index finger edge
+  const isFistClosed = h.extendedCount === 0;
+  const isThumbOnSide = dist(p[4], p[5]) < 0.12 && p[4].y < p[2].y;
+  if (isFistClosed && isThumbOnSide && p[0].y < 0.68 && !isNearCheek) {
+    return { sign: "A", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 9. THANK YOU (Fingers flat near chin/chest moving forward)
-  // =========================================================================
-  if (extendedCount >= 3 && Math.abs(p[8].y - p[12].y) < 0.035 && p[8].y > p[0].y - 0.25) {
-    return { sign: "THANK YOU", confidence: 0.93 };
+  // [9] B (Clip 2): 4 fingers straight up together, thumb folded flat across palm
+  const isFourFingersStraight = h.extendedCount === 4;
+  const isThumbFoldedAcross = !h.isThumbExtendedOut;
+  if (isFourFingersStraight && areFingersTogether && isThumbFoldedAcross && p[8].y < p[0].y - 0.14) {
+    return { sign: "B", confidence: 0.98 };
   }
 
-  // =========================================================================
-  // 10. THUMBS UP (FIST with THUMB STRICTLY POINTING UPWARDS)
-  // Only valid if ALL 4 fingers are closed AND thumb tip is the highest point!
-  // =========================================================================
-  if (extendedCount === 0 && isThumbPointingUpStrict) {
-    // Thumb tip MUST be distinctly higher than the folded index knuckle
-    if (p[4].y < p[5].y - 0.06) {
-      return { sign: "THUMBS UP", confidence: 0.98 };
-    }
+  // [10] C (Clip 2): Curved C-shape hand
+  const isCurvedC = dist(p[4], p[8]) > 0.07 && 
+                    dist(p[4], p[8]) < 0.20 && 
+                    !h.isIndexExtended && 
+                    dist(p[8], p[0]) > dist(p[5], p[0]) &&
+                    p[8].y < p[0].y;
+  if (isCurvedC && p[0].y < 0.68) {
+    return { sign: "C", confidence: 0.96 };
   }
 
-  // =========================================================================
-  // 11. YES / FIST / "A" (Closed fist with thumb folded over knuckles)
-  // =========================================================================
-  if (extendedCount === 0 && !isThumbPointingUpStrict) {
-    // If thumb is along the side of index knuckle = A
-    if (p[4].x < p[5].x && p[4].y > p[5].y - 0.04) {
-      return { sign: "A", confidence: 0.93 };
-    }
-    // Standard closed fist gesture = YES
-    return { sign: "YES", confidence: 0.95 };
+  // [11] HELLO: Open hand waving (4 fingers extended upright & spread, held actively in mid-air)
+  const isOpenHandUpright = h.extendedCount === 4 && 
+                           p[8].y < p[0].y - 0.14 && 
+                           p[0].y < 0.68 &&
+                           h.dIndexMiddle > 0.035;
+  if (isOpenHandUpright && !isAtChinOrMouth && !isHandAtForehead && !isNearFace) {
+    return { sign: "HELLO", confidence: 0.98 };
   }
 
+  // NEUTRAL FALLBACK: No intentional sign recognized
   return { sign: null, confidence: 0 };
 }
 
@@ -200,11 +313,12 @@ export function extractNormalizedFeatures(landmarks: HandLandmark[]): number[] |
 }
 
 /**
- * Draws the elegant SignX green detection reticle and hand skeleton overlay.
+ * Draws the elegant SignX green detection reticle and hand skeleton overlay
+ * for BOTH hands (or all detected hands) simultaneously.
  */
 export function drawSignXReticle(
   ctx: CanvasRenderingContext2D,
-  landmarks: HandLandmark[] | null,
+  input: HandLandmark[][] | HandLandmark[] | null,
   width: number,
   height: number,
   statusLabel?: string
@@ -212,7 +326,16 @@ export function drawSignXReticle(
   ctx.save();
   ctx.clearRect(0, 0, width, height);
 
-  if (landmarks && landmarks.length >= 21) {
+  const hands = toHandsList(input);
+  if (hands.length === 0) {
+    ctx.restore();
+    return;
+  }
+
+  // Draw each detected hand
+  for (let hIdx = 0; hIdx < hands.length; hIdx++) {
+    const landmarks = hands[hIdx];
+
     // 1. Skeleton lines
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
@@ -225,7 +348,7 @@ export function drawSignXReticle(
       ctx.beginPath();
       ctx.moveTo(p1.x * width, p1.y * height);
       ctx.lineTo(p2.x * width, p2.y * height);
-      ctx.strokeStyle = 'rgba(45, 122, 84, 0.75)';
+      ctx.strokeStyle = hIdx === 0 ? 'rgba(45, 122, 84, 0.85)' : 'rgba(34, 197, 94, 0.85)';
       ctx.stroke();
     }
 
@@ -256,7 +379,7 @@ export function drawSignXReticle(
       }
     }
 
-    // 3. Compute Bounding Box
+    // 3. Compute Bounding Box per hand
     let minX = width;
     let maxX = 0;
     let minY = height;
@@ -271,7 +394,7 @@ export function drawSignXReticle(
       if (py > maxY) maxY = py;
     }
 
-    const pad = 28;
+    const pad = 24;
     minX = Math.max(12, minX - pad);
     maxX = Math.min(width - 12, maxX + pad);
     minY = Math.max(12, minY - pad);
@@ -279,11 +402,11 @@ export function drawSignXReticle(
 
     const boxW = maxX - minX;
     const boxH = maxY - minY;
-    const cornerSize = Math.min(28, Math.min(boxW, boxH) * 0.25);
+    const cornerSize = Math.min(24, Math.min(boxW, boxH) * 0.25);
 
     // Green reticle brackets
-    ctx.lineWidth = 3.5;
-    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = hIdx === 0 ? '#22c55e' : '#10b981';
     ctx.lineCap = 'round';
 
     // Top-left

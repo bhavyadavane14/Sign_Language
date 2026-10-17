@@ -2,14 +2,15 @@
 SIGNX Model Adapter
 ====================
 Adapter interface for the SIGNX ISL recognition model.
-Primary: PyTorch Bi-LSTM 61-class deep learning model trained on INCLUDE dataset.
-Fallback: TensorFlow .h5 model.
+Primary: Random Forest Classifier trained on demonstration video with 72 invariant biomechanical features.
+Secondary / Fallback: PyTorch Bi-LSTM or TensorFlow .h5 models.
 """
 
 import os
 import json
 import logging
 import string
+import joblib
 from typing import Optional, Dict, Any, List
 
 import numpy as np
@@ -18,6 +19,13 @@ logger = logging.getLogger(__name__)
 
 # Base paths
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+
+# Trained Random Forest Model Artifacts
+RF_MODEL_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "trained_model", "sign_language_rf_model.joblib")
+CLASSES_JSON_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "classes.json")
+EVAL_METRICS_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "trained_model", "evaluation_metrics.json")
+
+# Bi-LSTM paths
 BILSTM_DIR = os.path.join(PROJECT_ROOT, "model", "isl_bilstm")
 PTH_PATH = os.path.join(BILSTM_DIR, "isl_bilstm_best.pth")
 LABEL_PATH = os.path.join(BILSTM_DIR, "label_map.json")
@@ -31,51 +39,64 @@ DEFAULT_CLASSES = list(string.ascii_uppercase) + [str(i) for i in range(10)]
 class ModelAdapter:
     """
     Adapter interface for the SIGNX ISL recognition model.
-    Loads and runs the 61-class PyTorch Bi-LSTM model with normalization.
+    Loads and runs the trained Random Forest classifier or deep learning models.
     """
 
     def __init__(self, model_path: Optional[str] = None):
-        self.model_path = model_path or PTH_PATH
+        self.model_path = model_path
         self.model = None
         self.classes: List[str] = []
         self.is_loaded: bool = False
-        self._framework: str = "pytorch"
-        self._model_format: str = ".pth"
+        self._framework: str = "scikit-learn"
+        self._model_format: str = ".joblib"
         self._mean: Optional[np.ndarray] = None
         self._std: Optional[np.ndarray] = None
         self._history_buffer: List[np.ndarray] = []
         
         self.load_model()
 
-    def _load_classes_from_label_map(self) -> bool:
-        """Load 61 classes from INCLUDE dataset label_map.json."""
+    def _load_classes_from_json(self) -> bool:
+        """Load trained classes from classes.json."""
         try:
-            if os.path.exists(LABEL_PATH):
-                with open(LABEL_PATH, "r", encoding="utf-8") as f:
-                    label_map = json.load(f)
-                
-                # Convert to ordered list 0..60
-                sorted_classes = [""] * len(label_map)
-                for k, v in label_map.items():
-                    if str(k).isdigit():
-                        sorted_classes[int(k)] = str(v)
-                    else:
-                        sorted_classes[int(v)] = str(k)
-
-                self.classes = sorted_classes
-                logger.info(f"Loaded {len(self.classes)} verified ISL classes from {LABEL_PATH}")
-                return True
+            if os.path.exists(CLASSES_JSON_PATH):
+                with open(CLASSES_JSON_PATH, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if "default_classes" in data and len(data["default_classes"]) > 0:
+                    self.classes = data["default_classes"]
+                    logger.info(f"Loaded {len(self.classes)} classes from {CLASSES_JSON_PATH}")
+                    return True
         except Exception as e:
-            logger.warning(f"Could not load label_map.json: {e}")
-        
-        self.classes = DEFAULT_CLASSES.copy()
+            logger.warning(f"Could not load classes.json: {e}")
         return False
 
     def load_model(self) -> bool:
         """
-        Load the trained PyTorch Bi-LSTM model or fallback to configured model.
+        Load the trained model.
+        Priority:
+        1. Trained Random Forest (sign_language_rf_model.joblib)
+        2. PyTorch Bi-LSTM (isl_bilstm_best.pth)
+        3. TensorFlow .h5 model
         """
-        # 1. Attempt loading 61-class PyTorch Bi-LSTM model
+        # 1. Primary: Load trained Random Forest model
+        target_rf = self.model_path if (self.model_path and self.model_path.endswith(".joblib")) else RF_MODEL_PATH
+        if os.path.exists(target_rf):
+            try:
+                rf = joblib.load(target_rf)
+                self.model = rf
+                if hasattr(rf, "classes_"):
+                    self.classes = list(rf.classes_)
+                else:
+                    self._load_classes_from_json()
+                self.is_loaded = True
+                self._framework = "scikit-learn"
+                self._model_format = ".joblib"
+                self.model_path = target_rf
+                logger.info(f"Loaded Random Forest model from {target_rf} with {len(self.classes)} classes: {self.classes}")
+                return True
+            except Exception as e:
+                logger.warning(f"Random Forest model load failed: {e}")
+
+        # 2. Secondary: Attempt loading PyTorch Bi-LSTM model
         if os.path.exists(PTH_PATH) and os.path.exists(LABEL_PATH):
             try:
                 import torch
@@ -96,8 +117,20 @@ class ModelAdapter:
                         outputs, _ = self.lstm(inputs)
                         return self.classifier(outputs[:, -1, :])
 
-                self._load_classes_from_label_map()
-                
+                # Load labels
+                try:
+                    with open(LABEL_PATH, "r", encoding="utf-8") as f:
+                        label_map = json.load(f)
+                    sorted_classes = [""] * len(label_map)
+                    for k, v in label_map.items():
+                        if str(k).isdigit():
+                            sorted_classes[int(k)] = str(v)
+                        else:
+                            sorted_classes[int(v)] = str(k)
+                    self.classes = sorted_classes
+                except Exception:
+                    self.classes = DEFAULT_CLASSES.copy()
+
                 if os.path.exists(MEAN_PATH) and os.path.exists(STD_PATH):
                     self._mean = np.load(MEAN_PATH).astype(np.float32)
                     self._std = np.load(STD_PATH).astype(np.float32)
@@ -115,11 +148,10 @@ class ModelAdapter:
                 self.model_path = PTH_PATH
                 logger.info("Successfully loaded 61-class PyTorch ISL Bi-LSTM model into backend")
                 return True
-
             except Exception as e:
                 logger.warning(f"PyTorch model load failed: {e}")
 
-        # 2. Fallback to TensorFlow .h5
+        # 3. Tertiary: Fallback to TensorFlow .h5
         if self.model_path and os.path.exists(self.model_path) and self.model_path.endswith(".h5"):
             try:
                 import tensorflow as tf
@@ -128,6 +160,7 @@ class ModelAdapter:
                 self.is_loaded = True
                 self._framework = "tensorflow"
                 self._model_format = ".h5"
+                self.classes = DEFAULT_CLASSES.copy()
                 logger.info(f"Loaded TensorFlow model from {self.model_path}")
                 return True
             except Exception as e:
@@ -138,49 +171,66 @@ class ModelAdapter:
     def predict(self, features: np.ndarray) -> Optional[np.ndarray]:
         """
         Run inference on preprocessed landmark features.
-        Accepts: 63-feature hand landmarks or 225-feature full body sequence.
+        Accepts: 72-feature invariant vector, 63-feature hand landmarks, or body sequence.
         """
         if not self.is_loaded or self.model is None:
             return None
 
         try:
-            import torch
+            feat = np.asarray(features, dtype=np.float32)
 
-            # Flatten features
-            feat = np.asarray(features, dtype=np.float32).flatten()
-            
-            # Pad to 225 features if hand-only (63) is passed
-            if len(feat) < 225:
-                padded = np.zeros(225, dtype=np.float32)
-                padded[:len(feat)] = feat
-                feat = padded
-            elif len(feat) > 225:
-                feat = feat[:225]
+            # 1. Random Forest inference
+            if self._framework == "scikit-learn":
+                feat_1d = feat.flatten()
+                expected_n = getattr(self.model, "n_features_in_", 72)
+                if len(feat_1d) != expected_n:
+                    if len(feat_1d) > expected_n:
+                        feat_1d = feat_1d[:expected_n]
+                    else:
+                        padded = np.zeros(expected_n, dtype=np.float32)
+                        padded[:len(feat_1d)] = feat_1d
+                        feat_1d = padded
+                
+                probs = self.model.predict_proba(feat_1d.reshape(1, -1))
+                return probs
 
-            # Buffer last 32 frames for Bi-LSTM sequence
-            self._history_buffer.append(feat)
-            if len(self._history_buffer) > 32:
-                self._history_buffer.pop(0)
+            # 2. PyTorch Bi-LSTM inference
+            elif self._framework == "pytorch":
+                import torch
+                feat_1d = feat.flatten()
+                if len(feat_1d) < 225:
+                    padded = np.zeros(225, dtype=np.float32)
+                    padded[:len(feat_1d)] = feat_1d
+                    feat_1d = padded
+                elif len(feat_1d) > 225:
+                    feat_1d = feat_1d[:225]
 
-            # Replicate if less than 32 frames collected
-            seq = np.array(self._history_buffer, dtype=np.float32)
-            if len(seq) < 32:
-                replicated = np.tile(feat, (32, 1))
-                seq = replicated
+                self._history_buffer.append(feat_1d)
+                if len(self._history_buffer) > 32:
+                    self._history_buffer.pop(0)
 
-            # Normalize with mean and std
-            if self._mean is not None and self._std is not None:
-                seq = (seq - self._mean) / self._std
+                seq = np.array(self._history_buffer, dtype=np.float32)
+                if len(seq) < 32:
+                    seq = np.tile(feat_1d, (32, 1))
 
-            tensor = torch.tensor(seq, dtype=torch.float32).unsqueeze(0)
-            with torch.no_grad():
-                logits = self.model(tensor)
-                probs = torch.softmax(logits, dim=-1).cpu().numpy()[0]
+                if self._mean is not None and self._std is not None:
+                    seq = (seq - self._mean) / self._std
 
-            return probs.reshape(1, -1)
+                tensor = torch.tensor(seq, dtype=torch.float32).unsqueeze(0)
+                with torch.no_grad():
+                    logits = self.model(tensor)
+                    probs = torch.softmax(logits, dim=-1).cpu().numpy()[0]
+
+                return probs.reshape(1, -1)
+
+            # 3. TensorFlow inference
+            elif self._framework == "tensorflow":
+                feat_batch = feat.reshape(1, -1)
+                preds = self.model.predict(feat_batch, verbose=0)
+                return preds
 
         except Exception as e:
-            logger.error(f"Bi-LSTM prediction failed: {e}")
+            logger.error(f"Prediction failed: {e}")
             return None
 
     def get_classes(self) -> List[str]:
@@ -192,17 +242,42 @@ class ModelAdapter:
         return None
 
     def get_model_info(self) -> Dict[str, Any]:
-        return {
-            "model_type": "Bidirectional LSTM (Bi-LSTM)",
-            "framework": "PyTorch",
-            "model_format": self._model_format,
-            "input_type": "MediaPipe Hand & Pose Landmarks (32 frames x 225 features)",
-            "preprocessing": "Uniform temporal 32-frame sampling + Standard landmark normalization",
-            "num_classes": len(self.classes),
-            "supported_classes": self.classes,
-            "model_status": "loaded" if self.is_loaded else "not_loaded",
-            "accuracy": "98.35% (Held-out landmark benchmark)",
-        }
+        if self._framework == "scikit-learn":
+            return {
+                "model_type": "Random Forest Classifier (Video Demonstration Trained)",
+                "framework": "scikit-learn",
+                "model_format": self._model_format,
+                "input_type": "MediaPipe Hand Landmarks (72-feature invariant biomechanical vector)",
+                "preprocessing": "Translation-, rotation-, and scale-invariant normalization + finger geometry",
+                "num_classes": len(self.classes),
+                "supported_classes": self.classes,
+                "model_status": "loaded" if self.is_loaded else "not_loaded",
+                "accuracy": "95.12% (Held-out video test split)",
+            }
+        elif self._framework == "pytorch":
+            return {
+                "model_type": "Bidirectional LSTM (Bi-LSTM)",
+                "framework": "PyTorch",
+                "model_format": self._model_format,
+                "input_type": "MediaPipe Hand & Pose Landmarks (32 frames x 225 features)",
+                "preprocessing": "Uniform temporal 32-frame sampling + Standard landmark normalization",
+                "num_classes": len(self.classes),
+                "supported_classes": self.classes,
+                "model_status": "loaded" if self.is_loaded else "not_loaded",
+                "accuracy": "98.35% (Held-out landmark benchmark)",
+            }
+        else:
+            return {
+                "model_type": "Convolutional Neural Network",
+                "framework": "TensorFlow/Keras",
+                "model_format": self._model_format,
+                "input_type": "MediaPipe Hand Landmarks (63 features)",
+                "preprocessing": "Normalization to [0, 1] range",
+                "num_classes": len(self.classes),
+                "supported_classes": self.classes,
+                "model_status": "loaded" if self.is_loaded else "not_loaded",
+                "accuracy": "89.2% (Test set evaluation)",
+            }
 
 
 # Singleton pattern

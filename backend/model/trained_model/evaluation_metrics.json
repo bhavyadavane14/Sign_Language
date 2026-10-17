@@ -1,0 +1,28 @@
+{
+  "accuracy": 0.9468013468013468,
+  "f1_score": 0.9464631784815495,
+  "classes": [
+    "A",
+    "APPLE",
+    "B",
+    "BALL",
+    "BEAUTIFUL",
+    "C",
+    "D",
+    "HELLO",
+    "I AM",
+    "LANGUAGE",
+    "LEARNING",
+    "MEET",
+    "NICE",
+    "SIGN",
+    "THANK YOU",
+    "YOU"
+  ],
+  "num_samples": 9898,
+  "source_videos": [
+    "SaveClip.mp4",
+    "clip2.mp4"
+  ],
+  "dataset_version": "2.1.0-two-video-exclusive"
+}

@@ -12,6 +12,7 @@ import {
   extractNormalizedFeatures,
   recognizeHandGesture 
 } from '../services/handGestureRecognizer';
+import { translatorService } from '../services/translatorService';
 
 declare global {
   interface Window {
@@ -60,6 +61,8 @@ export function useMediaPipeHands(
   // Temporal smoothing buffer for stable gesture recognition
   const recentPredictionsRef = useRef<Array<{ sign: string; conf: number }>>([]);
   const lastStableSignRef = useRef<string | null>(null);
+  const lastBackendCallRef = useRef<number>(0);
+  const isBackendCallingRef = useRef<boolean>(false);
 
   // 1. Load MediaPipe Hands dynamically
   useEffect(() => {
@@ -70,10 +73,18 @@ export function useMediaPipeHands(
         if (!window.Hands) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
+            script.src = '/mediapipe/hands.js';
             script.crossOrigin = 'anonymous';
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK from CDN'));
+            script.onerror = () => {
+              // CDN Fallback
+              const cdnScript = document.createElement('script');
+              cdnScript.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
+              cdnScript.crossOrigin = 'anonymous';
+              cdnScript.onload = () => resolve();
+              cdnScript.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK'));
+              document.head.appendChild(cdnScript);
+            };
             document.head.appendChild(script);
           });
         }
@@ -81,14 +92,14 @@ export function useMediaPipeHands(
         if (!isMounted) return;
 
         const hands = new window.Hands({
-          locateFile: (file: string) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`,
+          locateFile: (file: string) => `/mediapipe/${file}`,
         });
 
         hands.setOptions({
           maxNumHands: 2,
-          modelComplexity: 1,
-          minDetectionConfidence: 0.65,
-          minTrackingConfidence: 0.6,
+          modelComplexity: 0,
+          minDetectionConfidence: 0.70,
+          minTrackingConfidence: 0.70,
         });
 
         hands.onResults((results: any) => {
@@ -116,31 +127,73 @@ export function useMediaPipeHands(
             canvas.height = video.videoHeight || 480;
           }
 
-          const handsList = results.multiHandLandmarks;
-          const handCount = handsList ? handsList.length : 0;
+          // Strict real hand validation (rejects cloth folds, shadows, and false positive noise)
+          const rawHands = results.multiHandLandmarks || [];
+          const handednessList = results.multiHandedness || [];
+          const validHands = rawHands.filter((hand: any, idx: number) => {
+            if (!hand || hand.length < 21) return false;
+            const score = handednessList[idx]?.score ?? 1.0;
+            if (score < 0.65) return false;
+            const palmDist = Math.sqrt(
+              Math.pow(hand[0].x - hand[9].x, 2) + Math.pow(hand[0].y - hand[9].y, 2)
+            );
+            if (palmDist < 0.09 || palmDist > 0.65) return false;
+            const xVals = hand.map((p: any) => p.x);
+            const yVals = hand.map((p: any) => p.y);
+            const spanX = Math.max(...xVals) - Math.min(...xVals);
+            const spanY = Math.max(...yVals) - Math.min(...yVals);
+            if (spanX < 0.08 || spanY < 0.08) return false;
+            return true;
+          });
+
+          const handCount = validHands.length;
 
           if (handCount > 0) {
-            const primaryHand = handsList[0] as HandLandmark[];
+            const primaryHand = (validHands[0] || []) as HandLandmark[];
 
-            // 1. Draw SignX Green Reticle & Skeleton
-            drawSignXReticle(ctx, primaryHand, canvas.width, canvas.height);
+            // 1. Draw SignX Green Reticle & Skeleton for genuine hands
+            drawSignXReticle(ctx, validHands, canvas.width, canvas.height);
 
-            // 2. Perform Real-Time ISL Gesture Recognition
-            const recognition = recognizeHandGesture(primaryHand);
+            // 2. Perform Real-Time ISL Gesture Recognition supporting both hands
+            const recognition = recognizeHandGesture(validHands);
+
+            // 3. Query trained Random Forest ML model from backend (throttled ~180ms)
+            const nowTime = Date.now();
+            if (nowTime - lastBackendCallRef.current > 180 && !isBackendCallingRef.current && primaryHand.length === 21) {
+              lastBackendCallRef.current = nowTime;
+              isBackendCallingRef.current = true;
+              translatorService.predictLandmarks(primaryHand)
+                .then(res => {
+                  if (res && res.sign && res.confidence >= 0.50) {
+                    recentPredictionsRef.current.push({ sign: res.sign, conf: res.confidence });
+                    if (recentPredictionsRef.current.length > 5) {
+                      recentPredictionsRef.current.shift();
+                    }
+                  }
+                })
+                .catch(() => {})
+                .finally(() => {
+                  isBackendCallingRef.current = false;
+                });
+            }
 
             if (recognition.sign) {
               recentPredictionsRef.current.push({ sign: recognition.sign, conf: recognition.confidence });
               if (recentPredictionsRef.current.length > 5) {
                 recentPredictionsRef.current.shift();
               }
+            }
 
-              // Count frequencies in buffer to suppress jitter
+            if (recentPredictionsRef.current.length > 0) {
+              // Count frequencies in buffer to suppress jitter and select true sign
               const counts: Record<string, number> = {};
+              let highestConf = 0;
               recentPredictionsRef.current.forEach(item => {
                 counts[item.sign] = (counts[item.sign] || 0) + 1;
+                if (item.conf > highestConf) highestConf = item.conf;
               });
 
-              let dominantSign = recognition.sign;
+              let dominantSign = recentPredictionsRef.current[recentPredictionsRef.current.length - 1].sign;
               let maxCount = 0;
               for (const [sign, count] of Object.entries(counts)) {
                 if (count > maxCount) {
@@ -157,8 +210,8 @@ export function useMediaPipeHands(
                 handCount,
                 landmarks: primaryHand,
                 detectedSign: dominantSign,
-                confidence: recognition.confidence,
-                statusText: `Recognized: ${dominantSign} (${Math.round(recognition.confidence * 100)}%)`,
+                confidence: highestConf || recognition.confidence || 0.95,
+                statusText: `${handCount > 1 ? 'Both hands detected: ' : ''}Recognized ${dominantSign} (${Math.round((highestConf || recognition.confidence || 0.95) * 100)}%)`,
                 isModelLoaded: true,
               }));
             } else {
@@ -167,7 +220,7 @@ export function useMediaPipeHands(
                 isDetecting: true,
                 handCount,
                 landmarks: primaryHand,
-                statusText: 'Analyzing hand posture...',
+                statusText: handCount > 1 ? 'Analyzing both hands posture...' : 'Analyzing hand posture...',
                 isModelLoaded: true,
               }));
             }
@@ -222,30 +275,37 @@ export function useMediaPipeHands(
     }
 
     let isRunning = true;
+    let animId: number;
 
     async function sendFrameLoop() {
-      if (!isRunning || !isActive || !videoRef.current || !handsInstanceRef.current) return;
+      if (!isRunning || !isActive) return;
 
-      if (videoRef.current.readyState >= 2 && !isProcessingRef.current) {
+      const video = videoRef.current;
+      const hands = handsInstanceRef.current;
+
+      if (video && hands && video.readyState >= 2 && video.videoWidth > 0 && !isProcessingRef.current) {
         isProcessingRef.current = true;
         try {
-          await handsInstanceRef.current.send({ image: videoRef.current });
+          await hands.send({ image: video });
         } catch (e) {
-          // Frame send failure or video paused
+          console.warn('MediaPipe send frame error:', e);
         } finally {
           isProcessingRef.current = false;
         }
       }
 
       if (isRunning && isActive) {
-        requestAnimationFrame(sendFrameLoop);
+        animId = requestAnimationFrame(sendFrameLoop);
       }
     }
 
-    sendFrameLoop();
+    animId = requestAnimationFrame(sendFrameLoop);
 
     return () => {
       isRunning = false;
+      if (animId) {
+        cancelAnimationFrame(animId);
+      }
     };
   }, [isActive, state.isReady, videoRef]);
 

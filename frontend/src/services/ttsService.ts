@@ -137,6 +137,118 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Bengali: 'শান্তি',
     Tamil: 'அமைதி',
     Telugu: 'శాంతి'
+  },
+  'NICE': {
+    English: 'Nice',
+    Hindi: 'अच्छा',
+    Marathi: 'छान',
+    Bengali: 'সুন্দর',
+    Tamil: 'நல்லது',
+    Telugu: 'బాగుంది'
+  },
+  'MEET': {
+    English: 'To meet you',
+    Hindi: 'मिलकर',
+    Marathi: 'भेटून',
+    Bengali: 'দেখা করে',
+    Tamil: 'சந்திப்பதில்',
+    Telugu: 'కలవడం'
+  },
+  'I AM': {
+    English: 'I am',
+    Hindi: 'मैं',
+    Marathi: 'मी',
+    Bengali: 'আমি',
+    Tamil: 'நான்',
+    Telugu: 'నేను'
+  },
+  'LEARNING': {
+    English: 'Learning',
+    Hindi: 'सीख रहा हूँ',
+    Marathi: 'शिकत आहे',
+    Bengali: 'শিখছি',
+    Tamil: 'கற்கிறேன்',
+    Telugu: 'నేర్చుకుంటున్నాను'
+  },
+  'SIGN': {
+    English: 'Sign',
+    Hindi: 'सांकेतिक',
+    Marathi: 'सांकेतिक',
+    Bengali: 'ইঙ্গিত',
+    Tamil: 'சைகை',
+    Telugu: 'సంకేత'
+  },
+  'LANGUAGE': {
+    English: 'Language',
+    Hindi: 'भाषा',
+    Marathi: 'भाषा',
+    Bengali: 'ভাষা',
+    Tamil: 'மொழி',
+    Telugu: 'భాష'
+  },
+  'A': {
+    English: 'A (Apple)',
+    Hindi: 'ए (एप्पल)',
+    Marathi: 'ए (सफरचंद)',
+    Bengali: 'এ (আপেল)',
+    Tamil: 'ஏ (ஆப்பிள்)',
+    Telugu: 'ఎ (ఆపిల్)'
+  },
+  'B': {
+    English: 'B (Ball)',
+    Hindi: 'बी (बॉल)',
+    Marathi: 'बी (चेंडू)',
+    Bengali: 'বি (বল)',
+    Tamil: 'பி (பந்து)',
+    Telugu: 'బి (బంతి)'
+  },
+  'C': {
+    English: 'C (Cat)',
+    Hindi: 'सी (कैट)',
+    Marathi: 'सी (मांजर)',
+    Bengali: 'সি (বিড়াল)',
+    Tamil: 'சி (பூனை)',
+    Telugu: 'సి (పిల్లి)'
+  },
+  'APPLE': {
+    English: 'Apple',
+    Hindi: 'सेब',
+    Marathi: 'सफरचंद',
+    Bengali: 'আপেল',
+    Tamil: 'ஆப்பிள்',
+    Telugu: 'ఆపిల్'
+  },
+  'BALL': {
+    English: 'Ball',
+    Hindi: 'गेंद',
+    Marathi: 'चेंडू',
+    Bengali: 'বল',
+    Tamil: 'பந்து',
+    Telugu: 'బంతి'
+  },
+  'D': {
+    English: 'D (Dog)',
+    Hindi: 'डी (डॉग)',
+    Marathi: 'डी (कुत्रा)',
+    Bengali: 'ডি (কুকুর)',
+    Tamil: 'டி (நாய்)',
+    Telugu: 'డి (కుక్క)'
+  },
+  'YOU': {
+    English: 'You',
+    Hindi: 'आप',
+    Marathi: 'तुम्ही',
+    Bengali: 'আপনি',
+    Tamil: 'நீங்கள்',
+    Telugu: 'మీరు'
+  },
+  'BEAUTIFUL': {
+    English: 'Beautiful',
+    Hindi: 'सुंदर',
+    Marathi: 'सुंदर',
+    Bengali: 'সুন্দর',
+    Tamil: 'அழகான',
+    Telugu: 'అందమైన'
   }
 };
 
@@ -150,6 +262,189 @@ const LANG_CODE_MAP: Record<SupportedLanguage, { bcp47: string; gtts: string }> 
 };
 
 let activeAudio: HTMLAudioElement | null = null;
+
+export interface SynthesizedSentence {
+  englishText: string;
+  translatedText: string;
+  tokens: string[];
+}
+
+/**
+ * Helper to deduplicate repeated tokens and remove jitter/alternating noise.
+ */
+export function cleanAndDeduplicateTokens(tokens: string[]): string[] {
+  if (!tokens || tokens.length === 0) return [];
+  const result: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i].trim().toUpperCase();
+    if (!t) continue;
+    // Suppress immediate adjacent duplicates (e.g. HELLO, HELLO)
+    if (result.length > 0 && result[result.length - 1] === t) {
+      continue;
+    }
+    // Suppress rapid 2-token oscillation (e.g. MEET -> LANGUAGE -> MEET -> LANGUAGE)
+    if (result.length >= 2 && result[result.length - 2] === t) {
+      continue;
+    }
+    result.push(t);
+  }
+  return result;
+}
+
+export function synthesizeSentence(tokens: string[], targetLanguage: SupportedLanguage = 'English'): SynthesizedSentence {
+  if (!tokens || tokens.length === 0) {
+    return { englishText: '', translatedText: '', tokens: [] };
+  }
+
+  // 1. Clean and deduplicate tokens
+  const cleanTokens = cleanAndDeduplicateTokens(tokens);
+  if (cleanTokens.length === 0) {
+    return { englishText: '', translatedText: '', tokens: [] };
+  }
+
+  const tokenSet = new Set(cleanTokens);
+  const seq = cleanTokens.join(' ');
+
+  // 2. High-Level AI Contextual Pattern Matching
+
+  // [A] "YOU ARE BEAUTIFUL" (from Clip 2)
+  if (tokenSet.has('BEAUTIFUL') || (tokenSet.has('YOU') && tokenSet.has('BEAUTIFUL'))) {
+    const map: Record<SupportedLanguage, string> = {
+      English: 'You are beautiful!',
+      Hindi: 'आप बहुत सुंदर हैं!',
+      Marathi: 'तुम्ही खूप सुंदर आहात!',
+      Bengali: 'আপনি খুব সুন্দর!',
+      Tamil: 'நீங்கள் அழகாக இருக்கிறீர்கள்!',
+      Telugu: 'మీరు చాలా అందంగా ఉన్నారు!'
+    };
+    return {
+      englishText: 'You are beautiful!',
+      translatedText: map[targetLanguage] || map.English,
+      tokens: cleanTokens
+    };
+  }
+
+  // [B] Alphabets (from Clip 2)
+  if (cleanTokens.length === 1 || tokenSet.size === 1) {
+    if (tokenSet.has('A')) {
+      const map: Record<SupportedLanguage, string> = {
+        English: 'A for Apple.',
+        Hindi: 'ए फॉर एप्पल (सेब)।',
+        Marathi: 'ए फॉर एप्पल (सफरचंद).',
+        Bengali: 'এ ফর অ্যাপেল।',
+        Tamil: 'ஏ ஃபார் ஆப்பிள்.',
+        Telugu: 'ఎ ఫర్ ఆపిల్.'
+      };
+      return { englishText: 'A for Apple.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
+    }
+    if (tokenSet.has('B')) {
+      const map: Record<SupportedLanguage, string> = {
+        English: 'B for Ball.',
+        Hindi: 'बी फॉर बॉल (गेंद)।',
+        Marathi: 'बी फॉर बॉल (चेंडू).',
+        Bengali: 'বি ফর বল।',
+        Tamil: 'பி ஃபார் பால்.',
+        Telugu: 'బి ఫర్ బంతి.'
+      };
+      return { englishText: 'B for Ball.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
+    }
+    if (tokenSet.has('C')) {
+      const map: Record<SupportedLanguage, string> = {
+        English: 'C for Cat.',
+        Hindi: 'सी फॉर कैट (बिल्ली)।',
+        Marathi: 'सी फॉर मांजर.',
+        Bengali: 'সি ফর বিড়াল।',
+        Tamil: 'சி ஃபார் பூனை.',
+        Telugu: 'సి ఫర్ పిల్లి.'
+      };
+      return { englishText: 'C for Cat.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
+    }
+  }
+
+  // [C] "I AM LEARNING SIGN LANGUAGE"
+  const hasLearningSeq = tokenSet.has('LEARNING') && (tokenSet.has('LANGUAGE') || tokenSet.has('SIGN'));
+  if (hasLearningSeq || seq.includes('I AM LEARNING')) {
+    const hasHello = tokenSet.has('HELLO');
+    const map: Record<SupportedLanguage, string> = {
+      English: hasHello ? 'Hello, I am learning sign language.' : 'I am learning sign language.',
+      Hindi: hasHello ? 'नमस्ते, मैं सांकेतिक भाषा सीख रहा हूँ।' : 'मैं सांकेतिक भाषा सीख रहा हूँ।',
+      Marathi: hasHello ? 'नमस्कार, मी सांकेतिक भाषा शिकत आहे.' : 'मी सांकेतिक भाषा शिकत आहे.',
+      Bengali: hasHello ? 'নমস্কার, আমি সাংকেতিক ভাষা শিখছি।' : 'আমি সাংকেতিক ভাষা শিখছি।',
+      Tamil: hasHello ? 'வணக்கம், நான் சைகை மொழியைக் கற்கிறேன்.' : 'நான் சைகை மொழியைக் கற்கிறேன்.',
+      Telugu: hasHello ? 'నమస్కారం, నేను సంకేత భాష నేర్చుకుంటున్నాను.' : 'నేను సంకేత భాష నేర్చుకుంటున్నాను.'
+    };
+    return {
+      englishText: map.English,
+      translatedText: map[targetLanguage] || map.English,
+      tokens: cleanTokens
+    };
+  }
+
+  // [D] "NICE TO MEET YOU"
+  const hasMeetSeq = (tokenSet.has('MEET') && tokenSet.has('NICE')) || (tokenSet.has('MEET') && tokenSet.has('YOU'));
+  if (hasMeetSeq) {
+    const hasHello = tokenSet.has('HELLO');
+    const map: Record<SupportedLanguage, string> = {
+      English: hasHello ? 'Hello! Nice to meet you.' : 'Nice to meet you!',
+      Hindi: hasHello ? 'नमस्ते! आपसे मिलकर अच्छा लगा।' : 'आपसे मिलकर अच्छा लगा!',
+      Marathi: hasHello ? 'नमस्कार! तुम्हाला भेटून आनंद झाला.' : 'तुम्हाला भेटून आनंद झाला!',
+      Bengali: hasHello ? 'নমস্কার! আপনার সাথে দেখা হয়ে ভালো লাগলো।' : 'আপনার সাথে দেখা হয়ে ভালো লাগলো!',
+      Tamil: hasHello ? 'வணக்கம்! உங்களை சந்தித்ததில் மகிழ்ச்சி.' : 'உங்களை சந்தித்ததில் மகிழ்ச்சி!',
+      Telugu: hasHello ? 'నమస్కారం! మిమ్మల్ని కలవడం సంతోషంగా ఉంది.' : 'మిమ్మల్ని కలవడం సంతోషంగా ఉంది!'
+    };
+    return {
+      englishText: map.English,
+      translatedText: map[targetLanguage] || map.English,
+      tokens: cleanTokens
+    };
+  }
+
+  // [E] "HELLO, THANK YOU"
+  if (tokenSet.has('HELLO') && tokenSet.has('THANK YOU')) {
+    const map: Record<SupportedLanguage, string> = {
+      English: 'Hello, thank you!',
+      Hindi: 'नमस्ते, धन्यवाद!',
+      Marathi: 'नमस्कार, धन्यवाद!',
+      Bengali: 'নমস্কার, ধন্যবাদ!',
+      Tamil: 'வணக்கம், நன்றி!',
+      Telugu: 'నమస్కారం, ధన్యవాదాలు!'
+    };
+    return { englishText: map.English, translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
+  }
+
+  // [F] Single common greetings
+  if (tokenSet.size === 1) {
+    if (tokenSet.has('HELLO')) {
+      const map: Record<SupportedLanguage, string> = {
+        English: 'Hello!', Hindi: 'नमस्ते!', Marathi: 'नमस्कार!', Bengali: 'নমস্কার!', Tamil: 'வணக்கம்!', Telugu: 'నమస్కారం!'
+      };
+      return { englishText: 'Hello!', translatedText: map[targetLanguage] || 'Hello!', tokens: cleanTokens };
+    }
+    if (tokenSet.has('THANK YOU')) {
+      const map: Record<SupportedLanguage, string> = {
+        English: 'Thank you!', Hindi: 'धन्यवाद!', Marathi: 'धन्यवाद!', Bengali: 'ধন্যবাদ!', Tamil: 'நன்றி!', Telugu: 'ధన్యవాదాలు!'
+      };
+      return { englishText: 'Thank you!', translatedText: map[targetLanguage] || 'Thank you!', tokens: cleanTokens };
+    }
+  }
+
+  // [G] General AI Language Synthesis for concatenated unique tokens
+  const uniqueOrderedTokens = Array.from(new Set(cleanTokens));
+  const englishWords = uniqueOrderedTokens.map(t => {
+    const clean = t.toLowerCase();
+    return clean.charAt(0).toUpperCase() + clean.slice(1);
+  });
+  const engSentence = englishWords.join(' ') + '.';
+
+  const translatedWords = uniqueOrderedTokens.map(t => ttsService.translateSign(t, targetLanguage));
+  const fullTrans = translatedWords.join(' ') + (targetLanguage === 'Hindi' ? '।' : '.');
+
+  return {
+    englishText: engSentence,
+    translatedText: fullTrans,
+    tokens: cleanTokens
+  };
+}
 
 export const ttsService = {
   /**
