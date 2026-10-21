@@ -249,6 +249,166 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Bengali: 'সুন্দর',
     Tamil: 'அழகான',
     Telugu: 'అందమైన'
+  },
+  'WAIT': {
+    English: 'Wait',
+    Hindi: 'रुको / प्रतीक्षा करें',
+    Marathi: 'थांबा / वाट पहा',
+    Bengali: 'অপেক্ষা করুন',
+    Tamil: 'காத்திருங்கள்',
+    Telugu: 'వేచి ఉండండి'
+  },
+  'STRONG': {
+    English: 'Strong',
+    Hindi: 'मजबूत / बलवान',
+    Marathi: 'मजबूत / सामर्थ्यवान',
+    Bengali: 'শক্তিশালী',
+    Tamil: 'வலிமையான',
+    Telugu: 'బలమైన'
+  },
+  'DINNER': {
+    English: 'Dinner',
+    Hindi: 'रात का खाना',
+    Marathi: 'रात्रीचे जेवण',
+    Bengali: 'রাতের খাবার',
+    Tamil: 'இரவு உணவு',
+    Telugu: 'రాత్రి భోజనం'
+  },
+  'E': {
+    English: 'E (Elephant)',
+    Hindi: 'ई (हाथी)',
+    Marathi: 'ई (हत्ती)',
+    Bengali: 'ই (হাতি)',
+    Tamil: 'ஈ (யானை)',
+    Telugu: 'ఈ (ఏనుగు)'
+  },
+  'ELEPHANT': {
+    English: 'Elephant',
+    Hindi: 'हाथी',
+    Marathi: 'हत्ती',
+    Bengali: 'হাতি',
+    Tamil: 'யானை',
+    Telugu: 'ఏనుగు'
+  },
+  'F': {
+    English: 'F (Fox)',
+    Hindi: 'एफ़ (लोमड़ी)',
+    Marathi: 'एफ़ (कोल्हा)',
+    Bengali: 'এফ (শেয়াল)',
+    Tamil: 'எஃப் (நரி)',
+    Telugu: 'ఎఫ్ (నక్క)'
+  },
+  'FOX': {
+    English: 'Fox',
+    Hindi: 'लोमड़ी',
+    Marathi: 'कोल्हा',
+    Bengali: 'শেয়াল',
+    Tamil: 'நரி',
+    Telugu: 'నక్క'
+  },
+  'G': {
+    English: 'G (Gift)',
+    Hindi: 'जी (उपहार)',
+    Marathi: 'जी (भेटवस्तू)',
+    Bengali: 'জি (উপহার)',
+    Tamil: 'ஜி (பரிசு)',
+    Telugu: 'జి (బహుమతి)'
+  },
+  'GIFT': {
+    English: 'Gift',
+    Hindi: 'उपहार',
+    Marathi: 'भेटवस्तू',
+    Bengali: 'উপহার',
+    Tamil: 'பரிசு',
+    Telugu: 'బహుమతి'
+  },
+  'H': {
+    English: 'H (Happy)',
+    Hindi: 'एच (खुश)',
+    Marathi: 'एच (आनंदी)',
+    Bengali: 'এইচ (খুশি)',
+    Tamil: 'ஹெச் (மகிழ்ச்சி)',
+    Telugu: 'హెచ్ (సంతోషం)'
+  },
+  'HAPPY': {
+    English: 'Happy',
+    Hindi: 'खुश / प्रसन्न',
+    Marathi: 'आनंदी / खुश',
+    Bengali: 'আনন্দিত',
+    Tamil: 'மகிழ்ச்சி',
+    Telugu: 'సంతోషం'
+  },
+  'M': {
+    English: 'M (Mango)',
+    Hindi: 'एम (आम)',
+    Marathi: 'एम (आंबा)',
+    Bengali: 'এম (আম)',
+    Tamil: 'எம் (மாம்பழம்)',
+    Telugu: 'ఎమ్ (మామిడి)'
+  },
+  'MANGO': {
+    English: 'Mango',
+    Hindi: 'आम',
+    Marathi: 'आंबा',
+    Bengali: 'আম',
+    Tamil: 'மாம்பழம்',
+    Telugu: 'మామిడి'
+  },
+  'N': {
+    English: 'N (Nose)',
+    Hindi: 'एन (नाक)',
+    Marathi: 'एन (नाक)',
+    Bengali: 'এন (নাক)',
+    Tamil: 'என் (மூக்கு)',
+    Telugu: 'ఎన్ (ముక్కు)'
+  },
+  'NOSE': {
+    English: 'Nose',
+    Hindi: 'नाक',
+    Marathi: 'नाक',
+    Bengali: 'নাক',
+    Tamil: 'மூக்கு',
+    Telugu: 'ముక్కు'
+  },
+  'O': {
+    English: 'O (Orange)',
+    Hindi: 'ओ (संतरा)',
+    Marathi: 'ओ (संत्रे)',
+    Bengali: 'ও (কমলালেবু)',
+    Tamil: 'ஓ (ஆரஞ்சு)',
+    Telugu: 'ఓ (నారింజ)'
+  },
+  'ORANGE': {
+    English: 'Orange',
+    Hindi: 'संतरा',
+    Marathi: 'संत्रे',
+    Bengali: 'কমলালেবু',
+    Tamil: 'ஆரஞ்சு',
+    Telugu: 'నారింజ'
+  },
+  'P': {
+    English: 'P (Pen)',
+    Hindi: 'पी (कलम)',
+    Marathi: 'पी (पेन/लेखणी)',
+    Bengali: 'পি (কলম)',
+    Tamil: 'பி (பேனா)',
+    Telugu: 'పి (కలం)'
+  },
+  'PEN': {
+    English: 'Pen',
+    Hindi: 'कलम / पेन',
+    Marathi: 'पेन / लेखणी',
+    Bengali: 'কলম',
+    Tamil: 'பேனா',
+    Telugu: 'కలం'
+  },
+  'MATTER': {
+    English: 'You matter',
+    Hindi: 'आप महत्वपूर्ण हैं',
+    Marathi: 'तुम्ही महत्त्वाचे आहात',
+    Bengali: 'আপনি গুরুত্বপূর্ণ',
+    Tamil: 'நீங்கள் முக்கியமானவர்',
+    Telugu: 'మీరు ముఖ్యమైనవారు'
   }
 };
 
