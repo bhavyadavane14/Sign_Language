@@ -696,7 +696,12 @@ export const ttsService = {
   ) {
     try {
       options?.onStart?.();
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      const apiUrl = import.meta.env.VITE_API_URL || (isLocal ? 'http://localhost:8000' : '');
+      if (!apiUrl) {
+        options?.onEnd?.();
+        return;
+      }
       const response = await fetch(`${apiUrl}/api/text-to-speech`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

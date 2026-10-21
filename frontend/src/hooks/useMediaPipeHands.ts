@@ -92,14 +92,16 @@ export function useMediaPipeHands(
         if (!isMounted) return;
 
         const hands = new window.Hands({
-          locateFile: (file: string) => `/mediapipe/${file}`,
+          locateFile: (file: string) => {
+            return `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${file}`;
+          },
         });
 
         hands.setOptions({
           maxNumHands: 2,
           modelComplexity: 0,
-          minDetectionConfidence: 0.70,
-          minTrackingConfidence: 0.70,
+          minDetectionConfidence: 0.50,
+          minTrackingConfidence: 0.50,
         });
 
         hands.onResults((results: any) => {
@@ -127,22 +129,22 @@ export function useMediaPipeHands(
             canvas.height = video.videoHeight || 480;
           }
 
-          // Strict real hand validation (rejects cloth folds, shadows, and false positive noise)
+          // Real hand validation (allows hands close to or far from camera)
           const rawHands = results.multiHandLandmarks || [];
           const handednessList = results.multiHandedness || [];
           const validHands = rawHands.filter((hand: any, idx: number) => {
             if (!hand || hand.length < 21) return false;
             const score = handednessList[idx]?.score ?? 1.0;
-            if (score < 0.65) return false;
+            if (score < 0.40) return false;
             const palmDist = Math.sqrt(
               Math.pow(hand[0].x - hand[9].x, 2) + Math.pow(hand[0].y - hand[9].y, 2)
             );
-            if (palmDist < 0.09 || palmDist > 0.65) return false;
+            if (palmDist < 0.04 || palmDist > 0.90) return false;
             const xVals = hand.map((p: any) => p.x);
             const yVals = hand.map((p: any) => p.y);
             const spanX = Math.max(...xVals) - Math.min(...xVals);
             const spanY = Math.max(...yVals) - Math.min(...yVals);
-            if (spanX < 0.08 || spanY < 0.08) return false;
+            if (spanX < 0.04 || spanY < 0.04) return false;
             return true;
           });
 
@@ -157,9 +159,12 @@ export function useMediaPipeHands(
             // 2. Perform Real-Time ISL Gesture Recognition supporting both hands
             const recognition = recognizeHandGesture(validHands);
 
-            // 3. Query trained Random Forest ML model from backend (throttled ~180ms)
+            // 3. Query trained Random Forest ML model from backend if available (throttled ~180ms)
             const nowTime = Date.now();
-            if (nowTime - lastBackendCallRef.current > 180 && !isBackendCallingRef.current && primaryHand.length === 21) {
+            const hasCustomBackend = Boolean(import.meta.env.VITE_API_URL);
+            const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+            if ((hasCustomBackend || isLocalhost) && nowTime - lastBackendCallRef.current > 180 && !isBackendCallingRef.current && primaryHand.length === 21) {
               lastBackendCallRef.current = nowTime;
               isBackendCallingRef.current = true;
               translatorService.predictLandmarks(primaryHand)
