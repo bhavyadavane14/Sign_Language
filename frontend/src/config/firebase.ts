@@ -73,6 +73,20 @@ export async function saveUserProfile(
   }
 }
 
+export async function getUserProfile(uid: string): Promise<Record<string, any> | null> {
+  try {
+    const userRef = doc(db, "users", uid);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      return snap.data();
+    }
+    return null;
+  } catch (error) {
+    console.warn("Firestore fetch profile notice:", error);
+    return null;
+  }
+}
+
 export async function saveTranslationToFirestore(userId: string, data: { sign: string; translation: string; confidence: number }) {
   try {
     const historyCol = collection(db, "users", userId, "translations");

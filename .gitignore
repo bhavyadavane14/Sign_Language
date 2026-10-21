@@ -53,6 +53,7 @@ coverage/
 *.zip
 *.tar.gz
 *.7z
+SaveClip*.mp4
 backend/dataset/include_raw/
 **/dataset/include_raw/
 

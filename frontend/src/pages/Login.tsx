@@ -1,29 +1,66 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, User, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { 
+  Mail, Lock, Eye, EyeOff, ArrowRight, User, AlertCircle, 
+  CheckCircle2, Globe, Award, Phone, FileText, ChevronLeft, Sparkles 
+} from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import signxLogo from '../assets/signx_logo.png';
 import { 
   auth, 
   googleProvider, 
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
+  signInWithPopup, 
+  signInWithRedirect, 
+  getRedirectResult, 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
-  saveUserProfile 
+  saveUserProfile,
+  getUserProfile 
 } from '../config/firebase';
 
 interface LoginProps {
   initialSignUp?: boolean;
 }
 
+const INDIAN_LANGUAGES = [
+  'English (India)',
+  'Hindi (हिन्दी)',
+  'Marathi (मराठी)',
+  'Tamil (தமிழ்)',
+  'Telugu (తెలుగు)',
+  'Bengali (বাংলা)',
+  'Gujarati (ગુજરાતી)',
+  'Kannada (ಕನ್ನಡ)',
+  'Malayalam (മലയാളം)',
+  'Punjabi (ਪੰਜਾਬੀ)',
+];
+
+const COMMUNICATOR_ROLES = [
+  'ISL Communicator',
+  'Learner / Student',
+  'Deaf / Hard of Hearing',
+  'Hearing Ally / Family',
+  'Educator / Interpreter',
+  'Healthcare / Service Provider',
+  'General Explorer',
+];
+
 export default function Login({ initialSignUp = false }: LoginProps) {
   const [isSignUp, setIsSignUp] = useState(initialSignUp);
+  const [signUpStep, setSignUpStep] = useState<1 | 2>(1); // Step 1: Credentials, Step 2: Manual Profile Info
+  
+  // Step 1: Credentials
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  // Step 2: Profile Info
+  const [preferredLanguage, setPreferredLanguage] = useState('English (India)');
+  const [role, setRole] = useState('ISL Communicator');
+  const [phone, setPhone] = useState('');
+  const [bio, setBio] = useState('');
+
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -31,18 +68,31 @@ export default function Login({ initialSignUp = false }: LoginProps) {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  // Listen for Google Sign-In redirect results (Crucial for mobile phones / Android WebViews)
+  // Listen for Google Sign-In redirect results (e.g. on mobile/tablets)
   useEffect(() => {
-    getRedirectResult(auth).then((result) => {
+    getRedirectResult(auth).then(async (result) => {
       if (result && result.user) {
-        saveUserProfile(result.user).catch(console.warn);
-        login('firebase-google-' + result.user.uid, {
+        setIsLoading(true);
+        const existingProfile = await getUserProfile(result.user.uid).catch(() => null);
+
+        const userData = {
           id: result.user.uid,
+          name: result.user.displayName || existingProfile?.name || result.user.email?.split('@')[0] || 'Google User',
           email: result.user.email || 'google-user@signx.in',
-          name: result.user.displayName || 'Google User',
-          preferredLanguage: 'English',
-        } as any);
-        setSuccessMsg('Google sign-in successful! Redirecting...');
+          photoURL: result.user.photoURL || existingProfile?.photoURL || undefined,
+          preferredLanguage: existingProfile?.preferredLanguage || 'English (India)',
+          role: existingProfile?.role || 'ISL Communicator',
+          phone: existingProfile?.phone || '',
+          bio: existingProfile?.bio || '',
+          joinedDate: existingProfile?.joinedDate || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+        };
+
+        // Sync with Firestore profile
+        await saveUserProfile(result.user, userData).catch(console.warn);
+
+        // Save to AuthContext state & localStorage
+        login('firebase-google-' + result.user.uid, userData as any);
+        setSuccessMsg('Google sign-in successful! Redirecting to dashboard...');
         navigate('/translator');
       }
     }).catch((err) => {
@@ -68,7 +118,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
       return 'Incorrect password. Please verify and try again.';
     }
     if (code === 'auth/network-request-failed') {
-      return 'Network connection error with Firebase. Please check your internet connection.';
+      return 'Network connection error. Please check your internet connection.';
     }
     if (code === 'auth/too-many-requests') {
       return 'Too many attempts. Please wait a moment and try again.';
@@ -76,7 +126,8 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     return err?.message || 'Authentication error. Please try again.';
   };
 
-  const handleEmailAuth = async (e: React.FormEvent) => {
+  // Step 1 Validation -> Proceed to Profile Step 2
+  const handleProceedToProfileStep = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
@@ -84,61 +135,112 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     const cleanEmail = email.trim().toLowerCase();
     const cleanName = name.trim();
 
-    if (!cleanEmail || !password) {
-      setError('Please provide both email and password.');
+    if (!cleanName || cleanName.length < 2) {
+      setError('Please enter your full name (at least 2 characters).');
+      return;
+    }
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!password || password.length < 6) {
+      setError('Password must be at least 6 characters long.');
       return;
     }
 
-    if (isSignUp) {
-      if (!cleanName || cleanName.length < 2) {
-        setError('Please enter your full name (at least 2 characters).');
-        return;
-      }
-      if (password.length < 6) {
-        setError('Password must be at least 6 characters long.');
-        return;
-      }
-    }
+    // Advance to manual profile setup step
+    setSignUpStep(2);
+  };
 
+  // Complete Manual Sign Up (Step 2 Submission)
+  const handleCompleteManualSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
     setIsLoading(true);
 
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = name.trim();
+
     try {
-      if (isSignUp) {
-        // Fast Account Creation
-        const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
-        saveUserProfile(cred.user, { name: cleanName }).catch(console.warn);
+      // 1. Create User in Firebase Auth
+      const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+      
+      const userProfilePayload = {
+        name: cleanName,
+        email: cleanEmail,
+        preferredLanguage,
+        role,
+        phone: phone.trim(),
+        bio: bio.trim(),
+        joinedDate: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+      };
 
-        login('firebase-token-' + cred.user.uid, {
-          id: cred.user.uid,
-          email: cred.user.email || cleanEmail,
-          name: cleanName,
-          preferredLanguage: 'English',
-        } as any);
+      // 2. Save complete manual profile to Cloud Firestore
+      await saveUserProfile(cred.user, userProfilePayload).catch(console.warn);
 
-        setSuccessMsg('Account created successfully in Firebase! Redirecting...');
+      // 3. Save to AuthContext state & localStorage
+      login('firebase-token-' + cred.user.uid, {
+        id: cred.user.uid,
+        email: cleanEmail,
+        name: cleanName,
+        preferredLanguage,
+        role,
+        phone: phone.trim(),
+        bio: bio.trim(),
+        joinedDate: userProfilePayload.joinedDate,
+      } as any);
+
+      setSuccessMsg('Account & Profile created successfully! Opening dashboard...');
+      setTimeout(() => {
         navigate('/translator');
-      } else {
-        // Fast Login
-        const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-        saveUserProfile(cred.user).catch(console.warn);
-
-        login('firebase-token-' + cred.user.uid, {
-          id: cred.user.uid,
-          email: cred.user.email || cleanEmail,
-          name: cred.user.displayName || cleanEmail.split('@')[0],
-          preferredLanguage: 'English',
-        } as any);
-
-        setSuccessMsg('Login successful! Redirecting...');
-        navigate('/translator');
-      }
+      }, 500);
     } catch (err: any) {
       setError(formatAuthError(err));
       setIsLoading(false);
     }
   };
 
-  // Google Sign-In with auto fallback to redirect on mobile
+  // Standard Login (Sign In mode)
+  const handleStandardSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password) {
+      setError('Please provide both email and password.');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+      
+      // Fetch user profile from Firestore to populate details
+      const existingProfile = await getUserProfile(cred.user.uid).catch(() => null);
+
+      login('firebase-token-' + cred.user.uid, {
+        id: cred.user.uid,
+        email: cred.user.email || cleanEmail,
+        name: existingProfile?.name || cred.user.displayName || cleanEmail.split('@')[0],
+        photoURL: existingProfile?.photoURL || cred.user.photoURL || undefined,
+        preferredLanguage: existingProfile?.preferredLanguage || 'English (India)',
+        role: existingProfile?.role || 'ISL Communicator',
+        phone: existingProfile?.phone || '',
+        bio: existingProfile?.bio || '',
+      } as any);
+
+      setSuccessMsg('Login successful! Redirecting...');
+      navigate('/translator');
+    } catch (err: any) {
+      setError(formatAuthError(err));
+      setIsLoading(false);
+    }
+  };
+
+  // Google Sign-In with automatic fallback to redirect on mobile
   const handleGoogleSignIn = async () => {
     setError('');
     setSuccessMsg('');
@@ -146,19 +248,30 @@ export default function Login({ initialSignUp = false }: LoginProps) {
 
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      saveUserProfile(result.user).catch(console.warn);
+      
+      const existingProfile = await getUserProfile(result.user.uid).catch(() => null);
 
-      login('firebase-google-' + result.user.uid, {
+      const userData = {
         id: result.user.uid,
+        name: result.user.displayName || existingProfile?.name || result.user.email?.split('@')[0] || 'Google User',
         email: result.user.email || 'google-user@signx.in',
-        name: result.user.displayName || 'Google User',
-        preferredLanguage: 'English',
-      } as any);
+        photoURL: result.user.photoURL || existingProfile?.photoURL || undefined,
+        preferredLanguage: existingProfile?.preferredLanguage || 'English (India)',
+        role: existingProfile?.role || 'ISL Communicator',
+        phone: existingProfile?.phone || '',
+        bio: existingProfile?.bio || '',
+        joinedDate: existingProfile?.joinedDate || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+      };
+
+      // Save Google user information to Firestore database
+      await saveUserProfile(result.user, userData).catch(console.warn);
+
+      // Save user profile to AuthContext so Profile page has complete info
+      login('firebase-google-' + result.user.uid, userData as any);
 
       setSuccessMsg('Google sign-in successful! Redirecting...');
       navigate('/translator');
     } catch (err: any) {
-      // If popup fails or not supported (e.g. mobile phone/webview), automatically trigger redirect
       if (err.code === 'auth/operation-not-supported-in-this-environment' || 
           err.code === 'auth/popup-blocked' || 
           err.code === 'auth/popup-closed-by-user') {
@@ -178,18 +291,15 @@ export default function Login({ initialSignUp = false }: LoginProps) {
 
   const switchMode = (toSignUp: boolean) => {
     setIsSignUp(toSignUp);
+    setSignUpStep(1);
     setError('');
     setSuccessMsg('');
-    setName('');
-    setEmail('');
-    setPassword('');
-    setShowPassword(false);
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] flex flex-col justify-between items-center px-4 sm:px-8 py-8 sm:py-12 select-none">
+    <div className="min-h-screen bg-[#FAF7F2] flex flex-col justify-between items-center px-4 sm:px-8 py-8 sm:py-12 select-none selection:bg-coral-200">
       
-      {/* Top Brand Header (Clean, no extra badges) */}
+      {/* Top Brand Header */}
       <header className="w-full max-w-5xl flex items-center justify-between z-10">
         <Link to="/" className="flex items-center gap-2">
           <img 
@@ -233,13 +343,18 @@ export default function Login({ initialSignUp = false }: LoginProps) {
             </button>
           </div>
 
+          {/* Header Title */}
           <div className="text-center space-y-1 mb-5">
             <h1 className="text-xl sm:text-2xl font-extrabold text-charcoal-900 font-display">
-              {isSignUp ? 'Create SignX Account' : 'Welcome Back'}
+              {isSignUp 
+                ? (signUpStep === 1 ? 'Create SignX Account' : 'Complete Your Profile') 
+                : 'Welcome Back'}
             </h1>
             <p className="text-xs sm:text-sm text-charcoal-500">
               {isSignUp 
-                ? 'Register your account to access ISL recognition and translation history.'
+                ? (signUpStep === 1 
+                    ? 'Step 1 of 2: Enter your login credentials' 
+                    : 'Step 2 of 2: Setup your profile before the dashboard')
                 : 'Sign in to access real-time Indian Sign Language recognition.'}
             </p>
           </div>
@@ -259,12 +374,13 @@ export default function Login({ initialSignUp = false }: LoginProps) {
             </div>
           )}
 
-          {/* Form */}
-          <form onSubmit={handleEmailAuth} className="space-y-4" noValidate>
-            
-            {isSignUp && (
+          {/* CASE 1: MANUAL SIGN UP - STEP 1 (Credentials) */}
+          {isSignUp && signUpStep === 1 && (
+            <form onSubmit={handleProceedToProfileStep} className="space-y-4" noValidate>
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-charcoal-700 ml-1">Full Name <span className="text-coral-500">*</span></label>
+                <label className="text-xs font-bold text-charcoal-700 ml-1">
+                  Full Name <span className="text-coral-500">*</span>
+                </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
@@ -274,67 +390,211 @@ export default function Login({ initialSignUp = false }: LoginProps) {
                     placeholder="Enter your full name"
                     required
                     autoComplete="name"
-                    className="signx-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
                   />
                 </div>
               </div>
-            )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-charcoal-700 ml-1">Email Address <span className="text-coral-500">*</span></label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1">
+                  Email Address <span className="text-coral-500">*</span>
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    required
+                    autoComplete="email"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1">
+                  Password <span className="text-coral-500">*</span>
+                </label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password (min 6 chars)"
+                    required
+                    autoComplete="new-password"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-600"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-bold text-sm shadow-btn transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
+              >
+                <span>Next: Setup Profile</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
+
+          {/* CASE 2: MANUAL SIGN UP - STEP 2 (Manual Profile Information Before Dashboard) */}
+          {isSignUp && signUpStep === 2 && (
+            <form onSubmit={handleCompleteManualSignUp} className="space-y-4" noValidate>
+              
+              {/* Preferred Language */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-coral-500" /> Preferred Dialect / Language
+                </label>
+                <select
+                  value={preferredLanguage}
+                  onChange={(e) => setPreferredLanguage(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all bg-white"
+                >
+                  {INDIAN_LANGUAGES.map((lang) => (
+                    <option key={lang} value={lang}>{lang}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Communicator Role */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1 flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5 text-coral-500" /> Communicator Role / Goal
+                </label>
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all bg-white"
+                >
+                  {COMMUNICATOR_ROLES.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Contact Phone Number */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-coral-500" /> Phone Number (Optional)
+                </label>
                 <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  required
-                  autoComplete={isSignUp ? 'email' : 'username'}
-                  className="signx-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
                 />
               </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-charcoal-700 ml-1">
-                Password <span className="text-coral-500">*</span>
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              {/* Bio / Motivation */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-coral-500" /> Short Bio or Purpose (Optional)
+                </label>
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Password (min 6 chars)"
-                  required
-                  autoComplete={isSignUp ? 'new-password' : 'current-password'}
-                  className="signx-input w-full pl-10 pr-10 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  type="text"
+                  value={bio}
+                  onChange={(e) => setBio(e.target.value)}
+                  placeholder="e.g. Learning ISL to communicate with friends"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
                 />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-600"
+                  onClick={() => setSignUpStep(1)}
+                  className="py-2.5 px-3 rounded-xl border border-cream-300 text-charcoal-600 hover:bg-cream-100 text-xs font-bold transition-all flex items-center gap-1"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Back</span>
+                </button>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-bold text-sm shadow-btn transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+                >
+                  <span>{isLoading ? 'Creating Profile...' : 'Complete & Enter Dashboard'}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </form>
+          )}
 
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-bold text-sm shadow-btn transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
-            >
-              <span>{isLoading ? 'Connecting...' : (isSignUp ? 'Create Account' : 'Sign In')}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
+          {/* CASE 3: STANDARD LOGIN (Sign In Mode) */}
+          {!isSignUp && (
+            <form onSubmit={handleStandardSignIn} className="space-y-4" noValidate>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1">Email Address</label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    required
+                    autoComplete="username"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-charcoal-700 ml-1">Password</label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-charcoal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    required
+                    autoComplete="current-password"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-cream-300 focus:border-coral-500 focus:ring-2 focus:ring-coral-100 text-sm outline-none transition-all"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-400 hover:text-charcoal-600"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-700 text-white font-bold text-sm shadow-btn transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50"
+              >
+                <span>{isLoading ? 'Connecting...' : 'Sign In'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
 
           {/* Divider */}
           <div className="relative my-5">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-cream-300" /></div>
-            <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-charcoal-400 font-semibold">Or continue with</span></div>
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-cream-300" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2 text-charcoal-400 font-semibold">Or continue with</span>
+            </div>
           </div>
 
           {/* Google Sign In Button */}
@@ -356,7 +616,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
           {/* Privacy note */}
           <div className="mt-4 text-center">
             <p className="text-[11px] text-charcoal-400">
-              Data is synced securely with Firebase Authentication.
+              Profiles are secured & synced with Google Cloud Firestore.
             </p>
           </div>
         </div>

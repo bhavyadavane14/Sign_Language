@@ -2,10 +2,10 @@ import React, { useRef, useState, useEffect } from 'react';
 import { 
   Camera, CameraOff, Volume1, Volume2, Image as ImageIcon, 
   RotateCw, RefreshCw, MessageSquare, AlertCircle, Sparkles, Check, Info,
-  Copy, Trash2, Undo2
+  Copy, Trash2, Undo2, Globe
 } from 'lucide-react';
 import { useCamera } from '../hooks/useCamera';
-import { useApp } from '../context/AppContext';
+import { useApp, SupportedLanguage } from '../context/AppContext';
 import { useMediaPipeHands } from '../hooks/useMediaPipeHands';
 import SignXHeader from '../components/SignXHeader';
 import HamburgerMenu from '../components/HamburgerMenu';
@@ -16,7 +16,7 @@ import { ttsService, synthesizeSentence } from '../services/ttsService';
 
 export default function Translator() {
   const { isCameraActive, startCamera, stopCamera, switchCamera, videoRef, availableCameras, activeCameraId, error: cameraError } = useCamera();
-  const { t, language } = useApp();
+  const { t, language, setLanguage } = useApp();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Live MediaPipe landmark extraction (Strictly vision preprocessing, no fake classification)
@@ -308,6 +308,79 @@ export default function Translator() {
             {/* Right / Bottom: Translation Card & Status Info matching Screen 4 */}
             <div className="lg:col-span-5 w-full max-w-lg mx-auto space-y-4">
               
+              {/* TRANSLATE LANGUAGE SELECTOR TOOLBAR */}
+              <div className="p-3.5 bg-white rounded-2xl border border-cream-300 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-coral-50 border border-coral-200 flex items-center justify-center text-coral-600 shadow-xs">
+                    <Globe className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal-400 font-display block leading-none">
+                      Translate Into
+                    </span>
+                    <span className="text-xs font-black text-charcoal-900 font-display">
+                      {language === 'Marathi' ? 'मराठी (Marathi)' : (language === 'Hindi' ? 'हिन्दी (Hindi)' : language)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Quick Selector Pills & Dropdown */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {/* Quick Marathi Button */}
+                  <button
+                    type="button"
+                    onClick={() => setLanguage('Marathi')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+                      language === 'Marathi'
+                        ? 'bg-coral-500 text-white shadow-sm ring-2 ring-coral-200'
+                        : 'bg-cream-100 hover:bg-cream-200 text-charcoal-700 border border-cream-300'
+                    }`}
+                  >
+                    <span>मराठी</span>
+                  </button>
+
+                  {/* Quick Hindi Button */}
+                  <button
+                    type="button"
+                    onClick={() => setLanguage('Hindi')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      language === 'Hindi'
+                        ? 'bg-coral-500 text-white shadow-sm ring-2 ring-coral-200'
+                        : 'bg-cream-100 hover:bg-cream-200 text-charcoal-700 border border-cream-300'
+                    }`}
+                  >
+                    <span>हिन्दी</span>
+                  </button>
+
+                  {/* Quick English Button */}
+                  <button
+                    type="button"
+                    onClick={() => setLanguage('English')}
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      language === 'English'
+                        ? 'bg-coral-500 text-white shadow-sm ring-2 ring-coral-200'
+                        : 'bg-cream-100 hover:bg-cream-200 text-charcoal-700 border border-cream-300'
+                    }`}
+                  >
+                    <span>EN</span>
+                  </button>
+
+                  {/* Full Dropdown for all languages */}
+                  <select
+                    value={language}
+                    onChange={(e) => setLanguage(e.target.value as SupportedLanguage)}
+                    className="text-xs font-bold text-charcoal-800 bg-cream-100 hover:bg-cream-200 border border-cream-300 rounded-xl px-2.5 py-1.5 outline-none cursor-pointer focus:ring-2 focus:ring-coral-200"
+                  >
+                    <option value="Marathi">मराठी (Marathi)</option>
+                    <option value="Hindi">हिन्दी (Hindi)</option>
+                    <option value="English">English</option>
+                    <option value="Tamil">தமிழ் (Tamil)</option>
+                    <option value="Telugu">తెలుగు (Telugu)</option>
+                    <option value="Bengali">বাংলা (Bengali)</option>
+                  </select>
+                </div>
+              </div>
+
               {/* 1. CONTINUOUS SENTENCE BUILDER CARD */}
               <div className="signx-card p-5 bg-gradient-to-br from-[#1b3d2b] to-[#122b1e] text-white shadow-card border border-forest-600/40 space-y-3">
                 <div className="flex items-center justify-between">
@@ -343,17 +416,21 @@ export default function Translator() {
                   {sentenceTokens.length > 0 ? (
                     <div>
                       <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
-                        {synthesizedSentence.englishText}
+                        {language === 'English' 
+                          ? synthesizedSentence.englishText 
+                          : (synthesizedSentence.translatedText || synthesizedSentence.englishText)}
                       </h4>
-                      {synthesizedSentence.translatedText && synthesizedSentence.translatedText !== synthesizedSentence.englishText && (
-                        <p className="text-sm font-semibold text-emerald-300 mt-1">
-                          {synthesizedSentence.translatedText}
+                      {language !== 'English' && synthesizedSentence.englishText && (
+                        <p className="text-xs font-medium text-emerald-200/80 mt-1">
+                          Original ISL: {synthesizedSentence.englishText}
                         </p>
                       )}
                     </div>
                   ) : (
                     <p className="text-xs text-emerald-200/70 italic">
-                      Sign in sequence to combine words into whole sentences (e.g. "I am" → "Learning" → "Sign" → "Language")...
+                      {language === 'Marathi'
+                        ? 'पूर्ण वाक्य बनवण्यासाठी एकामागून एक संकेत दाखवा (उदा. "मी" → "सांकेतिक" → "भाषा" → "शिकत आहे")...'
+                        : 'Sign in sequence to combine words into whole sentences (e.g. "I am" → "Learning" → "Sign" → "Language")...'}
                     </p>
                   )}
                 </div>
@@ -366,7 +443,12 @@ export default function Translator() {
                         key={idx}
                         className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 text-emerald-100 border border-white/15 shadow-sm flex items-center gap-1"
                       >
-                        {token}
+                        <span>{token}</span>
+                        {language !== 'English' && (
+                          <span className="text-[11px] font-semibold text-emerald-300">
+                            ({ttsService.translateSign(token, language)})
+                          </span>
+                        )}
                         {idx < sentenceTokens.length - 1 && (
                           <span className="text-emerald-400 font-normal">→</span>
                         )}
@@ -396,7 +478,7 @@ export default function Translator() {
                         className="px-3 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-semibold flex items-center gap-1.5 transition-colors text-xs shadow-sm active:scale-95"
                       >
                         <Volume2 className="w-3.5 h-3.5" />
-                        <span>Speak Sentence</span>
+                        <span>{language === 'Marathi' ? 'मराठीत बोला' : 'Speak Sentence'}</span>
                       </button>
                     </div>
                   </div>
@@ -411,14 +493,34 @@ export default function Translator() {
                     <span>{isModelLoaded ? "Detected Sign" : "Vision Status"}</span>
                   </div>
 
-                  {currentSign && (
-                    <button
-                      onClick={() => setViewMode('output')}
-                      className="text-xs font-bold text-coral-600 hover:text-coral-700 underline"
-                    >
-                      View Details →
-                    </button>
-                  )}
+                  {/* Compact In-Card Translate Dropdown */}
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 bg-cream-100 rounded-lg px-2 py-0.5 border border-cream-300">
+                      <Globe className="w-3 h-3 text-coral-500" />
+                      <select
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value as SupportedLanguage)}
+                        className="text-[11px] font-bold text-charcoal-700 bg-transparent outline-none cursor-pointer"
+                        title="Change translation language"
+                      >
+                        <option value="Marathi">मराठी</option>
+                        <option value="Hindi">हिन्दी</option>
+                        <option value="English">English</option>
+                        <option value="Tamil">தமிழ்</option>
+                        <option value="Telugu">తెలుగు</option>
+                        <option value="Bengali">বাংলা</option>
+                      </select>
+                    </div>
+
+                    {currentSign && (
+                      <button
+                        onClick={() => setViewMode('output')}
+                        className="text-xs font-bold text-coral-600 hover:text-coral-700 underline"
+                      >
+                        Details →
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
@@ -426,10 +528,10 @@ export default function Translator() {
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-charcoal-900 tracking-tight font-display flex items-baseline gap-2 flex-wrap">
                       <span>
                         {isModelLoaded 
-                          ? (currentSign || (isDetecting ? t('detecting') : t('waiting_for_sign')))
+                          ? (currentSign || (isDetecting ? t('detecting') : (language === 'Marathi' ? 'संकेताची प्रतीक्षा करत आहे...' : t('waiting_for_sign'))))
                           : (isDetecting ? "Hand Tracked (MediaPipe)" : t('position_hand'))}
                       </span>
-                      {currentSign && translatedSign && translatedSign.toLowerCase() !== currentSign.toLowerCase() && (
+                      {currentSign && translatedSign && (
                         <span className="text-lg sm:text-xl font-bold text-coral-600 bg-coral-50 px-2.5 py-0.5 rounded-lg border border-coral-200">
                           {translatedSign}
                         </span>
@@ -439,8 +541,8 @@ export default function Translator() {
                     <p className="text-xs text-charcoal-500 mt-1 leading-relaxed">
                       {isModelLoaded 
                         ? (currentSign 
-                            ? `${language}: "${translatedSign || currentSign}" • Click speaker to hear audio` 
-                            : t('show_your_sign'))
+                            ? `${language}: "${translatedSign || currentSign}" • Click speaker to hear audio in ${language}` 
+                            : (language === 'Marathi' ? 'कॅमेऱ्यासमोर हात दाखवा (Show Your Sign)' : t('show_your_sign')))
                         : (isDetecting 
                             ? "21 3D landmarks extracted • Awaiting verified model weights" 
                             : t('position_hand'))}
@@ -449,9 +551,9 @@ export default function Translator() {
 
                   {/* Speaker Button */}
                   <button
-                    onClick={() => handleSpeak(currentSign)}
+                    onClick={() => handleSpeak(translatedSign || currentSign)}
                     aria-label="Speak translated answer"
-                    title={isSpeaking ? "Click to stop speaking" : "Speak translated answer"}
+                    title={isSpeaking ? "Click to stop speaking" : `Speak in ${language}`}
                     className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all shadow-btn active:scale-95 ${
                       isSpeaking 
                         ? 'bg-forest-700 text-white animate-pulse ring-4 ring-forest-200' 

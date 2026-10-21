@@ -6,6 +6,8 @@ import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Translator from './pages/Translator';
 import ISLLearning from './pages/ISLLearning';
+import LearnFromHere from './pages/LearnFromHere';
+import Profile from './pages/Profile';
 import History from './pages/History';
 import Settings from './pages/Settings';
 import About from './pages/About';
@@ -71,6 +73,12 @@ export default function App() {
               <Route path="/translator" element={<Translator />} />
               <Route path="/dashboard" element={<Translator />} />
 
+              {/* Learn From Here: Model Training Videos */}
+              <Route path="/learn-from-here" element={<LearnFromHere />} />
+
+              {/* User Profile Page */}
+              <Route path="/profile" element={<Profile />} />
+
               {/* Screen 7: Learn Sign Language */}
               <Route path="/learn" element={<ISLLearning />} />
 
@@ -83,7 +91,7 @@ export default function App() {
               {/* Screen 10: About SignX */}
               <Route path="/about" element={<About />} />
 
-              {/* Existing Chatbot Page Route */}
+              {/* Chatbot Page Route */}
               <Route path="/chatbot" element={<ChatbotPage />} />
 
               {/* Fallback */}
