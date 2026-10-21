@@ -317,21 +317,30 @@ export function recognizeHandGesture(
     return { sign: "YOU", confidence: 0.98 };
   }
 
-  // [14] A (Clip 2): Closed fist upright with thumb resting along index finger edge
+  // [14] GOOD / THUMBS UP (ISL / Universal): Fist with thumb pointing upright
+  const isThumbsUp = (h.extendedCount === 0 || (h.extendedCount === 1 && !h.isPinkyExtended && !h.isRingExtended && !h.isMiddleExtended)) && 
+                     p[4].y < p[2].y && 
+                     p[4].y < p[8].y - 0.03 && 
+                     p[4].y < p[0].y - 0.05;
+  if (isThumbsUp && p[0].y < 0.85) {
+    return { sign: "GOOD", confidence: 0.98 };
+  }
+
+  // [15] A (Clip 2): Closed fist upright with thumb resting along index finger edge
   const isFistClosed = h.extendedCount === 0;
-  const isThumbOnSide = dist(p[4], p[5]) < 0.12 && p[4].y < p[2].y;
+  const isThumbOnSide = dist(p[4], p[5]) < 0.12 && p[4].y >= p[2].y - 0.02;
   if (isFistClosed && isThumbOnSide && p[0].y < 0.72 && !isNearCheek) {
     return { sign: "A", confidence: 0.98 };
   }
 
-  // [15] B (Clip 2): 4 fingers straight up together, thumb folded flat across palm
+  // [16] B (Clip 2): 4 fingers straight up together, thumb folded flat across palm
   const isFourFingersStraight = h.extendedCount === 4;
   const isThumbFoldedAcross = !h.isThumbExtendedOut;
   if (isFourFingersStraight && areFingersTogether && isThumbFoldedAcross && p[8].y < p[0].y - 0.10) {
     return { sign: "B", confidence: 0.98 };
   }
 
-  // [16] C (Clip 2): Curved C-shape hand
+  // [17] C (Clip 2): Curved C-shape hand
   const isCurvedC = dist(p[4], p[8]) > 0.07 && 
                     dist(p[4], p[8]) < 0.20 && 
                     !h.isIndexExtended && 
@@ -341,10 +350,9 @@ export function recognizeHandGesture(
     return { sign: "C", confidence: 0.96 };
   }
 
-  // [17] HELLO: Open hand upright with fingers spread (waving or showing palm)
-  const isOpenHandUpright = h.extendedCount >= 3 && 
-                            p[8].y < p[0].y - 0.06;
-  if (isOpenHandUpright && !isAtChinOrMouth && !isHandAtForehead) {
+  // [18] HELLO: Open hand upright with fingers spread (waving or showing palm)
+  const isOpenHandUpright = h.extendedCount >= 3 && p[8].y < p[0].y - 0.05;
+  if (isOpenHandUpright && (!areFingersTogether || p[8].y < 0.28 || p[0].y < 0.48)) {
     return { sign: "HELLO", confidence: 0.98 };
   }
 

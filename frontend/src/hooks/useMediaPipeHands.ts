@@ -73,18 +73,10 @@ export function useMediaPipeHands(
         if (!window.Hands) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = '/mediapipe/hands.js';
+            script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
             script.crossOrigin = 'anonymous';
             script.onload = () => resolve();
-            script.onerror = () => {
-              // CDN Fallback
-              const cdnScript = document.createElement('script');
-              cdnScript.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
-              cdnScript.crossOrigin = 'anonymous';
-              cdnScript.onload = () => resolve();
-              cdnScript.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK'));
-              document.head.appendChild(cdnScript);
-            };
+            script.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK'));
             document.head.appendChild(script);
           });
         }
@@ -124,29 +116,16 @@ export function useMediaPipeHands(
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
 
-          if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-            canvas.width = video.videoWidth || 640;
-            canvas.height = video.videoHeight || 480;
+          const w = video.videoWidth || video.clientWidth || 640;
+          const h = video.videoHeight || video.clientHeight || 480;
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
           }
 
-          // Real hand validation (allows hands close to or far from camera)
+          // Direct hand validation: accept any hand with 21 landmarks detected by MediaPipe
           const rawHands = results.multiHandLandmarks || [];
-          const handednessList = results.multiHandedness || [];
-          const validHands = rawHands.filter((hand: any, idx: number) => {
-            if (!hand || hand.length < 21) return false;
-            const score = handednessList[idx]?.score ?? 1.0;
-            if (score < 0.40) return false;
-            const palmDist = Math.sqrt(
-              Math.pow(hand[0].x - hand[9].x, 2) + Math.pow(hand[0].y - hand[9].y, 2)
-            );
-            if (palmDist < 0.04 || palmDist > 0.90) return false;
-            const xVals = hand.map((p: any) => p.x);
-            const yVals = hand.map((p: any) => p.y);
-            const spanX = Math.max(...xVals) - Math.min(...xVals);
-            const spanY = Math.max(...yVals) - Math.min(...yVals);
-            if (spanX < 0.04 || spanY < 0.04) return false;
-            return true;
-          });
+          const validHands = rawHands.filter((hand: any) => Boolean(hand && hand.length >= 21));
 
           const handCount = validHands.length;
 
@@ -270,7 +249,7 @@ export function useMediaPipeHands(
 
   // 2. Stream Camera Frames to MediaPipe Hands
   useEffect(() => {
-    if (!isActive || !state.isReady || !videoRef.current || !handsInstanceRef.current) {
+    if (!isActive) {
       if (cameraInstanceRef.current) {
         try {
           cameraInstanceRef.current.stop();
@@ -283,23 +262,23 @@ export function useMediaPipeHands(
     let animId: number;
 
     async function sendFrameLoop() {
-      if (!isRunning || !isActive) return;
+      if (!isRunning) return;
 
       const video = videoRef.current;
       const hands = handsInstanceRef.current;
 
-      if (video && hands && video.readyState >= 2 && video.videoWidth > 0 && !isProcessingRef.current) {
+      if (video && hands && video.readyState >= 2 && !isProcessingRef.current) {
         isProcessingRef.current = true;
         try {
           await hands.send({ image: video });
-        } catch (e) {
-          console.warn('MediaPipe send frame error:', e);
+        } catch (_) {
+          // Keep frame loop going without stutter
         } finally {
           isProcessingRef.current = false;
         }
       }
 
-      if (isRunning && isActive) {
+      if (isRunning) {
         animId = requestAnimationFrame(sendFrameLoop);
       }
     }
@@ -312,7 +291,7 @@ export function useMediaPipeHands(
         cancelAnimationFrame(animId);
       }
     };
-  }, [isActive, state.isReady, videoRef]);
+  }, [isActive, state.isReady]);
 
   return state;
 }
