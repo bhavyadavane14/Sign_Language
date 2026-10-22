@@ -28,7 +28,8 @@ export default function Translator() {
     confidence, 
     handCount,
     statusText,
-    isModelLoaded 
+    isModelLoaded,
+    error: visionError 
   } = useMediaPipeHands(videoRef, canvasRef, isCameraActive);
 
   // Navigation & UI States
@@ -189,7 +190,7 @@ export default function Translator() {
                 {/* Landmark Canvas with Green Reticle Brackets */}
                 <canvas
                   ref={canvasRef}
-                  className="absolute inset-0 w-full h-full pointer-events-none"
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   style={{ transform: 'scaleX(-1)' }}
                 />
 
@@ -232,13 +233,15 @@ export default function Translator() {
                             : 'bg-amber-400'
                       }`} />
                       <span>
-                        {holdingState && holdingState.progress < 100 
-                          ? `Holding ${holdingState.sign} (${holdingState.progress}%)`
-                          : holdingState && holdingState.progress >= 100
-                            ? `✓ Added "${holdingState.sign}"`
-                            : isDetecting 
-                              ? 'Detecting gestures...' 
-                              : t('position_hand')
+                        {visionError
+                          ? `Vision: ${visionError}`
+                          : holdingState && holdingState.progress < 100 
+                            ? `Holding ${holdingState.sign} (${holdingState.progress}%)`
+                            : holdingState && holdingState.progress >= 100
+                              ? `✓ Added "${holdingState.sign}"`
+                              : isDetecting 
+                                ? 'Detecting gestures...' 
+                                : t('position_hand')
                         }
                       </span>
                     </div>

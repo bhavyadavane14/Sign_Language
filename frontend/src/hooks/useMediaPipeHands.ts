@@ -70,13 +70,26 @@ export function useMediaPipeHands(
 
     async function loadMediaPipe() {
       try {
+        const isCapacitor = Boolean(
+          (window as any).Capacitor?.isNativePlatform?.() || 
+          window.location.protocol === 'capacitor:' || 
+          (window.location.protocol === 'http:' && window.location.hostname === 'localhost' && !window.location.port)
+        );
+
         if (!window.Hands) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
+            script.src = isCapacitor ? '/mediapipe/hands.js' : 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
             script.crossOrigin = 'anonymous';
             script.onload = () => resolve();
-            script.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK'));
+            script.onerror = () => {
+              const fallbackScript = document.createElement('script');
+              fallbackScript.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
+              fallbackScript.crossOrigin = 'anonymous';
+              fallbackScript.onload = () => resolve();
+              fallbackScript.onerror = () => reject(new Error('Failed to load MediaPipe Hands SDK'));
+              document.head.appendChild(fallbackScript);
+            };
             document.head.appendChild(script);
           });
         }
@@ -85,6 +98,9 @@ export function useMediaPipeHands(
 
         const hands = new window.Hands({
           locateFile: (file: string) => {
+            if (isCapacitor || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+              return `/mediapipe/${file}`;
+            }
             return `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${file}`;
           },
         });
@@ -260,6 +276,8 @@ export function useMediaPipeHands(
 
     let isRunning = true;
     let animId: number;
+    let offscreenCanvas: HTMLCanvasElement | null = null;
+    let offscreenCtx: CanvasRenderingContext2D | null = null;
 
     async function sendFrameLoop() {
       if (!isRunning) return;
@@ -267,12 +285,41 @@ export function useMediaPipeHands(
       const video = videoRef.current;
       const hands = handsInstanceRef.current;
 
-      if (video && hands && video.readyState >= 2 && !isProcessingRef.current) {
+      if (
+        video && 
+        hands && 
+        !video.paused && 
+        video.readyState >= 2 && 
+        video.videoWidth > 0 && 
+        video.videoHeight > 0 && 
+        !isProcessingRef.current
+      ) {
         isProcessingRef.current = true;
         try {
-          await hands.send({ image: video });
-        } catch (_) {
-          // Keep frame loop going without stutter
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+
+          if (!offscreenCanvas) {
+            offscreenCanvas = document.createElement('canvas');
+            offscreenCtx = offscreenCanvas.getContext('2d', { willReadFrequently: true });
+          }
+
+          if (offscreenCanvas.width !== vw || offscreenCanvas.height !== vh) {
+            offscreenCanvas.width = vw;
+            offscreenCanvas.height = vh;
+          }
+
+          if (offscreenCtx) {
+            offscreenCtx.drawImage(video, 0, 0, vw, vh);
+            await hands.send({ image: offscreenCanvas });
+          } else {
+            await hands.send({ image: video });
+          }
+        } catch (frameErr) {
+          console.warn('Frame processing attempt notice:', frameErr);
+          try {
+            await hands.send({ image: video });
+          } catch (_) {}
         } finally {
           isProcessingRef.current = false;
         }

@@ -217,8 +217,8 @@ export function recognizeHandGesture(
   const h = analyzeHand(primaryHand);
 
   // NEUTRAL / RESTING FILTER:
-  // If hand is resting low down near bottom of camera frame
-  if (p[0].y > 0.88) {
+  // Only discard as resting if wrist is right at bottom edge AND fingers are folded down
+  if (p[0].y > 0.95 && h.extendedCount <= 1) {
     return { sign: null, confidence: 0 }; // Hand resting down low
   }
 
