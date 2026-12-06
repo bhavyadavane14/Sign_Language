@@ -101,15 +101,104 @@ function analyzeHand(hand: HandLandmark[]): HandAnalysis {
 }
 
 /**
- * Normalizes input into an array of hands.
+ * Validates that a 21-landmark MediaPipe detection is an anatomically plausible
+ * human hand rather than a false lock on clothing folds, neck/collar shadows,
+ * or background edges.
+ *
+ * Thresholds are grounded in the SignX-AI-Lab 28,049-hand dataset distribution:
+ * - mp_conf p01=0.6525, median=0.9870
+ * - palm_3d min=0.0201, p01=0.0566, max=0.2775
+ * - bbox_max p01=0.1021, p99=0.3805
+ * - aspect p99=5.3011
+ */
+export function isValidDetectedHand(
+  hand: HandLandmark[] | null | undefined,
+  handednessScore?: number
+): boolean {
+  if (!hand || !Array.isArray(hand) || hand.length < 21) {
+    return false;
+  }
+
+  if (typeof handednessScore === 'number' && (!Number.isFinite(handednessScore) || handednessScore < 0.68)) {
+    return false;
+  }
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  let inFrameCount = 0;
+
+  for (let i = 0; i < 21; i++) {
+    const pt = hand[i];
+    if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {
+      return false;
+    }
+    const z = Number.isFinite(pt.z) ? pt.z : 0;
+    if (Math.abs(z) > 1.5) return false;
+    if (pt.x >= -0.05 && pt.x <= 1.05 && pt.y >= -0.05 && pt.y <= 1.05) {
+      inFrameCount += 1;
+    }
+    if (pt.x < minX) minX = pt.x;
+    if (pt.x > maxX) maxX = pt.x;
+    if (pt.y < minY) minY = pt.y;
+    if (pt.y > maxY) maxY = pt.y;
+  }
+
+  // Reject partial/edge-clipped detections where more than a finger/wrist leaves frame
+  if (inFrameCount < 16) {
+    return false;
+  }
+
+  const bboxW = maxX - minX;
+  const bboxH = maxY - minY;
+  const bboxMin = Math.min(bboxW, bboxH);
+  const bboxMax = Math.max(bboxW, bboxH);
+  if (bboxMax < 0.045 || bboxMax > 0.75 || bboxMin < 0.018) {
+    return false;
+  }
+  const aspect = bboxMax / Math.max(bboxMin, 1e-5);
+  if (aspect > 6.5) {
+    return false;
+  }
+
+  // 3D palm scale: wrist (0) -> middle MCP (9)
+  const palmScale = dist(hand[0], hand[9]);
+  if (!Number.isFinite(palmScale) || palmScale < 0.028 || palmScale > 0.48) {
+    return false;
+  }
+
+  // Anatomical finger bone chains: prevent degenerate points clustered in one spot
+  const chains: [number, number, number, number][] = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12],
+    [13, 14, 15, 16],
+    [17, 18, 19, 20],
+  ];
+  let totalFingerLen = 0;
+  for (const [a, b, c, d] of chains) {
+    totalFingerLen += dist(hand[a], hand[b]) + dist(hand[b], hand[c]) + dist(hand[c], hand[d]);
+  }
+  const meanFingerLen = totalFingerLen / chains.length;
+  if (meanFingerLen < palmScale * 0.35) {
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * Normalizes input into an array of anatomically valid hands.
  */
 function toHandsList(input: HandLandmark[][] | HandLandmark[] | null): HandLandmark[][] {
   if (!input || !Array.isArray(input) || input.length === 0) return [];
   if (Array.isArray(input[0])) {
-    return (input as HandLandmark[][]).filter(h => h && h.length >= 21);
+    return (input as HandLandmark[][]).filter(h => isValidDetectedHand(h));
   }
   if (input.length >= 21 && typeof (input[0] as HandLandmark).x === 'number') {
-    return [input as HandLandmark[]];
+    const single = input as HandLandmark[];
+    return isValidDetectedHand(single) ? [single] : [];
   }
   return [];
 }

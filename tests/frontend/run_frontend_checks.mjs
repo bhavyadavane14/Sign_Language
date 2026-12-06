@@ -154,3 +154,15 @@ test('Firebase auth profile helpers enforce non-blocking timeout to prevent logi
   assert.ok(fbSrc.includes('Promise.race'));
   assert.ok(loginSrc.includes('getUserProfile(cred.user.uid, 600)'));
 });
+
+test('Hand detection enforces full model complexity, confidence gates, and anatomical validation against clothing', () => {
+  const hookSrc = readSrc('hooks/useMediaPipeHands.ts');
+  const recSrc = readSrc('services/handGestureRecognizer.ts');
+  assert.ok(recSrc.includes('isValidDetectedHand'));
+  assert.ok(recSrc.includes('handednessScore < 0.68'));
+  assert.ok(hookSrc.includes('modelComplexity: 1'));
+  assert.ok(hookSrc.includes('minDetectionConfidence: 0.72'));
+  assert.ok(hookSrc.includes('minTrackingConfidence: 0.68'));
+  assert.ok(hookSrc.includes('entryConfirmStreakRef'));
+  assert.ok(hookSrc.includes('smoothedHandsRef'));
+});

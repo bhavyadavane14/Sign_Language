@@ -58,7 +58,7 @@ def _get_detector():
             hands = mp.solutions.hands.Hands(
                 static_image_mode=True,
                 max_num_hands=1,
-                min_detection_confidence=0.45,
+                min_detection_confidence=0.65,
             )
             _detector_type = "solutions"
             _detector_instance = hands
@@ -87,8 +87,8 @@ def _get_two_hand_detector():
                 base_options=mp_python.BaseOptions(model_asset_path=TASK_MODEL_PATH),
                 running_mode=vision.RunningMode.IMAGE,
                 num_hands=2,
-                min_hand_detection_confidence=0.40,
-                min_hand_presence_confidence=0.40,
+                min_hand_detection_confidence=0.65,
+                min_hand_presence_confidence=0.65,
             )
             detector = vision.HandLandmarker.create_from_options(options)
             _two_hand_detector_type = "tasks"
@@ -103,7 +103,7 @@ def _get_two_hand_detector():
             hands = mp.solutions.hands.Hands(
                 static_image_mode=True,
                 max_num_hands=2,
-                min_detection_confidence=0.40,
+                min_detection_confidence=0.65,
             )
             _two_hand_detector_type = "solutions"
             _two_hand_detector_instance = hands
@@ -133,6 +133,52 @@ def decode_base64_image(image_b64: str) -> Optional[np.ndarray]:
     except Exception as e:
         logger.error(f"Base64 decode error: {e}")
         return None
+
+
+def is_valid_hand_landmarks(
+    coords_21x3: np.ndarray,
+    score: Optional[float] = None,
+    min_score: float = 0.65,
+) -> bool:
+    """
+    Validate extracted 21x3 hand landmarks against empirical anatomy & frame bounds
+    so clothing folds, neck/collar shadows, and background edges are rejected.
+    """
+    if score is not None and (not math.isfinite(score) or score < min_score):
+        return False
+
+    pts = np.asarray(coords_21x3, dtype=np.float32)
+    if pts.shape != (21, 3) or not np.all(np.isfinite(pts)):
+        return False
+
+    xs = pts[:, 0]
+    ys = pts[:, 1]
+    in_frame = int(np.sum((xs >= -0.05) & (xs <= 1.05) & (ys >= -0.05) & (ys <= 1.05)))
+    if in_frame < 16:
+        return False
+
+    bbox_w = float(xs.max() - xs.min())
+    bbox_h = float(ys.max() - ys.min())
+    bbox_min = min(bbox_w, bbox_h)
+    bbox_max = max(bbox_w, bbox_h)
+    if bbox_max < 0.04 or bbox_max > 0.78 or bbox_min < 0.015:
+        return False
+    if bbox_max / max(bbox_min, 1e-5) > 6.5:
+        return False
+
+    palm_3d = float(np.linalg.norm(pts[9] - pts[0]))
+    if not math.isfinite(palm_3d) or palm_3d < 0.022 or palm_3d > 0.50:
+        return False
+
+    chains = ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12), (13, 14, 15, 16), (17, 18, 19, 20))
+    total_chain = sum(
+        float(np.linalg.norm(pts[b] - pts[a]) + np.linalg.norm(pts[c] - pts[b]) + np.linalg.norm(pts[d] - pts[c]))
+        for a, b, c, d in chains
+    )
+    if (total_chain / 5.0) < palm_3d * 0.35:
+        return False
+
+    return True
 
 
 def canonicalize_landmarks(coords: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
@@ -219,12 +265,20 @@ def extract_landmarks(image_b64: str) -> Optional[np.ndarray]:
             import mediapipe as mp
             mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=img_rgb)
             res = detector.detect(mp_img)
+            handed_list = getattr(res, "handedness", None) or []
             if res.hand_landmarks and len(res.hand_landmarks) > 0:
-                landmarks_raw = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.hand_landmarks[0]])
+                cand = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.hand_landmarks[0]], dtype=np.float32)
+                score = float(handed_list[0][0].score) if (len(handed_list) > 0 and handed_list[0] and hasattr(handed_list[0][0], "score")) else None
+                if is_valid_hand_landmarks(cand, score=score):
+                    landmarks_raw = cand
         else:
             res = detector.process(img_rgb)
+            handed_list = getattr(res, "multi_handedness", None) or []
             if res.multi_hand_landmarks and len(res.multi_hand_landmarks) > 0:
-                landmarks_raw = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.multi_hand_landmarks[0].landmark])
+                cand = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in res.multi_hand_landmarks[0].landmark], dtype=np.float32)
+                score = float(handed_list[0].classification[0].score) if (len(handed_list) > 0 and handed_list[0].classification) else None
+                if is_valid_hand_landmarks(cand, score=score):
+                    landmarks_raw = cand
 
         if landmarks_raw is None or len(landmarks_raw) != 21:
             return None
@@ -262,8 +316,13 @@ def extract_two_hands_from_image(
                     continue
                 arr = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in lms], dtype=np.float32)
                 side = ""
+                score = None
                 if idx < len(handed_list) and handed_list[idx]:
                     side = str(getattr(handed_list[idx][0], "category_name", "")).strip().lower()
+                    if hasattr(handed_list[idx][0], "score"):
+                        score = float(handed_list[idx][0].score)
+                if not is_valid_hand_landmarks(arr, score=score):
+                    continue
                 if side == "right" and right_pts is None:
                     right_pts = arr
                 elif side == "left" and left_pts is None:
@@ -283,8 +342,13 @@ def extract_two_hands_from_image(
                     dtype=np.float32,
                 )
                 side = ""
+                score = None
                 if idx < len(handed_list) and handed_list[idx].classification:
                     side = str(handed_list[idx].classification[0].label).strip().lower()
+                    if hasattr(handed_list[idx].classification[0], "score"):
+                        score = float(handed_list[idx].classification[0].score)
+                if not is_valid_hand_landmarks(arr, score=score):
+                    continue
                 if side == "right" and right_pts is None:
                     right_pts = arr
                 elif side == "left" and left_pts is None:

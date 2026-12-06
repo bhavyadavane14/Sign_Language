@@ -22,6 +22,7 @@ from app.ml.preprocessing import (
     extract_features_from_coords,
     extract_landmarks,
     extract_two_hands_from_image,
+    is_valid_hand_landmarks,
 )
 from app.ml.sentence_builder import SentenceBuilder
 from app.ml.temporal_adapter import (
@@ -308,11 +309,11 @@ class InferenceEngine:
                 return self._run_temporal_step(left_pts, right_pts, sess, result, eff_thresh)
 
             primary = left_pts if left_pts is not None else right_pts
-            if primary is None:
+            if primary is None or not is_valid_hand_landmarks(primary):
                 sb_res = sb.process_prediction(None, 0.0)
                 result["sentence"] = sb_res["sentence"]
                 result["signs"] = sb_res["signs"]
-                self._apply_status(result, "no_detection", "No hand detected in landmarks payload")
+                self._apply_status(result, "no_detection", "No valid hand detected in landmarks payload")
                 return result
 
             result["hand_detected"] = True

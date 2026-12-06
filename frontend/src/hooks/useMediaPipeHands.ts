@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { 
   HandLandmark, 
   drawSignXReticle, 
+  isValidDetectedHand,
   recognizeHandGesture 
 } from '../services/handGestureRecognizer';
 import { translatorService } from '../services/translatorService';
@@ -75,6 +76,9 @@ export function useMediaPipeHands(
   // Temporal smoothing & frame buffer for stable gesture recognition
   const temporalBufferRef = useRef<Array<Array<{ landmarks: HandLandmark[]; handedness?: string }>>>([]);
   const emptyStreakRef = useRef<number>(0);
+  const entryConfirmStreakRef = useRef<number>(0);
+  const hadActiveHandRef = useRef<boolean>(false);
+  const smoothedHandsRef = useRef<HandLandmark[][]>([]);
   const recentPredictionsRef = useRef<Array<{ sign: string; conf: number }>>([]);
   const lastStableSignRef = useRef<string | null>(null);
   const lastBackendCallRef = useRef<number>(0);
@@ -85,6 +89,9 @@ export function useMediaPipeHands(
   const resetSession = useCallback(() => {
     temporalBufferRef.current = [];
     emptyStreakRef.current = 0;
+    entryConfirmStreakRef.current = 0;
+    hadActiveHandRef.current = false;
+    smoothedHandsRef.current = [];
     recentPredictionsRef.current = [];
     lastStableSignRef.current = null;
     translatorService.resetSession(sessionIdRef.current);
@@ -163,9 +170,9 @@ export function useMediaPipeHands(
 
         hands.setOptions({
           maxNumHands: 2,
-          modelComplexity: 0,
-          minDetectionConfidence: 0.50,
-          minTrackingConfidence: 0.50,
+          modelComplexity: 1,
+          minDetectionConfidence: 0.72,
+          minTrackingConfidence: 0.68,
         });
 
         hands.onResults((results: any) => {
@@ -195,20 +202,61 @@ export function useMediaPipeHands(
             canvas.height = h;
           }
 
-          // Direct hand validation: accept any hand with 21 landmarks detected by MediaPipe
+          // Strict multi-stage validation: handedness confidence + anatomical geometry
           const rawHands = results.multiHandLandmarks || [];
-          const validHands = rawHands.filter((hand: any) => Boolean(hand && hand.length >= 21));
+          const rawHandedness = results.multiHandedness || [];
+          const validEntries: Array<{ landmarks: HandLandmark[]; handedness?: string }> = [];
+          for (let idx = 0; idx < rawHands.length; idx++) {
+            const handPts = rawHands[idx] as HandLandmark[];
+            const handedMeta = rawHandedness[idx];
+            const score = typeof handedMeta?.score === 'number' ? handedMeta.score : undefined;
+            if (isValidDetectedHand(handPts, score)) {
+              validEntries.push({
+                landmarks: handPts,
+                handedness: handedMeta?.label || undefined,
+              });
+            }
+          }
 
-          const handCount = validHands.length;
+          // Consecutive entry confirmation prevents 1-frame clothing/background blips
+          if (validEntries.length > 0) {
+            entryConfirmStreakRef.current += 1;
+            emptyStreakRef.current = 0;
+          } else {
+            entryConfirmStreakRef.current = 0;
+          }
+
+          const isConfirmedHand = validEntries.length > 0 && entryConfirmStreakRef.current >= 2;
+          const handCount = isConfirmedHand ? validEntries.length : 0;
 
           if (handCount > 0) {
-            const primaryHand = (validHands[0] || []) as HandLandmark[];
-            emptyStreakRef.current = 0;
+            // Temporal EMA smoothing with anti-teleport reset if tracking jumps across scene
+            const prevSmoothed = smoothedHandsRef.current;
+            const nextSmoothed: HandLandmark[][] = validEntries.map((entry, idx) => {
+              const curr = entry.landmarks;
+              const prev = prevSmoothed[idx];
+              if (!prev || prev.length !== 21) {
+                return curr.map(p => ({ x: p.x, y: p.y, z: p.z || 0 }));
+              }
+              const wristJump = Math.hypot(curr[0].x - prev[0].x, curr[0].y - prev[0].y);
+              if (wristJump > 0.35) {
+                return curr.map(p => ({ x: p.x, y: p.y, z: p.z || 0 }));
+              }
+              const alpha = 0.65;
+              return curr.map((p, j) => ({
+                x: alpha * p.x + (1 - alpha) * prev[j].x,
+                y: alpha * p.y + (1 - alpha) * prev[j].y,
+                z: alpha * (p.z || 0) + (1 - alpha) * (prev[j].z || 0),
+              }));
+            });
+            smoothedHandsRef.current = nextSmoothed;
+            hadActiveHandRef.current = true;
 
-            const handedList = results.multiHandedness || [];
-            const handsPayload = validHands.map((handPts: HandLandmark[], idx: number) => ({
-              landmarks: handPts,
-              handedness: handedList[idx]?.label || undefined,
+            const validHands = nextSmoothed;
+            const primaryHand = (validHands[0] || []) as HandLandmark[];
+            const handsPayload = validEntries.map((entry, idx) => ({
+              landmarks: validHands[idx],
+              handedness: entry.handedness,
             }));
             temporalBufferRef.current.push(handsPayload);
             if (temporalBufferRef.current.length > 30) {
@@ -245,6 +293,23 @@ export function useMediaPipeHands(
               const dominantConf = counts[dominantSign]
                 ? counts[dominantSign].confSum / counts[dominantSign].count
                 : 0.0;
+
+              if (maxCount < 2) {
+                setState(s => ({
+                  ...s,
+                  isDetecting: true,
+                  handCount,
+                  bufferedFrames: bufLen,
+                  detectionPhase: 'buffering',
+                  landmarks: primaryHand,
+                  detectedSign: null,
+                  confidence: dominantConf,
+                  statusText: `${handCount > 1 ? 'Both hands detected: ' : ''}Stabilizing gesture...`,
+                  isModelLoaded: true,
+                }));
+                return;
+              }
+
               lastStableSignRef.current = dominantSign;
 
               setState(s => ({
@@ -373,11 +438,16 @@ export function useMediaPipeHands(
               }));
             }
           } else {
-            // No hands in frame
+            // No confirmed hand in frame (includes rejected clothing/background detections & single-frame blips)
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             emptyStreakRef.current += 1;
             if (emptyStreakRef.current >= 5) {
               temporalBufferRef.current = [];
+              smoothedHandsRef.current = [];
+              if (hadActiveHandRef.current) {
+                hadActiveHandRef.current = false;
+                translatorService.resetSession(sessionIdRef.current);
+              }
             }
             recentPredictionsRef.current = [];
             lastStableSignRef.current = null;

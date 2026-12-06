@@ -166,10 +166,16 @@ def _palm_normalize_3d(
     if pts.shape != (21, 3) or not np.all(np.isfinite(pts)):
         return np.zeros(3, dtype=np.float32), np.zeros(63, dtype=np.float32), False
 
+    bbox_w = float(pts[:, 0].max() - pts[:, 0].min())
+    bbox_h = float(pts[:, 1].max() - pts[:, 1].min())
+    bbox_max = max(bbox_w, bbox_h)
+    bbox_min = min(bbox_w, bbox_h)
     wrist = pts[0].copy()
     rel = pts - wrist
     scale = float(np.linalg.norm(rel[9]))
-    if not np.isfinite(scale) or scale < min_palm_scale:
+    if not np.isfinite(scale) or scale < 0.015 or bbox_max < 0.03 or bbox_min < 0.01 or (bbox_max / max(bbox_min, 1e-5)) > 7.5:
+        return np.zeros(3, dtype=np.float32), np.zeros(63, dtype=np.float32), False
+    if scale < min_palm_scale:
         scale = min_palm_scale
     norm_pts = rel / scale
     norm_pts[0] = 0.0  # pin wrist-relative origin strictly to zero
