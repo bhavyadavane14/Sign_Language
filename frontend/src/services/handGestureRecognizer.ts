@@ -49,6 +49,41 @@ function dist(p1: HandLandmark, p2: HandLandmark): number {
   );
 }
 
+function vecSub(a: HandLandmark, b: HandLandmark): [number, number, number] {
+  return [a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0)];
+}
+
+function jointCosine(a: HandLandmark, b: HandLandmark, c: HandLandmark): number {
+  const [x1, y1, z1] = vecSub(b, a);
+  const [x2, y2, z2] = vecSub(c, b);
+  const n1 = Math.hypot(x1, y1, z1);
+  const n2 = Math.hypot(x2, y2, z2);
+  if (n1 < 1e-6 || n2 < 1e-6) return 0;
+  return (x1 * x2 + y1 * y2 + z1 * z2) / (n1 * n2);
+}
+
+function isFingerExtended(
+  hand: HandLandmark[],
+  mcp: number,
+  pip: number,
+  dip: number,
+  tip: number
+): boolean {
+  const wrist = hand[0];
+  const dTipWrist = dist(hand[tip], wrist);
+  const dPipWrist = dist(hand[pip], wrist);
+  const dTipMcp = dist(hand[tip], hand[mcp]);
+  const dPipMcp = dist(hand[pip], hand[mcp]);
+  const straightness = jointCosine(hand[mcp], hand[pip], hand[dip]);
+  const tipAlign = jointCosine(hand[pip], hand[dip], hand[tip]);
+  return (
+    dTipWrist > dPipWrist * 1.10 &&
+    dTipMcp > dPipMcp * 1.32 &&
+    straightness > 0.35 &&
+    tipAlign > 0.25
+  );
+}
+
 interface HandAnalysis {
   wrist: HandLandmark;
   palmScale: number;
@@ -58,32 +93,57 @@ interface HandAnalysis {
   isPinkyExtended: boolean;
   isThumbExtendedOut: boolean;
   isThumbPointingUp: boolean;
+  isThumbTuckedAcrossPalm: boolean;
   extendedCount: number;
-  dThumbIndex: number;
-  dIndexMiddle: number;
+  dThumbIndexNorm: number;
+  dThumbMiddleNorm: number;
+  dThumbRingNorm: number;
+  dIndexMiddleNorm: number;
+  dMiddleRingNorm: number;
+  dRingPinkyNorm: number;
+  meanFingerSpreadNorm: number;
 }
 
 function analyzeHand(hand: HandLandmark[]): HandAnalysis {
   const wrist = hand[0];
-  const palmScale = dist(wrist, hand[9]) || 0.18;
+  const palmScale = Math.max(dist(wrist, hand[9]), 0.03);
 
-  // Extension tests (distance from wrist compared to MCP joint)
-  const isIndexExtended = dist(hand[8], wrist) > dist(hand[5], wrist) * 1.15;
-  const isMiddleExtended = dist(hand[12], wrist) > dist(hand[9], wrist) * 1.15;
-  const isRingExtended = dist(hand[16], wrist) > dist(hand[13], wrist) * 1.15;
-  const isPinkyExtended = dist(hand[20], wrist) > dist(hand[17], wrist) * 1.15;
+  const isIndexExtended = isFingerExtended(hand, 5, 6, 7, 8);
+  const isMiddleExtended = isFingerExtended(hand, 9, 10, 11, 12);
+  const isRingExtended = isFingerExtended(hand, 13, 14, 15, 16);
+  const isPinkyExtended = isFingerExtended(hand, 17, 18, 19, 20);
 
-  const thumbSpread = dist(hand[4], hand[9]) / palmScale;
-  const isThumbExtendedOut = thumbSpread > 0.65;
-  const isThumbPointingUp = dist(hand[4], wrist) > dist(hand[2], wrist) * 1.15;
+  const thumbCos = jointCosine(hand[1], hand[2], hand[4]);
+  const thumbToIndexMcpNorm = dist(hand[4], hand[5]) / palmScale;
+  const thumbToPinkyMcpNorm = dist(hand[4], hand[17]) / palmScale;
+  const isThumbExtendedOut =
+    thumbToIndexMcpNorm > 0.56 &&
+    thumbToPinkyMcpNorm > 0.92 &&
+    thumbCos > 0.40;
 
-  const extendedCount = (isIndexExtended ? 1 : 0) + 
-                        (isMiddleExtended ? 1 : 0) + 
-                        (isRingExtended ? 1 : 0) + 
-                        (isPinkyExtended ? 1 : 0);
+  const isThumbPointingUp =
+    (hand[2].y - hand[4].y) / palmScale > 0.35 &&
+    (hand[5].y - hand[4].y) / palmScale > 0.22 &&
+    dist(hand[4], wrist) > dist(hand[2], wrist) * 1.15 &&
+    thumbCos > 0.45;
 
-  const dThumbIndex = dist(hand[4], hand[8]);
-  const dIndexMiddle = dist(hand[8], hand[12]);
+  const isThumbTuckedAcrossPalm =
+    dist(hand[4], hand[13]) / palmScale < 0.52 ||
+    (dist(hand[4], hand[9]) < dist(hand[4], hand[5]) && dist(hand[4], hand[9]) / palmScale < 0.55);
+
+  const extendedCount =
+    (isIndexExtended ? 1 : 0) +
+    (isMiddleExtended ? 1 : 0) +
+    (isRingExtended ? 1 : 0) +
+    (isPinkyExtended ? 1 : 0);
+
+  const dThumbIndexNorm = dist(hand[4], hand[8]) / palmScale;
+  const dThumbMiddleNorm = dist(hand[4], hand[12]) / palmScale;
+  const dThumbRingNorm = dist(hand[4], hand[16]) / palmScale;
+  const dIndexMiddleNorm = dist(hand[8], hand[12]) / palmScale;
+  const dMiddleRingNorm = dist(hand[12], hand[16]) / palmScale;
+  const dRingPinkyNorm = dist(hand[16], hand[20]) / palmScale;
+  const meanFingerSpreadNorm = (dIndexMiddleNorm + dMiddleRingNorm + dRingPinkyNorm) / 3.0;
 
   return {
     wrist,
@@ -94,9 +154,15 @@ function analyzeHand(hand: HandLandmark[]): HandAnalysis {
     isPinkyExtended,
     isThumbExtendedOut,
     isThumbPointingUp,
+    isThumbTuckedAcrossPalm,
     extendedCount,
-    dThumbIndex,
-    dIndexMiddle,
+    dThumbIndexNorm,
+    dThumbMiddleNorm,
+    dThumbRingNorm,
+    dIndexMiddleNorm,
+    dMiddleRingNorm,
+    dRingPinkyNorm,
+    meanFingerSpreadNorm,
   };
 }
 
@@ -216,236 +282,264 @@ export function recognizeHandGesture(
   }
 
   // -------------------------------------------------------------------------
-  // 1. TWO-HAND (BIMANUAL) GESTURES
+  // 1. TWO-HAND (BIMANUAL) GESTURES — Strictly Scale-Normalized
   // -------------------------------------------------------------------------
   if (hands.length >= 2) {
     const handA = hands[0];
     const handB = hands[1];
     const a = analyzeHand(handA);
     const b = analyzeHand(handB);
+    const avgScale = Math.max((a.palmScale + b.palmScale) * 0.5, 0.03);
 
-    // [A] MEET: Both index fingers extended vertically pointing up, approaching each other
-    if (a.isIndexExtended && b.isIndexExtended && !a.isPinkyExtended && !b.isPinkyExtended) {
-      const indexTipDist = dist(handA[8], handB[8]);
-      if (indexTipDist < 0.28) {
-        return { sign: "MEET", confidence: 0.98 };
-      }
-    }
-
-    // [B] LEARNING: Non-dominant hand flat, dominant hand at head
-    const oneFlatBook = a.extendedCount >= 3 || b.extendedCount >= 3;
-    const oneHandAtHead = handA[8].y < 0.30 || handB[8].y < 0.30;
-    if (oneFlatBook && oneHandAtHead) {
-      return { sign: "LEARNING", confidence: 0.98 };
-    }
-
-    // [C] NICE: Flat open hand sliding across flat palm
-    const oneFlatHorizontal = (a.extendedCount >= 3 && Math.abs(handA[8].y - handA[5].y) < 0.12) ||
-                              (b.extendedCount >= 3 && Math.abs(handB[8].y - handB[5].y) < 0.12);
-    const palmDist = dist(handA[9], handB[9]);
-    if (oneFlatHorizontal && palmDist < 0.25) {
-      return { sign: "NICE", confidence: 0.96 };
-    }
-
-    // [D] SIGN: Both hands with extended index fingers rotating / signing
-    if (a.isIndexExtended && b.isIndexExtended && !a.isRingExtended && !b.isRingExtended) {
-      const wristDistY = Math.abs(handA[0].y - handB[0].y);
-      if (wristDistY < 0.22) {
-        return { sign: "SIGN", confidence: 0.96 };
-      }
-    }
-
-    // [E] LANGUAGE: Both hands moving outward with 'L' shapes
-    const aIsL = a.isIndexExtended && a.isThumbExtendedOut && !a.isMiddleExtended && !a.isRingExtended;
-    const bIsL = b.isIndexExtended && b.isThumbExtendedOut && !b.isMiddleExtended && !b.isRingExtended;
-    if (aIsL && bIsL) {
-      return { sign: "LANGUAGE", confidence: 0.99 };
-    }
-
-    // [F] BALL: Both hands cupped forming ball shape and moving
-    const bothCupped = a.extendedCount <= 3 && b.extendedCount <= 3 && dist(handA[9], handB[9]) < 0.35;
-    if (bothCupped && Math.abs(handA[0].y - handB[0].y) < 0.15 && handA[0].y < 0.68) {
-      return { sign: "BALL", confidence: 0.96 };
-    }
-
-    // [HELP]: One hand flat horizontal base, other hand a fist with thumb up
-    const aIsFlatBase = a.extendedCount >= 3 && Math.abs(handA[8].y - handA[0].y) < 0.18;
+    // [HELP]: One hand flat horizontal base (4 straight fingers), other fist with thumb up
+    const aIsFlatBase =
+      a.extendedCount === 4 && Math.abs(handA[8].y - handA[0].y) < 0.85 * a.palmScale;
     const bIsFistUp = b.extendedCount === 0 && b.isThumbPointingUp;
-    const bIsFlatBase = b.extendedCount >= 3 && Math.abs(handB[8].y - handB[0].y) < 0.18;
+    const bIsFlatBase =
+      b.extendedCount === 4 && Math.abs(handB[8].y - handB[0].y) < 0.85 * b.palmScale;
     const aIsFistUp = a.extendedCount === 0 && a.isThumbPointingUp;
     if ((aIsFlatBase && bIsFistUp) || (bIsFlatBase && aIsFistUp)) {
-      return { sign: "HELP", confidence: 0.99 };
+      return { sign: 'HELP', confidence: 0.96 };
     }
 
-    // [STRONG]: Both hands clenched fists raised at chest/shoulder level
-    if (a.extendedCount === 0 && b.extendedCount === 0 && handA[0].y < 0.72 && handB[0].y < 0.72 && Math.abs(handA[0].y - handB[0].y) < 0.20) {
-      return { sign: "STRONG", confidence: 0.98 };
+    // [STRONG]: Both hands clenched fists raised level & separated
+    if (
+      a.extendedCount === 0 &&
+      b.extendedCount === 0 &&
+      !a.isThumbPointingUp &&
+      !b.isThumbPointingUp &&
+      handA[0].y < 0.82 &&
+      handB[0].y < 0.82 &&
+      Math.abs(handA[0].y - handB[0].y) < 1.2 * avgScale &&
+      dist(handA[0], handB[0]) / avgScale > 0.8
+    ) {
+      return { sign: 'STRONG', confidence: 0.95 };
     }
 
-    // [FRIEND]: Both index fingers hooked or touching together
-    if (a.isIndexExtended && b.isIndexExtended && dist(handA[8], handB[8]) < 0.18) {
-      return { sign: "FRIEND", confidence: 0.97 };
+    // [LANGUAGE]: Both hands strict 'L' shapes
+    const aIsL =
+      a.isIndexExtended &&
+      a.isThumbExtendedOut &&
+      !a.isMiddleExtended &&
+      !a.isRingExtended &&
+      !a.isPinkyExtended;
+    const bIsL =
+      b.isIndexExtended &&
+      b.isThumbExtendedOut &&
+      !b.isMiddleExtended &&
+      !b.isRingExtended &&
+      !b.isPinkyExtended;
+    if (aIsL && bIsL) {
+      return { sign: 'LANGUAGE', confidence: 0.97 };
     }
 
-    // [WAIT]: Both hands open palms forward at chest level
-    if (a.extendedCount >= 3 && b.extendedCount >= 3 && Math.abs(handA[0].y - handB[0].y) < 0.18 && dist(handA[9], handB[9]) > 0.20) {
-      return { sign: "WAIT", confidence: 0.98 };
+    // [MEET] / [SIGN]: Both hands upright single-index fingers
+    const aOnlyIdx =
+      a.isIndexExtended &&
+      !a.isMiddleExtended &&
+      !a.isRingExtended &&
+      !a.isPinkyExtended &&
+      !a.isThumbExtendedOut;
+    const bOnlyIdx =
+      b.isIndexExtended &&
+      !b.isMiddleExtended &&
+      !b.isRingExtended &&
+      !b.isPinkyExtended &&
+      !b.isThumbExtendedOut;
+    if (aOnlyIdx && bOnlyIdx) {
+      const tipDistNorm = dist(handA[8], handB[8]) / avgScale;
+      if (tipDistNorm < 1.55) {
+        return { sign: 'MEET', confidence: 0.95 };
+      }
+      if (Math.abs(handA[0].y - handB[0].y) < 1.3 * avgScale) {
+        return { sign: 'SIGN', confidence: 0.94 };
+      }
     }
 
-    // [G] HELLO: Both hands open waving forward
-    if (a.extendedCount >= 3 && b.extendedCount >= 3 && a.wrist.y < 0.68 && b.wrist.y < 0.68) {
-      return { sign: "HELLO", confidence: 0.98 };
+    // [NICE]: Horizontal flat hand near other palm
+    const aFlatHoriz =
+      a.extendedCount >= 3 && Math.abs(handA[8].y - handA[5].y) < 0.65 * a.palmScale;
+    const bFlatHoriz =
+      b.extendedCount >= 3 && Math.abs(handB[8].y - handB[5].y) < 0.65 * b.palmScale;
+    const palmDistNorm = dist(handA[9], handB[9]) / avgScale;
+    if ((aFlatHoriz || bFlatHoriz) && palmDistNorm < 1.45) {
+      return { sign: 'NICE', confidence: 0.94 };
+    }
+
+    // [WAIT] vs [HELLO]: Both hands upright 4-finger open palms
+    if (
+      a.extendedCount >= 3 &&
+      b.extendedCount >= 3 &&
+      handA[8].y < handA[0].y - 0.55 * a.palmScale &&
+      handB[8].y < handB[0].y - 0.55 * b.palmScale
+    ) {
+      if (a.meanFingerSpreadNorm < 0.36 && b.meanFingerSpreadNorm < 0.36 && palmDistNorm > 1.3) {
+        return { sign: 'WAIT', confidence: 0.93 };
+      }
+      if (a.meanFingerSpreadNorm >= 0.32 || b.meanFingerSpreadNorm >= 0.32) {
+        return { sign: 'HELLO', confidence: 0.95 };
+      }
     }
   }
 
   // -------------------------------------------------------------------------
-  // 2. SINGLE-HAND GESTURES (Strict checks with Neutral Hand Filter)
+  // 2. SINGLE-HAND GESTURES — 100% Scale-Normalized Biomechanical Features
   // -------------------------------------------------------------------------
   const primaryHand = hands[0];
   const p = primaryHand;
   const h = analyzeHand(primaryHand);
+  const ps = h.palmScale;
 
-  // NEUTRAL / RESTING FILTER:
-  // Only discard as resting if wrist is right at bottom edge AND fingers are folded down
-  if (p[0].y > 0.95 && h.extendedCount <= 1) {
-    return { sign: null, confidence: 0 }; // Hand resting down low
+  // Neutral / resting / inverted filter
+  if (p[0].y > 0.94 && h.extendedCount <= 1) {
+    return { sign: null, confidence: 0 };
+  }
+  if (p[9].y > p[0].y + 0.35 * ps && h.extendedCount <= 1) {
+    return { sign: null, confidence: 0 };
   }
 
-  // [1] LEARNING: Hand raised to forehead / temple / brow
-  const isHandAtForehead = p[8].y < 0.35 && p[0].y < 0.58;
-  if (h.extendedCount >= 2 && isHandAtForehead) {
-    return { sign: "LEARNING", confidence: 0.98 };
+  // [GOOD]: Closed fist + thumb extended high above index knuckle
+  if (
+    h.extendedCount === 0 &&
+    h.isThumbPointingUp &&
+    (p[5].y - p[4].y) > 0.32 * ps
+  ) {
+    return { sign: 'GOOD', confidence: 0.97 };
   }
 
-  // [2] THANK YOU: Flat hand with fingers together near lips/chin (y between 0.28 and 0.58)
-  const isAtChinOrMouth = p[8].y >= 0.28 && p[8].y <= 0.58;
-  const areFingersTogether = h.dIndexMiddle < 0.055;
-  if (h.extendedCount >= 3 && isAtChinOrMouth && areFingersTogether && p[0].y > 0.48 && !isHandAtForehead) {
-    return { sign: "THANK YOU", confidence: 0.98 };
+  // [WATER]: W-shape (Index, Middle, Ring straight up; Pinky folded)
+  if (
+    h.isIndexExtended &&
+    h.isMiddleExtended &&
+    h.isRingExtended &&
+    !h.isPinkyExtended &&
+    p[8].y < p[0].y - 0.55 * ps
+  ) {
+    return { sign: 'WATER', confidence: 0.96 };
   }
 
-  // [3] WATER: 3 fingers upright (W shape) - Index, Middle, Ring extended, Pinky curled
-  const isWShape = h.isIndexExtended && h.isMiddleExtended && h.isRingExtended && !h.isPinkyExtended;
-  if (isWShape && p[8].y < p[0].y - 0.08) {
-    return { sign: "WATER", confidence: 0.98 };
+  // [F]: Thumb + Index pinched in circle, Middle + Ring + Pinky straight up
+  if (
+    !h.isIndexExtended &&
+    h.dThumbIndexNorm < 0.44 &&
+    h.isMiddleExtended &&
+    h.isRingExtended &&
+    h.isPinkyExtended
+  ) {
+    return { sign: 'F', confidence: 0.96 };
   }
 
-  // [4] BEAUTIFUL (Clip 2): Hand in front of face/chin with fingers gently blooming outward
-  const isNearFace = p[8].y >= 0.25 && p[8].y <= 0.52 && p[0].y <= 0.62;
-  const areFingersSpread = h.dIndexMiddle > 0.06;
-  if (h.extendedCount === 4 && isNearFace && areFingersSpread && Math.abs(p[8].x - 0.5) < 0.20 && dist(p[4], p[8]) < 0.12) {
-    return { sign: "BEAUTIFUL", confidence: 0.98 };
-  }
-
-  // [5] APPLE (Clip 2): Twisted knuckle / closed fist on cheek
-  const isNearCheek = p[8].y >= 0.22 && p[8].y <= 0.48 && Math.abs(p[8].x - 0.5) > 0.10;
-  if (h.extendedCount <= 1 && isNearCheek && p[0].y < 0.60) {
-    return { sign: "APPLE", confidence: 0.96 };
-  }
-
-  // [6] LANGUAGE: Exact 'L' shape (Index pointing up, Thumb pointing out, others curled)
-  const isStrictL = h.isIndexExtended && 
-                    h.isThumbExtendedOut && 
-                    !h.isMiddleExtended && 
-                    !h.isRingExtended && 
-                    !h.isPinkyExtended &&
-                    (p[8].y < p[6].y - 0.06);
-  if (isStrictL) {
-    return { sign: "LANGUAGE", confidence: 0.98 };
-  }
-
-  // [7] D (Clip 2): Index pointing straight UP, thumb touching middle/ring/pinky forming an oval loop
-  const isIndexPointingUp = h.isIndexExtended && p[8].y < p[6].y - 0.08;
-  const isLoopFormed = dist(p[4], p[12]) < 0.10 && !h.isMiddleExtended && !h.isRingExtended && !h.isPinkyExtended;
-  if (isIndexPointingUp && isLoopFormed && p[0].y < 0.72) {
-    return { sign: "D", confidence: 0.97 };
-  }
-
-  // [8] F: Index & Thumb touching in ring, outer 3 fingers straight
-  const isCircleIndexThumb = dist(p[4], p[8]) < 0.09 && h.isMiddleExtended && h.isRingExtended && h.isPinkyExtended;
-  if (isCircleIndexThumb) {
-    return { sign: "F", confidence: 0.97 };
-  }
-
-  // [9] G: Index and Thumb horizontal sideways parallel
-  const isIndexThumbPincer = h.isIndexExtended && h.isThumbExtendedOut && !h.isMiddleExtended && !h.isRingExtended && !h.isPinkyExtended;
-  if (isIndexThumbPincer && Math.abs(p[8].y - p[4].y) < 0.10 && p[8].y > p[6].y - 0.06) {
-    return { sign: "G", confidence: 0.96 };
-  }
-
-  // [10] H: Index and Middle extended horizontally together
-  const isIndexMiddleHorizontal = h.isIndexExtended && h.isMiddleExtended && !h.isRingExtended && !h.isPinkyExtended && areFingersTogether && Math.abs(p[8].y - p[5].y) < 0.12;
-  if (isIndexMiddleHorizontal) {
-    return { sign: "H", confidence: 0.96 };
-  }
-
-  // [11] O: All fingertips touching thumb forming round O ring
-  const isOring = dist(p[4], p[8]) < 0.09 && dist(p[4], p[12]) < 0.09 && dist(p[4], p[16]) < 0.09 && h.extendedCount <= 1;
-  if (isOring && p[0].y < 0.72) {
-    return { sign: "O", confidence: 0.96 };
-  }
-
-  // [12] E: All 4 fingers curled down onto thumb
-  const isFingersCurledOnThumb = h.extendedCount === 0 && dist(p[8], p[4]) < 0.08 && dist(p[12], p[4]) < 0.08;
-  if (isFingersCurledOnThumb && p[0].y < 0.72) {
-    return { sign: "E", confidence: 0.96 };
-  }
-
-  // [13] YOU (Clip 2) / I AM: Index finger pointing
-  const isSingleIndex = h.isIndexExtended && 
-                        !h.isMiddleExtended && 
-                        !h.isRingExtended && 
-                        !h.isPinkyExtended && 
-                        !h.isThumbExtendedOut;
-  if (isSingleIndex) {
-    // If pointing inward towards chest -> I AM
-    if (p[8].y > p[6].y - 0.02 || p[8].z > p[5].z + 0.03) {
-      return { sign: "I AM", confidence: 0.97 };
+  // [LANGUAGE] (L) & [G] (horizontal pinch): Index + Thumb out only
+  if (
+    h.isIndexExtended &&
+    h.isThumbExtendedOut &&
+    !h.isMiddleExtended &&
+    !h.isRingExtended &&
+    !h.isPinkyExtended
+  ) {
+    const indexVerticalRise = (p[5].y - p[8].y) / ps;
+    const indexHorizSpan = Math.abs(p[8].x - p[5].x) / ps;
+    if (indexVerticalRise > 0.50 && indexVerticalRise > indexHorizSpan * 0.9) {
+      return { sign: 'LANGUAGE', confidence: 0.97 };
     }
-    // If pointing outward/forward -> YOU
-    return { sign: "YOU", confidence: 0.98 };
+    if (
+      Math.abs(p[8].y - p[4].y) / ps < 0.60 &&
+      indexHorizSpan > 0.45
+    ) {
+      return { sign: 'G', confidence: 0.95 };
+    }
   }
 
-  // [14] GOOD / THUMBS UP (ISL / Universal): Fist with thumb pointing upright
-  const isThumbsUp = (h.extendedCount === 0 || (h.extendedCount === 1 && !h.isPinkyExtended && !h.isRingExtended && !h.isMiddleExtended)) && 
-                     p[4].y < p[2].y && 
-                     p[4].y < p[8].y - 0.03 && 
-                     p[4].y < p[0].y - 0.05;
-  if (isThumbsUp && p[0].y < 0.85) {
-    return { sign: "GOOD", confidence: 0.98 };
+  // [D] / [YOU] / [I AM]: Single index extended, thumb NOT out sideways
+  if (
+    h.isIndexExtended &&
+    !h.isMiddleExtended &&
+    !h.isRingExtended &&
+    !h.isPinkyExtended &&
+    !h.isThumbExtendedOut
+  ) {
+    const indexVerticalRise = (p[5].y - p[8].y) / ps;
+    const middleLoopOut = p[12].y < p[9].y + 0.15 * ps;
+    if (indexVerticalRise > 0.55 && h.dThumbMiddleNorm < 0.34 && middleLoopOut) {
+      return { sign: 'D', confidence: 0.95 };
+    }
+    if ((p[8].z || 0) > (p[5].z || 0) + 0.045) {
+      return { sign: 'I AM', confidence: 0.94 };
+    }
+    if (indexVerticalRise > 0.45 || (p[8].z || 0) < (p[5].z || 0) - 0.015) {
+      return { sign: 'YOU', confidence: 0.96 };
+    }
   }
 
-  // [15] A (Clip 2): Closed fist upright with thumb resting along index finger edge
-  const isFistClosed = h.extendedCount === 0;
-  const isThumbOnSide = dist(p[4], p[5]) < 0.12 && p[4].y >= p[2].y - 0.02;
-  if (isFistClosed && isThumbOnSide && p[0].y < 0.72 && !isNearCheek) {
-    return { sign: "A", confidence: 0.98 };
+  // [H]: Index & Middle extended horizontally together
+  if (
+    h.isIndexExtended &&
+    h.isMiddleExtended &&
+    !h.isRingExtended &&
+    !h.isPinkyExtended &&
+    h.dIndexMiddleNorm < 0.38 &&
+    Math.abs(p[8].y - p[5].y) / ps < 0.60 &&
+    Math.abs(p[8].x - p[5].x) / ps > 0.50
+  ) {
+    return { sign: 'H', confidence: 0.95 };
   }
 
-  // [16] B (Clip 2): 4 fingers straight up together, thumb folded flat across palm
-  const isFourFingersStraight = h.extendedCount === 4;
-  const isThumbFoldedAcross = !h.isThumbExtendedOut;
-  if (isFourFingersStraight && areFingersTogether && isThumbFoldedAcross && p[8].y < p[0].y - 0.10) {
-    return { sign: "B", confidence: 0.98 };
+  // [HELLO] vs [B]: Four fingers cleanly extended upright
+  if (h.extendedCount === 4 && (p[0].y - p[8].y) > 0.60 * ps) {
+    const tightlyTogether =
+      h.dIndexMiddleNorm < 0.34 &&
+      h.dMiddleRingNorm < 0.34 &&
+      h.dRingPinkyNorm < 0.38;
+    if (tightlyTogether && (h.isThumbTuckedAcrossPalm || !h.isThumbExtendedOut)) {
+      return { sign: 'B', confidence: 0.96 };
+    }
+    if (h.meanFingerSpreadNorm >= 0.32 || h.isThumbExtendedOut) {
+      return { sign: 'HELLO', confidence: 0.97 };
+    }
   }
 
-  // [17] C (Clip 2): Curved C-shape hand
-  const isCurvedC = dist(p[4], p[8]) > 0.07 && 
-                    dist(p[4], p[8]) < 0.20 && 
-                    !h.isIndexExtended && 
-                    dist(p[8], p[0]) > dist(p[5], p[0]) &&
-                    p[8].y < p[0].y;
-  if (isCurvedC && p[0].y < 0.72) {
-    return { sign: "C", confidence: 0.96 };
+  // [A] / [E] / [O] / [C]: Fist & curved single-hand shapes (zero straight fingers)
+  if (h.extendedCount === 0 && (p[5].y - p[4].y) <= 0.32 * ps) {
+    const thumbSideNorm = Math.min(dist(p[4], p[5]), dist(p[4], p[6])) / ps;
+    // [A]: Tight closed fist with thumb resting upright outside index side (fingers folded down)
+    if (
+      thumbSideNorm < 0.55 &&
+      dist(p[4], p[9]) >= dist(p[4], p[5]) &&
+      dist(p[8], p[0]) < dist(p[5], p[0]) * 1.08 &&
+      p[4].y <= p[1].y &&
+      !h.isThumbTuckedAcrossPalm
+    ) {
+      return { sign: 'A', confidence: 0.96 };
+    }
+    // [E]: Thumb tucked across palm with fingertips curled onto thumb
+    if (
+      h.isThumbTuckedAcrossPalm &&
+      h.dThumbIndexNorm < 0.54 &&
+      h.dThumbMiddleNorm < 0.54
+    ) {
+      return { sign: 'E', confidence: 0.95 };
+    }
+    // [O]: Arched fingertips pinching thumb tip to form an O aperture
+    if (
+      !h.isThumbTuckedAcrossPalm &&
+      dist(p[8], p[0]) >= dist(p[5], p[0]) * 1.05 &&
+      h.dThumbIndexNorm < 0.42 &&
+      h.dThumbMiddleNorm < 0.52
+    ) {
+      return { sign: 'O', confidence: 0.95 };
+    }
+    // [C]: Open C-aperture between curved index & thumb
+    if (
+      h.dThumbIndexNorm >= 0.46 &&
+      h.dThumbIndexNorm <= 1.30 &&
+      dist(p[8], p[0]) > dist(p[5], p[0]) * 1.10 &&
+      p[8].y < p[0].y
+    ) {
+      return { sign: 'C', confidence: 0.94 };
+    }
   }
 
-  // [18] HELLO: Open hand upright with fingers spread (waving or showing palm)
-  const isOpenHandUpright = h.extendedCount >= 3 && p[8].y < p[0].y - 0.05;
-  if (isOpenHandUpright && (!areFingersTogether || p[8].y < 0.28 || p[0].y < 0.48)) {
-    return { sign: "HELLO", confidence: 0.98 };
-  }
-
-  // NEUTRAL FALLBACK: No intentional sign recognized
+  // NEUTRAL FALLBACK: Ambiguous / transitional posture -> no false label
   return { sign: null, confidence: 0 };
 }
 

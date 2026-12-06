@@ -400,13 +400,29 @@ export function useMediaPipeHands(
                       confidence: res.confidence,
                       statusText: res.message || 'Low confidence gesture — hold steady.',
                     }));
-                  } else if (res.detected && res.label && (res.status === 'recognized' || res.confidence >= 0.55)) {
-                    recentPredictionsRef.current.push({ sign: res.label, conf: res.confidence });
+                  } else if (res.detected && res.label && (temporalModelReadyRef.current ? (res.status === 'recognized' || res.confidence >= 0.55) : res.confidence >= 0.80)) {
+                    // When only the unvalidated legacy RF fallback is running, avoid over-trusting noisy <0.80 RF guesses
+                    // when clean geometric handshape classification disagrees.
+                    const geom = !temporalModelReadyRef.current ? recognizeHandGesture(validHands) : null;
+                    const chosenSign = geom?.sign || res.label;
+                    const chosenConf = geom?.sign ? geom.confidence : res.confidence;
+                    recentPredictionsRef.current.push({ sign: chosenSign, conf: chosenConf });
                     if (recentPredictionsRef.current.length > 5) {
                       recentPredictionsRef.current.shift();
                     }
                     applyDominantPrediction();
                   } else if (res.detected) {
+                    if (!temporalModelReadyRef.current) {
+                      const geom = recognizeHandGesture(validHands);
+                      if (geom.sign) {
+                        recentPredictionsRef.current.push({ sign: geom.sign, conf: geom.confidence });
+                        if (recentPredictionsRef.current.length > 5) {
+                          recentPredictionsRef.current.shift();
+                        }
+                        applyDominantPrediction();
+                        return;
+                      }
+                    }
                     recentPredictionsRef.current = [];
                     setState(s => ({
                       ...s,

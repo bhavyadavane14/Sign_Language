@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendSrc = path.resolve(__dirname, '../../frontend/src');
@@ -165,4 +166,233 @@ test('Hand detection enforces full model complexity, confidence gates, and anato
   assert.ok(hookSrc.includes('minTrackingConfidence: 0.68'));
   assert.ok(hookSrc.includes('entryConfirmStreakRef'));
   assert.ok(hookSrc.includes('smoothedHandsRef'));
+});
+
+function loadGestureRecognizerModule() {
+  const esbuildPath = path.resolve(__dirname, '../../frontend/node_modules/esbuild');
+  const require = createRequire(import.meta.url);
+  const esbuild = require(esbuildPath);
+  const entry = path.resolve(frontendSrc, 'services/handGestureRecognizer.ts');
+  const compiled = esbuild.buildSync({
+    entryPoints: [entry],
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    write: false,
+  });
+  const mod = { exports: {} };
+  const fn = new Function('exports', 'module', compiled.outputFiles[0].text);
+  fn(mod.exports, mod);
+  return mod.exports;
+}
+
+function makeHand({
+  wrist = [0.5, 0.72],
+  scale = 0.14,
+  ext = { index: false, middle: false, ring: false, pinky: false },
+  spread = 0.22,
+  thumbMode = 'side', // 'out' | 'up' | 'tucked' | 'side' | 'pinch' | 'c_open'
+  zOffset = 0,
+  invert = false,
+  restingLow = false,
+  horizontal = false,
+} = {}) {
+  const s = scale;
+  const wy = restingLow ? 0.96 : wrist[1];
+  const wx = wrist[0];
+  const dirY = invert ? 1 : -1;
+  const pts = new Array(21).fill(null).map(() => ({ x: wx, y: wy, z: 0 }));
+  pts[0] = { x: wx, y: wy, z: 0 };
+
+  const mcpOffsets = horizontal
+    ? [
+        [0.22 * s, -0.30 * s],
+        [1.00 * s, -0.28 * s],
+        [1.00 * s, -0.08 * s],
+        [1.00 * s, 0.12 * s],
+        [1.00 * s, 0.32 * s],
+      ]
+    : [
+        [-0.30 * s, dirY * 0.22 * s],
+        [-0.28 * s, dirY * 1.00 * s],
+        [-0.08 * s, dirY * 1.00 * s],
+        [0.12 * s, dirY * 1.00 * s],
+        [0.32 * s, dirY * 1.00 * s],
+      ];
+
+  const fingerDefs = [
+    { key: 'index', mcp: 5, pip: 6, dip: 7, tip: 8, spreadMul: -1.35 },
+    { key: 'middle', mcp: 9, pip: 10, dip: 11, tip: 12, spreadMul: -0.45 },
+    { key: 'ring', mcp: 13, pip: 14, dip: 15, tip: 16, spreadMul: 0.45 },
+    { key: 'pinky', mcp: 17, pip: 18, dip: 19, tip: 20, spreadMul: 1.35 },
+  ];
+
+  // Fill fingers
+  fingerDefs.forEach((f, idx) => {
+    const [mx, my] = [wx + mcpOffsets[idx + 1][0], wy + mcpOffsets[idx + 1][1]];
+    pts[f.mcp] = { x: mx, y: my, z: 0 };
+    if (ext[f.key]) {
+      if (horizontal) {
+        pts[f.pip] = { x: mx + 0.35 * s, y: my, z: zOffset * 0.3 };
+        pts[f.dip] = { x: mx + 0.68 * s, y: my, z: zOffset * 0.6 };
+        pts[f.tip] = { x: mx + 1.02 * s, y: my, z: zOffset };
+      } else {
+        const dx = f.spreadMul * spread * s;
+        pts[f.pip] = { x: mx + dx * 0.30, y: my + dirY * 0.35 * s, z: zOffset * 0.3 };
+        pts[f.dip] = { x: mx + dx * 0.65, y: my + dirY * 0.68 * s, z: zOffset * 0.6 };
+        pts[f.tip] = { x: mx + dx * 1.00, y: my + dirY * 1.02 * s, z: zOffset };
+      }
+    } else if (thumbMode === 'pinch' || thumbMode === 'c_open') {
+      // Arched fingers curving forward above MCP so O/C apertures form cleanly without straight extension
+      pts[f.pip] = { x: mx, y: my - 0.35 * s, z: -0.18 * s };
+      pts[f.dip] = { x: mx, y: my - 0.45 * s, z: -0.42 * s };
+      pts[f.tip] = { x: mx, y: my - 0.22 * s, z: -0.62 * s };
+    } else if (thumbMode === 'e_curl') {
+      pts[f.pip] = { x: mx, y: my - 0.18 * s, z: 0 };
+      pts[f.dip] = { x: mx + 0.05 * s, y: my + 0.12 * s, z: 0 };
+      pts[f.tip] = { x: mx + 0.04 * s, y: my + 0.36 * s, z: 0 };
+    } else if (thumbMode === 'd_loop' && f.key === 'middle') {
+      pts[f.pip] = { x: mx - 0.06 * s, y: my - 0.25 * s, z: 0 };
+      pts[f.dip] = { x: mx - 0.14 * s, y: my + 0.02 * s, z: 0 };
+      pts[f.tip] = { x: mx - 0.12 * s, y: my + 0.08 * s, z: 0 };
+    } else {
+      // Folded tight fist finger (curled deep into palm below MCP)
+      pts[f.pip] = { x: mx, y: my + dirY * 0.18 * s, z: 0 };
+      pts[f.dip] = { x: mx, y: my - dirY * 0.10 * s, z: 0 };
+      pts[f.tip] = { x: mx, y: my - dirY * 0.28 * s, z: 0 };
+    }
+  });
+
+  // Fill thumb
+  pts[1] = { x: wx + mcpOffsets[0][0], y: wy + mcpOffsets[0][1], z: 0 };
+  if (thumbMode === 'out') {
+    pts[2] = { x: wx - 0.52 * s, y: wy - 0.42 * s, z: 0 };
+    pts[3] = { x: wx - 0.78 * s, y: wy - 0.52 * s, z: 0 };
+    pts[4] = { x: wx - 1.05 * s, y: wy - 0.62 * s, z: 0 };
+  } else if (thumbMode === 'up') {
+    pts[2] = { x: wx - 0.38 * s, y: wy - 0.60 * s, z: 0 };
+    pts[3] = { x: wx - 0.38 * s, y: wy - 1.02 * s, z: 0 };
+    pts[4] = { x: wx - 0.36 * s, y: wy - 1.48 * s, z: 0 };
+  } else if (thumbMode === 'tucked') {
+    pts[2] = { x: wx - 0.18 * s, y: wy - 0.48 * s, z: 0 };
+    pts[3] = { x: wx + 0.04 * s, y: wy - 0.72 * s, z: 0 };
+    pts[4] = { x: wx + 0.12 * s, y: wy - 0.88 * s, z: 0 };
+  } else if (thumbMode === 'e_curl') {
+    pts[2] = { x: wx - 0.18 * s, y: wy - 0.48 * s, z: 0 };
+    pts[3] = { x: wx - 0.02 * s, y: wy - 0.68 * s, z: 0 };
+    pts[4] = { x: wx + 0.08 * s, y: wy - 0.80 * s, z: 0 };
+  } else if (thumbMode === 'd_loop') {
+    pts[2] = { x: wx - 0.24 * s, y: wy - 0.52 * s, z: 0 };
+    pts[3] = { x: wx - 0.22 * s, y: wy - 0.74 * s, z: 0 };
+    pts[4] = { x: wx - 0.20 * s, y: wy - 0.90 * s, z: 0 };
+  } else if (thumbMode === 'pinch') {
+    // Arched thumb meeting arched index & middle tips forward of palm
+    pts[2] = { x: wx - 0.36 * s, y: wy - 0.56 * s, z: -0.18 * s };
+    pts[3] = { x: wx - 0.30 * s, y: wy - 0.88 * s, z: -0.42 * s };
+    pts[4] = { x: pts[8].x + 0.06 * s, y: pts[8].y + 0.06 * s, z: -0.58 * s };
+  } else if (thumbMode === 'c_open') {
+    pts[2] = { x: wx - 0.42 * s, y: wy - 0.46 * s, z: -0.14 * s };
+    pts[3] = { x: wx - 0.44 * s, y: wy - 0.62 * s, z: -0.32 * s };
+    pts[4] = { x: pts[8].x - 0.14 * s, y: pts[8].y + 0.62 * s, z: -0.45 * s };
+  } else {
+    // 'side': Resting upright outside index MCP (A fist)
+    pts[2] = { x: wx - 0.40 * s, y: wy - 0.48 * s, z: 0 };
+    pts[3] = { x: wx - 0.42 * s, y: wy - 0.74 * s, z: 0 };
+    pts[4] = { x: wx - 0.42 * s, y: wy - 0.98 * s, z: 0 };
+  }
+  return pts;
+}
+
+test('recognizeHandGesture is scale-invariant, avoids false labels, and handles single/two-hand & neutral poses', () => {
+  const { isValidDetectedHand, recognizeHandGesture } = loadGestureRecognizerModule();
+
+  // Anatomical validator rejects low score, out-of-frame, or collapsed collar/clothing noise
+  const openHandNearHigh = makeHand({
+    wrist: [0.5, 0.44],
+    scale: 0.20,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    spread: 0.24,
+    thumbMode: 'out',
+  });
+  assert.equal(isValidDetectedHand(openHandNearHigh, 0.95), true);
+  assert.equal(isValidDetectedHand(openHandNearHigh, 0.55), false);
+  const collapsedCollarNoise = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.85, z: 0 }));
+  assert.equal(isValidDetectedHand(collapsedCollarNoise, 0.99), false);
+  assert.equal(recognizeHandGesture([collapsedCollarNoise]).sign, null);
+
+  // Scale & Y-position invariance for HELLO and B
+  assert.equal(recognizeHandGesture([openHandNearHigh]).sign, 'HELLO');
+  assert.equal(
+    recognizeHandGesture([
+      makeHand({
+        wrist: [0.52, 0.78],
+        scale: 0.08,
+        ext: { index: true, middle: true, ring: true, pinky: true },
+        spread: 0.24,
+        thumbMode: 'out',
+      }),
+    ]).sign,
+    'HELLO'
+  );
+
+  const bMid = makeHand({
+    wrist: [0.5, 0.70],
+    scale: 0.14,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    spread: 0.06,
+    thumbMode: 'tucked',
+  });
+  const bHigh = makeHand({
+    wrist: [0.5, 0.42],
+    scale: 0.16,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    spread: 0.06,
+    thumbMode: 'tucked',
+  });
+  assert.equal(recognizeHandGesture([bMid]).sign, 'B');
+  assert.equal(recognizeHandGesture([bHigh]).sign, 'B');
+
+  // Distinct single-hand signs
+  assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'side' })]).sign, 'A');
+  assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'e_curl' })]).sign, 'E');
+  assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'pinch' })]).sign, 'O');
+  assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'c_open' })]).sign, 'C');
+  assert.equal(
+    recognizeHandGesture([makeHand({ ext: { index: true }, thumbMode: 'd_loop' })]).sign,
+    'D'
+  );
+  assert.equal(
+    recognizeHandGesture([
+      makeHand({ ext: { index: true, middle: true, ring: true }, thumbMode: 'tucked' }),
+    ]).sign,
+    'WATER'
+  );
+  assert.equal(
+    recognizeHandGesture([makeHand({ ext: { index: true }, thumbMode: 'out' })]).sign,
+    'LANGUAGE'
+  );
+  assert.equal(
+    recognizeHandGesture([makeHand({ ext: { index: true }, thumbMode: 'tucked' })]).sign,
+    'YOU'
+  );
+  assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'up' })]).sign, 'GOOD');
+
+  // Two-hand HELP & STRONG
+  const flatHorizHand = makeHand({
+    wrist: [0.35, 0.65],
+    scale: 0.13,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    horizontal: true,
+    thumbMode: 'tucked',
+  });
+  const fistThumbUp = makeHand({ wrist: [0.65, 0.62], scale: 0.13, thumbMode: 'up' });
+  assert.equal(recognizeHandGesture([flatHorizHand, fistThumbUp]).sign, 'HELP');
+
+  const fistLeft = makeHand({ wrist: [0.35, 0.62], scale: 0.13, thumbMode: 'tucked' });
+  const fistRight = makeHand({ wrist: [0.65, 0.62], scale: 0.13, thumbMode: 'tucked' });
+  assert.equal(recognizeHandGesture([fistLeft, fistRight]).sign, 'STRONG');
+
+  // Neutral / resting / inverted hands return null instead of guessing wrong signs
+  assert.equal(recognizeHandGesture([makeHand({ restingLow: true, thumbMode: 'side' })]).sign, null);
+  assert.equal(recognizeHandGesture([makeHand({ invert: true, thumbMode: 'tucked' })]).sign, null);
 });
