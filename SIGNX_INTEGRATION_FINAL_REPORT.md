@@ -129,7 +129,14 @@ Direct workspace and `origin/main` inspection found:
 - **Secrets Audit**: Only `.env.example` templates exist; `.env`, `__pycache__/`, `node_modules/`, `.venv/`, and `dist/` remain ignored.
 - **Large File / Push Strategy**: An initial single `480.66 MiB` push timed out (`HTTP 408`). To ensure clean, fast pushes within GitHub limits while keeping all code, notebooks, scripts, MediaPipe runtime `.tflite` files, Android icons, and all 17 `raw_videos/` MP4s (`1.79 MB – 7.07 MB` each) tracked on GitHub:
   - Excluded `SignX-AI-Lab/dataset/processed/review_gallery/` (`282.64 MB`) and `SignX-AI-Lab/dataset/processed/priority1_ai_review/` (`32.00 MB`) in `.gitignore` (local regenerable preview contact-sheet PNGs remain intact on disk).
-  - Pushed cleanly in grouped commits (`< 40 MB` per push) to `https://github.com/bhavyadavane14/Sign_Language`.
+  - Staged and committed cleanly on local `main` in 4 chunked commits (`4026581`, `39d8686`, `c79fea9`, `ab29478`, `< 40 MB` per chunk) ready to push to `https://github.com/bhavyadavane14/Sign_Language`.
+  - **Push Status**: Blocked on network connectivity from this environment (`fatal: unable to access 'https://github.com/bhavyadavane14/Sign_Language.git/': Failed to connect to github.com port 443 after 207 ms: Could not connect to server`). Push once internet/DNS access to `github.com:443` is available via:
+    ```powershell
+    git push origin 4026581:refs/heads/main
+    git push origin 39d8686:refs/heads/main
+    git push origin c79fea9:refs/heads/main
+    git push -u origin main
+    ```
 
 ---
 
