@@ -23,14 +23,14 @@ jobs:
         
     - name: Install backend dependencies
       run: |
-        sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
+        sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libgles2 libglib2.0-0
         python -m pip install --upgrade pip
         if [ -f backend/requirements.txt ]; then pip install -r backend/requirements.txt; fi
         pip install pytest
         
     - name: Test with pytest
       run: |
-        pytest tests/backend/
+        pytest -v --tb=short tests/backend/
 
   frontend-build:
     runs-on: ubuntu-latest
