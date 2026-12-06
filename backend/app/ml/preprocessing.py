@@ -44,8 +44,17 @@ def _get_detector():
 
     if os.path.exists(TASK_MODEL_PATH):
         try:
+            from mediapipe.tasks import python as mp_python
             from mediapipe.tasks.python import vision
-            detector = vision.HandLandmarker.create_from_model_path(TASK_MODEL_PATH)
+
+            options = vision.HandLandmarkerOptions(
+                base_options=mp_python.BaseOptions(model_asset_path=TASK_MODEL_PATH),
+                running_mode=vision.RunningMode.IMAGE,
+                num_hands=1,
+                min_hand_detection_confidence=0.65,
+                min_hand_presence_confidence=0.65,
+            )
+            detector = vision.HandLandmarker.create_from_options(options)
             _detector_type = "tasks"
             _detector_instance = detector
             logger.info("Initialized MediaPipe Tasks HandLandmarker from .task model")

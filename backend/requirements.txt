@@ -13,6 +13,8 @@ python-multipart
 mediapipe
 opencv-python-headless
 numpy
+pandas
+pyarrow
 scikit-learn
 joblib
 google-generativeai
