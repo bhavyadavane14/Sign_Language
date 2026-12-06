@@ -84,6 +84,7 @@ export function useMediaPipeHands(
   const lastBackendCallRef = useRef<number>(0);
   const isBackendCallingRef = useRef<boolean>(false);
   const backendReachableRef = useRef<boolean | null>(null);
+  const temporalModelReadyRef = useRef<boolean>(false);
   const sessionIdRef = useRef<string>(`web_${Date.now()}`);
 
   const resetSession = useCallback(() => {
@@ -102,7 +103,11 @@ export function useMediaPipeHands(
     let active = true;
     const hasCustomBackend = Boolean(import.meta.env.VITE_API_URL);
     const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-    if (!hasCustomBackend && !isLocalhost) return;
+    if (!hasCustomBackend && !isLocalhost) {
+      // Static web deployments (e.g. Vercel without VITE_API_URL) use local geometric recognition directly
+      backendReachableRef.current = false;
+      return;
+    }
 
     api.get('/health', { timeout: 2500 })
       .then(res => {
@@ -110,6 +115,7 @@ export function useMediaPipeHands(
         backendReachableRef.current = true;
         const loaded = res.data.model_status === 'loaded';
         const temporalReady = Boolean(res.data.temporal_model_ready);
+        temporalModelReadyRef.current = temporalReady;
         if (!temporalReady) {
           console.warn(
             `SignX model notice: temporal_model_ready=false (${res.data.deployment_mode || 'development_legacy_fallback'}).`
@@ -305,7 +311,7 @@ export function useMediaPipeHands(
                   isDetecting: true,
                   handCount,
                   bufferedFrames: bufLen,
-                  detectionPhase: 'buffering',
+                  detectionPhase: bufLen < 5 ? 'buffering' : 'low_confidence',
                   landmarks: primaryHand,
                   detectedSign: null,
                   confidence: dominantConf,
@@ -371,6 +377,17 @@ export function useMediaPipeHands(
                       statusText: res.message || `Buffering temporal frames (${bufLen}/5)...`,
                     }));
                   } else if (res.status === 'uncertain') {
+                    if (!temporalModelReadyRef.current) {
+                      const geom = recognizeHandGesture(validHands);
+                      if (geom.sign) {
+                        recentPredictionsRef.current.push({ sign: geom.sign, conf: geom.confidence });
+                        if (recentPredictionsRef.current.length > 5) {
+                          recentPredictionsRef.current.shift();
+                        }
+                        applyDominantPrediction();
+                        return;
+                      }
+                    }
                     recentPredictionsRef.current = [];
                     setState(s => ({
                       ...s,
@@ -410,7 +427,7 @@ export function useMediaPipeHands(
                 });
             }
 
-            // Offline-only fallback when backend is unreachable (never mixes with backend predictions)
+            // Offline-only fallback when backend is unreachable (never mixes with validated temporal predictions)
             if (backendReachableRef.current === false) {
               const recognition = recognizeHandGesture(validHands);
               if (recognition.sign) {
@@ -437,7 +454,7 @@ export function useMediaPipeHands(
                 isDetecting: true,
                 handCount,
                 bufferedFrames: bufLen,
-                detectionPhase: bufLen < 5 ? 'buffering' : s.detectionPhase === 'low_confidence' ? 'low_confidence' : 'buffering',
+                detectionPhase: bufLen < 5 ? 'buffering' : 'low_confidence',
                 landmarks: primaryHand,
                 statusText: bufLen < 5 ? `Buffering hand frames (${bufLen}/5)...` : (handCount > 1 ? 'Analyzing both hands posture...' : 'Analyzing hand posture...'),
               }));

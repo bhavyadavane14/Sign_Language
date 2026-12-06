@@ -6,6 +6,8 @@ asyncpg
 aiosqlite
 pydantic
 pydantic-settings
+email-validator
+greenlet
 python-jose[cryptography]
 passlib[bcrypt]
 bcrypt

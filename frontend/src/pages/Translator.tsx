@@ -246,7 +246,7 @@ export default function Translator() {
                               : holdingState && holdingState.progress >= 100
                                 ? `✓ Added "${holdingState.sign}"`
                                 : detectionPhase === 'buffering'
-                                  ? `Buffering gesture (${bufferedFrames}/5)...`
+                                  ? `Buffering gesture (${Math.min(bufferedFrames, 5)}/5)...`
                                   : detectionPhase === 'low_confidence'
                                     ? 'Low confidence — hold sign steadily'
                                     : isDetecting 
