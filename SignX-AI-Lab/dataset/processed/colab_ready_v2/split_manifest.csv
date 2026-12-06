@@ -1,0 +1,101 @@
+sample_id,source_sample_id,video_id,filename,track_id,start_sec,end_sec,duration_sec,candidate_label,caption_category,ocr_confidence,samples_detected,frames_with_hands,review_status,ai_visual_category,ai_cross_video_consistency,is_augmented,class_index,split
+V03_T003,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,individual_sign,0.6601,2,16,needs_review,Possible unrelated subtitle/OCR error,Partially consistent — inspect differences,False,7,train
+V03_T008,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,individual_sign,0.6654,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,8,train
+V03_T009,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,individual_sign,0.8939,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),False,5,train
+V03_T012,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,individual_sign,0.967,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,3,train
+V04_T004,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,individual_sign,0.9992,2,16,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),False,4,train
+V04_T008,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,individual_sign,0.7695,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),False,5,train
+V05_T007,V05_T007,V05,video_05.mp4,7,5.76,6.0,0.24,How,individual_sign,0.9999,2,7,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),False,6,val
+V05_T012,V05_T012,V05,video_05.mp4,12,17.28,20.64,3.36,0,individual_sign,0.7796,7,85,needs_review,,,False,0,val
+V05_T019,V05_T019,V05,video_05.mp4,19,32.0,35.0,3.0,Y,individual_sign,0.9566,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),False,11,val
+V05_T022,V05_T022,V05,video_05.mp4,22,39.36,44.0,4.64,U,individual_sign,0.9998,11,117,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,False,10,val
+V05_T026,V05_T026,V05,video_05.mp4,26,49.44,52.8,3.36,U,individual_sign,0.968,6,85,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,False,10,val
+V07_T042,V07_T042,V07,video_07.mp4,42,29.5,32.0,2.5,A,individual_sign,0.999,6,76,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,3,val
+V08_T010,V08_T010,V08,video_08.mp4,10,21.5,26.0,4.5,5,individual_sign,0.8581,6,136,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,2,test
+V08_T013,V08_T013,V08,video_08.mp4,13,33.0,37.0,4.0,T,individual_sign,0.9032,5,121,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,8,test
+V09_T006,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,individual_sign,0.9328,4,46,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,False,10,train
+V09_T012,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,individual_sign,0.9971,3,31,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,False,10,train
+V10_T007,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,individual_sign,0.9989,2,16,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),False,6,train
+V11_T008,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,individual_sign,0.9426,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),False,11,train
+V12_T014,V12_T014,V12,video_12.mp4,14,10.5,11.0,0.5,Is,individual_sign,0.9991,2,16,needs_review,Possible isolated sign,Partially consistent — inspect differences,False,7,test
+V12_T017,V12_T017,V12,video_12.mp4,17,16.5,17.0,0.5,A,individual_sign,0.9999,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,3,test
+V12_T018,V12_T018,V12,video_12.mp4,18,17.5,20.5,3.0,A-R,individual_sign,0.8422,7,91,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),False,4,test
+V13_T010,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,individual_sign,0.9935,7,91,needs_review,Possible isolated sign,Partially consistent — inspect differences,False,9,train
+V13_T012,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,individual_sign,0.8348,6,106,needs_review,Possible isolated sign,Partially consistent — inspect differences,False,9,train
+V15_T018,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,individual_sign,0.9225,7,91,needs_review,,,False,0,train
+V15_T030,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,individual_sign,0.9529,4,46,needs_review,Possible fingerspelling,Inconsistent — likely different gesture or OCR noise,False,1,train
+V15_T045,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,individual_sign,1.0,5,61,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,2,train
+V15_T084,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,individual_sign,1.0,2,31,needs_review,,,False,0,train
+V15_T098,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,individual_sign,1.0,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,2,train
+V16_T008,V16_T008,V16,video_16.mp4,8,3.0,4.0,1.0,Today,individual_sign,1.0,3,23,needs_review,Possible isolated sign,Partially consistent — inspect differences,False,9,test
+V16_T020,V16_T020,V16,video_16.mp4,20,12.96,13.44,0.48,2,individual_sign,0.7833,3,13,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,1,test
+V16_T025,V16_T025,V16,video_16.mp4,25,16.32,17.0,0.68,2,individual_sign,0.825,3,18,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,1,test
+V16_T026,V16_T026,V16,video_16.mp4,26,18.24,20.16,1.92,2,individual_sign,0.8261,4,49,needs_review,Possible fingerspelling,Partially consistent — inspect differences,False,1,test
+V03_T003_aug1,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,individual_sign,0.6601,2,16,needs_review,Possible unrelated subtitle/OCR error,Partially consistent — inspect differences,True,7,train
+V03_T008_aug1,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,individual_sign,0.6654,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,8,train
+V03_T009_aug1,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,individual_sign,0.8939,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V03_T012_aug1,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,individual_sign,0.967,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,3,train
+V04_T004_aug1,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,individual_sign,0.9992,2,16,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,4,train
+V04_T008_aug1,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,individual_sign,0.7695,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V09_T006_aug1,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,individual_sign,0.9328,4,46,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V09_T012_aug1,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,individual_sign,0.9971,3,31,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V10_T007_aug1,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,individual_sign,0.9989,2,16,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),True,6,train
+V11_T008_aug1,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,individual_sign,0.9426,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,11,train
+V13_T010_aug1,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,individual_sign,0.9935,7,91,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V13_T012_aug1,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,individual_sign,0.8348,6,106,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V15_T018_aug1,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,individual_sign,0.9225,7,91,needs_review,,,True,0,train
+V15_T030_aug1,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,individual_sign,0.9529,4,46,needs_review,Possible fingerspelling,Inconsistent — likely different gesture or OCR noise,True,1,train
+V15_T045_aug1,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,individual_sign,1.0,5,61,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V15_T084_aug1,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,individual_sign,1.0,2,31,needs_review,,,True,0,train
+V15_T098_aug1,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,individual_sign,1.0,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V03_T003_aug2,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,individual_sign,0.6601,2,16,needs_review,Possible unrelated subtitle/OCR error,Partially consistent — inspect differences,True,7,train
+V03_T008_aug2,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,individual_sign,0.6654,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,8,train
+V03_T009_aug2,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,individual_sign,0.8939,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V03_T012_aug2,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,individual_sign,0.967,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,3,train
+V04_T004_aug2,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,individual_sign,0.9992,2,16,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,4,train
+V04_T008_aug2,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,individual_sign,0.7695,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V09_T006_aug2,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,individual_sign,0.9328,4,46,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V09_T012_aug2,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,individual_sign,0.9971,3,31,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V10_T007_aug2,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,individual_sign,0.9989,2,16,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),True,6,train
+V11_T008_aug2,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,individual_sign,0.9426,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,11,train
+V13_T010_aug2,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,individual_sign,0.9935,7,91,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V13_T012_aug2,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,individual_sign,0.8348,6,106,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V15_T018_aug2,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,individual_sign,0.9225,7,91,needs_review,,,True,0,train
+V15_T030_aug2,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,individual_sign,0.9529,4,46,needs_review,Possible fingerspelling,Inconsistent — likely different gesture or OCR noise,True,1,train
+V15_T045_aug2,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,individual_sign,1.0,5,61,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V15_T084_aug2,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,individual_sign,1.0,2,31,needs_review,,,True,0,train
+V15_T098_aug2,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,individual_sign,1.0,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V03_T003_aug3,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,individual_sign,0.6601,2,16,needs_review,Possible unrelated subtitle/OCR error,Partially consistent — inspect differences,True,7,train
+V03_T008_aug3,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,individual_sign,0.6654,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,8,train
+V03_T009_aug3,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,individual_sign,0.8939,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V03_T012_aug3,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,individual_sign,0.967,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,3,train
+V04_T004_aug3,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,individual_sign,0.9992,2,16,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,4,train
+V04_T008_aug3,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,individual_sign,0.7695,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V09_T006_aug3,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,individual_sign,0.9328,4,46,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V09_T012_aug3,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,individual_sign,0.9971,3,31,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V10_T007_aug3,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,individual_sign,0.9989,2,16,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),True,6,train
+V11_T008_aug3,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,individual_sign,0.9426,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,11,train
+V13_T010_aug3,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,individual_sign,0.9935,7,91,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V13_T012_aug3,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,individual_sign,0.8348,6,106,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V15_T018_aug3,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,individual_sign,0.9225,7,91,needs_review,,,True,0,train
+V15_T030_aug3,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,individual_sign,0.9529,4,46,needs_review,Possible fingerspelling,Inconsistent — likely different gesture or OCR noise,True,1,train
+V15_T045_aug3,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,individual_sign,1.0,5,61,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V15_T084_aug3,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,individual_sign,1.0,2,31,needs_review,,,True,0,train
+V15_T098_aug3,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,individual_sign,1.0,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V03_T003_aug4,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,individual_sign,0.6601,2,16,needs_review,Possible unrelated subtitle/OCR error,Partially consistent — inspect differences,True,7,train
+V03_T008_aug4,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,individual_sign,0.6654,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,8,train
+V03_T009_aug4,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,individual_sign,0.8939,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V03_T012_aug4,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,individual_sign,0.967,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,3,train
+V04_T004_aug4,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,individual_sign,0.9992,2,16,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,4,train
+V04_T008_aug4,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,individual_sign,0.7695,2,16,needs_review,Possible isolated sign,Consistent across peers (verify meaning),True,5,train
+V09_T006_aug4,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,individual_sign,0.9328,4,46,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V09_T012_aug4,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,individual_sign,0.9971,3,31,needs_review,Possible fingerspelling,Possible intra-video repeat / split; verify peers,True,10,train
+V10_T007_aug4,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,individual_sign,0.9989,2,16,needs_review,Possible unrelated subtitle/OCR error,Consistent across peers (verify meaning),True,6,train
+V11_T008_aug4,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,individual_sign,0.9426,4,76,needs_review,Possible fingerspelling,Consistent across peers (verify meaning),True,11,train
+V13_T010_aug4,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,individual_sign,0.9935,7,91,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V13_T012_aug4,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,individual_sign,0.8348,6,106,needs_review,Possible isolated sign,Partially consistent — inspect differences,True,9,train
+V15_T018_aug4,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,individual_sign,0.9225,7,91,needs_review,,,True,0,train
+V15_T030_aug4,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,individual_sign,0.9529,4,46,needs_review,Possible fingerspelling,Inconsistent — likely different gesture or OCR noise,True,1,train
+V15_T045_aug4,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,individual_sign,1.0,5,61,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train
+V15_T084_aug4,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,individual_sign,1.0,2,31,needs_review,,,True,0,train
+V15_T098_aug4,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,individual_sign,1.0,2,16,needs_review,Possible fingerspelling,Partially consistent — inspect differences,True,2,train

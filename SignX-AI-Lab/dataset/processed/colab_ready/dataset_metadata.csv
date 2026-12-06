@@ -1,0 +1,721 @@
+video_id,track_id,start_sec,end_sec,candidate_label,caption_category,samples_detected,frames_with_hands,ocr_confidence,review_status,ai_visual_category,included_in_colab_dataset,exclusion_reason
+V01,1,0.0,0.5,Hii,introductory_sentence,2,0,0.9995,needs_review,,False,excluded_category:introductory_sentence
+V01,2,1.5,1.5,Let's learn Si,introductory_sentence,1,15,0.9214,verified_no,,False,excluded_category:introductory_sentence
+V01,3,2.0,3.0,Letslearn sigh language with me today w,introductory_sentence,3,19,0.7937,verified_no,,False,excluded_category:introductory_sentence
+V01,4,3.5,4.5,Lets learn Sigh with me today weL Thank you and nice t(,introductory_sentence,2,0,0.8364,needs_review,,False,excluded_category:introductory_sentence
+V01,5,4.0,4.0,Lets learn Sigh me today we' eteage ' with,introductory_sentence,1,0,0.842,needs_review,,False,excluded_category:introductory_sentence
+V01,6,4.0,4.0,Thank you and nice t0 meet YOU,uncertain,1,0,0.7345,needs_review,,False,excluded_category:uncertain
+V01,7,5.0,11.5,Thank you,individual_sign,8,168,0.8747,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,8,12.0,14.0,Nice,individual_sign,3,55,0.9997,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,9,14.5,15.0,Tomeet yOu,uncertain,2,16,0.5177,needs_review,,False,excluded_category:uncertain
+V01,10,15.5,18.5,Nice toh meet you,multi_sign_phrase,5,91,0.9643,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,11,20.0,21.0,Iam,individual_sign,2,29,0.7519,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,12,21.5,24.5,Iam learning,individual_sign,6,89,0.86,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,13,25.5,27.5,Sign,individual_sign,5,59,0.9574,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,14,28.0,28.5,language,individual_sign,2,16,0.999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,15,29.0,33.0,Iamlearning sigh language,multi_sign_phrase,5,121,0.746,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V01,16,33.5,36.57,Thank you byeeee,introductory_sentence,6,57,0.8406,needs_review,,False,excluded_category:introductory_sentence
+V01,17,34.0,34.0,C994,uncertain,1,11,0.4439,needs_review,,False,excluded_category:uncertain
+V02,1,0.5,0.5,4,uncertain,1,7,0.4648,needs_review,,False,excluded_category:uncertain
+V02,2,0.5,1.0,Hey,introductory_sentence,2,15,1.0,needs_review,,False,excluded_category:introductory_sentence
+V02,3,1.5,1.5,Silent,uncertain,1,15,0.6137,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V02,4,2.0,3.0,Silent signs,introductory_sentence,3,29,0.8491,needs_review,,False,excluded_category:introductory_sentence
+V02,5,3.5,3.5,IMAJAO,uncertain,1,11,0.398,needs_review,,False,excluded_category:uncertain
+V02,6,3.5,4.0,Let's,individual_sign,2,13,0.9994,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,7,4.5,6.0,Let's Learn Some,introductory_sentence,4,46,0.8931,needs_review,,False,excluded_category:introductory_sentence
+V02,8,6.0,6.0,MANIAC,uncertain,1,15,0.3538,needs_review,,False,excluded_category:uncertain
+V02,9,6.5,8.0,Basic Words,demonstration_note,3,46,0.932,needs_review,,False,excluded_category:demonstration_note
+V02,10,8.5,13.5,Wait,individual_sign,7,148,0.9041,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,11,14.0,19.5,HELP,uncertain,9,166,0.9972,needs_review,,False,excluded_category:uncertain
+V02,12,14.0,20.0,Help,individual_sign,10,181,0.9725,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,13,17.0,17.0,AO,uncertain,1,15,0.5984,needs_review,,False,excluded_category:uncertain
+V02,14,20.0,20.0,IMAJAO,uncertain,1,15,0.3851,needs_review,,False,excluded_category:uncertain
+V02,15,20.5,26.5,Water,individual_sign,10,181,0.9814,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,16,22.0,22.5,MA,uncertain,2,16,0.3741,needs_review,,False,excluded_category:uncertain
+V02,17,26.5,26.5,JMAFAQ,uncertain,1,11,0.3335,needs_review,,False,excluded_category:uncertain
+V02,18,27.0,33.5,Friend,individual_sign,10,196,0.9533,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,19,28.0,28.0,MAN,uncertain,1,15,0.4506,needs_review,,False,excluded_category:uncertain
+V02,20,34.5,42.0,Family,individual_sign,9,226,0.9178,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,21,42.5,46.0,Strong,individual_sign,8,106,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V02,22,43.0,43.0,the,uncertain,1,15,0.3833,needs_review,,False,excluded_category:uncertain
+V02,23,43.0,43.0,KIAC,uncertain,1,15,0.4287,needs_review,,False,excluded_category:uncertain
+V02,24,44.0,44.0,We,uncertain,1,15,0.3725,needs_review,,False,excluded_category:uncertain
+V02,25,44.5,44.5,We the,uncertain,1,15,0.3553,needs_review,,False,excluded_category:uncertain
+V02,26,44.5,44.5,'WoMen,uncertain,1,15,0.319,needs_review,,False,excluded_category:uncertain
+V02,27,46.0,46.0,the,uncertain,1,15,0.3357,needs_review,,False,excluded_category:uncertain
+V02,28,46.5,46.5,JMA,uncertain,1,15,0.4659,needs_review,,False,excluded_category:uncertain
+V02,29,46.5,48.0,Thanks for watching,introductory_sentence,4,44,0.9349,needs_review,,False,excluded_category:introductory_sentence
+V02,30,47.0,47.0,MAE,uncertain,1,15,0.4078,needs_review,,False,excluded_category:uncertain
+V02,31,47.5,47.5,4,uncertain,1,14,0.6666,needs_review,,False,excluded_category:uncertain
+V02,32,49.0,49.5,FOLLOW Me To SEE More,introductory_sentence,2,0,0.6217,needs_review,,False,excluded_category:introductory_sentence
+V03,1,0.0,0.5,hi guygs,individual_sign,2,1,0.8157,needs_review,,False,fewer_than_5_hand_frames
+V03,2,1.0,1.0,My,individual_sign,1,15,1.0,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V03,3,1.5,2.0,Is,individual_sign,2,16,0.6601,needs_review,Possible unrelated subtitle/OCR error,True,
+V03,4,2.5,3.0,A-,individual_sign,2,16,0.8968,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,5,3.5,4.0,R_,uncertain,2,16,0.4489,needs_review,,False,excluded_category:uncertain
+V03,6,4.5,5.0,p_,uncertain,2,16,0.3751,needs_review,,False,excluded_category:uncertain
+V03,7,5.5,6.0,I-,individual_sign,2,16,0.6878,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,8,6.5,7.0,T,individual_sign,2,16,0.6654,needs_review,Possible fingerspelling,True,
+V03,9,7.5,8.0,ARPITA,individual_sign,2,16,0.8939,needs_review,Possible isolated sign,True,
+V03,10,8.5,9.0,study Time,individual_sign,2,16,0.9946,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,11,8.5,9.0,Now let s learn something,multi_sign_phrase,2,16,0.6707,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,12,9.5,10.0,A,individual_sign,2,16,0.967,needs_review,Possible fingerspelling,True,
+V03,13,10.5,11.0,FOR,individual_sign,2,16,0.9985,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,14,11.5,12.5,APPLE,individual_sign,3,31,0.9825,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,15,14.0,17.0,A FOR APPLE,individual_sign,4,91,0.9375,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,16,17.5,19.0,B,individual_sign,3,46,0.9926,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,17,19.5,20.5,FOR,individual_sign,3,29,0.9984,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,18,21.0,21.5,BALL,individual_sign,2,16,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,19,22.5,25.5,B FOR BALL,individual_sign,5,91,0.9683,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,20,26.5,27.5,C,individual_sign,3,31,0.7626,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,21,28.0,28.5,FOR,individual_sign,2,16,0.9984,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,22,29.0,31.0,CAT,individual_sign,3,61,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,23,31.5,32.0,D,individual_sign,2,16,0.94,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,24,34.5,36.0,FOR,individual_sign,3,43,0.9985,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,25,36.5,37.5,DOG,individual_sign,2,31,0.7101,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,26,38.0,41.0,BONUS WORDI,individual_sign,4,90,0.7395,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,27,41.5,41.5,YOU ARE,individual_sign,1,15,0.923,needs_review,,False,fewer_than_2_detected_samples
+V03,28,42.0,43.0,BEAUTIFUL,individual_sign,2,26,0.9301,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,29,43.5,46.0,YOU ARE BEAUTIFUL,multi_sign_phrase,4,62,0.8762,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V03,30,46.5,46.5,THANKS FOR WATCHING,introductory_sentence,1,15,0.9976,needs_review,,False,excluded_category:introductory_sentence
+V03,31,47.0,47.0,BYE,individual_sign,1,14,0.9901,needs_review,,False,fewer_than_2_detected_samples
+V03,32,48.0,48.0,Low SEE Mp' Nis,uncertain,1,0,0.5012,needs_review,,False,excluded_category:uncertain
+V03,33,48.5,48.5,FOLLOW ME To SEE MorE,introductory_sentence,1,0,0.5527,needs_review,,False,excluded_category:introductory_sentence
+V03,34,49.0,49.0,FOLLOw Me To SEE MORE LENtSigHSIl,introductory_sentence,1,0,0.4077,needs_review,,False,excluded_category:introductory_sentence
+V04,1,0.0,0.5,Yo,introductory_sentence,2,9,0.9778,needs_review,,False,excluded_category:introductory_sentence
+V04,2,1.0,2.0,Yo guys,introductory_sentence,3,28,0.7966,needs_review,,False,excluded_category:introductory_sentence
+V04,3,2.5,2.5,2,uncertain,1,15,0.4278,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V04,4,3.0,3.5,A-R,individual_sign,2,16,0.9992,needs_review,Possible fingerspelling,True,
+V04,5,4.0,4.0,A-R-P,individual_sign,1,15,0.8821,needs_review,,False,fewer_than_2_detected_samples
+V04,6,4.5,5.0,A-R-P-I-,uncertain,2,16,0.6041,needs_review,,False,excluded_category:uncertain
+V04,7,5.5,5.5,@a,uncertain,1,15,0.4537,needs_review,,False,excluded_category:uncertain
+V04,8,5.5,6.0,ARPITA,individual_sign,2,16,0.7695,needs_review,Possible isolated sign,True,
+V04,9,6.5,7.0,it's time to learn,multi_sign_phrase,2,16,0.8865,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,10,8.0,9.5,WATCH MY HAND CAREFULLY,explanatory_instruction,4,46,0.9044,needs_review,,False,excluded_category:explanatory_instruction
+V04,11,8.5,13.5,Let's Make D,demonstration_note,9,151,0.8644,needs_review,,False,excluded_category:demonstration_note
+V04,12,14.0,15.0,DFor,individual_sign,2,31,0.9816,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,13,15.5,17.5,Dinner,individual_sign,5,61,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,14,18.0,21.0,D for Dinner,individual_sign,6,91,0.881,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,15,20.0,20.0,ZZ4,uncertain,1,15,0.3116,needs_review,,False,excluded_category:uncertain
+V04,16,21.5,21.5,0,uncertain,1,15,0.7913,needs_review,,False,excluded_category:uncertain
+V04,17,23.0,25.5,Let's make E,demonstration_note,6,76,0.4285,needs_review,,False,excluded_category:demonstration_note
+V04,18,24.0,24.0,4,uncertain,1,15,0.6972,needs_review,,False,excluded_category:uncertain
+V04,19,26.0,26.0,@s,uncertain,1,15,0.3991,needs_review,,False,excluded_category:uncertain
+V04,20,26.0,27.5,E for,uncertain,4,46,0.6034,needs_review,,False,excluded_category:uncertain
+V04,21,28.0,33.5,Efor Elephant,individual_sign,11,163,0.6859,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,22,29.5,29.5,h,uncertain,1,15,0.5993,needs_review,,False,excluded_category:uncertain
+V04,23,30.0,30.0,4,uncertain,1,15,0.9446,needs_review,,False,excluded_category:uncertain
+V04,24,34.0,34.0,4,uncertain,1,15,0.8122,needs_review,,False,excluded_category:uncertain
+V04,25,34.0,37.0,Let's Make F,demonstration_note,6,91,0.6932,needs_review,,False,excluded_category:demonstration_note
+V04,26,36.5,36.5,7,uncertain,1,15,0.6235,needs_review,,False,excluded_category:uncertain
+V04,27,37.5,37.5,Ffor,individual_sign,1,15,0.9994,needs_review,,False,fewer_than_2_detected_samples
+V04,28,38.0,42.0,Fox,individual_sign,5,121,0.9995,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,29,42.5,42.5,0,uncertain,1,15,0.8928,needs_review,,False,excluded_category:uncertain
+V04,30,45.0,45.0,4,uncertain,1,15,0.5973,needs_review,,False,excluded_category:uncertain
+V04,31,46.0,54.5,Let's make G,demonstration_note,16,255,0.5585,needs_review,,False,excluded_category:demonstration_note
+V04,32,46.5,46.5,@EEIA,uncertain,1,15,0.4505,needs_review,,False,excluded_category:uncertain
+V04,33,48.5,48.5,3,uncertain,1,15,0.4062,needs_review,,False,excluded_category:uncertain
+V04,34,50.0,50.0,@iEIA,uncertain,1,15,0.3425,needs_review,,False,excluded_category:uncertain
+V04,35,53.0,53.0,@EIA,uncertain,1,15,0.3039,needs_review,,False,excluded_category:uncertain
+V04,36,55.0,56.5,Gfor,individual_sign,4,46,0.9528,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,37,57.0,58.0,Gift,individual_sign,2,31,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,38,59.0,64.0,Let' s Make H,multi_sign_phrase,10,151,0.6518,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,39,63.0,63.0,4,uncertain,1,15,0.6489,needs_review,,False,excluded_category:uncertain
+V04,40,64.5,66.5,Hfor,uncertain,5,61,0.6464,needs_review,,False,excluded_category:uncertain
+V04,41,65.0,67.0,Happy Coy,individual_sign,5,61,0.6871,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,42,66.0,66.0,4,uncertain,1,15,0.977,needs_review,,False,excluded_category:uncertain
+V04,43,67.0,68.0,Happy,uncertain,3,24,0.6483,needs_review,,False,excluded_category:uncertain
+V04,44,67.5,67.5,@OBdgWa,uncertain,1,11,0.3786,needs_review,,False,excluded_category:uncertain
+V04,45,68.5,68.5,4,uncertain,1,12,0.8495,needs_review,,False,excluded_category:uncertain
+V04,46,69.0,70.0,Bonus word,demonstration_note,2,31,0.9985,needs_review,,False,excluded_category:demonstration_note
+V04,47,70.5,71.5,Youare Awesome,individual_sign,3,31,0.9121,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V04,48,74.5,75.0,FOLLOW ME Td SEE MORE,introductory_sentence,2,0,0.5458,needs_review,,False,excluded_category:introductory_sentence
+V05,1,0.0,0.96,HEY,introductory_sentence,3,15,0.9978,needs_review,,False,excluded_category:introductory_sentence
+V05,2,1.0,1.0,Silent,individual_sign,1,11,0.8612,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V05,3,1.44,2.0,Silent Sign,introductory_sentence,3,13,0.9163,needs_review,,False,excluded_category:introductory_sentence
+V05,4,2.4,2.4,Here,demonstration_note,1,7,1.0,needs_review,,False,excluded_category:demonstration_note
+V05,5,3.84,4.0,will,individual_sign,2,5,0.8099,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,6,4.32,5.28,Will teach you,multi_sign_phrase,4,25,0.981,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,7,5.76,6.0,How,individual_sign,2,7,0.9999,needs_review,Possible unrelated subtitle/OCR error,True,
+V05,8,6.24,6.24,How to,uncertain,1,13,0.7928,needs_review,,False,excluded_category:uncertain
+V05,9,6.72,7.2,How to Spell,multi_sign_phrase,3,13,0.9801,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,10,7.68,10.0,ILOVE U For ur CRUSH,multi_sign_phrase,4,59,0.8586,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,11,16.8,31.68,IL-O-V-E,uncertain,38,373,0.6148,needs_review,,False,excluded_category:uncertain
+V05,12,17.28,20.64,0,individual_sign,7,85,0.7796,needs_review,,True,
+V05,13,21.0,26.0,,individual_sign,10,126,0.661,needs_review,,False,empty_candidate_label
+V05,14,22.0,22.56,FV,individual_sign,2,15,0.7431,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,15,24.96,25.0,FV,uncertain,2,2,0.4263,needs_review,,False,excluded_category:uncertain
+V05,16,26.4,29.76,E,individual_sign,6,85,0.6759,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,17,28.32,31.0,FB,uncertain,6,68,0.5099,needs_review,,False,excluded_category:uncertain
+V05,18,31.2,31.68,E,uncertain,2,13,0.5479,needs_review,,False,excluded_category:uncertain
+V05,19,32.0,35.0,Y,individual_sign,4,76,0.9566,needs_review,Possible fingerspelling,True,
+V05,20,32.0,44.0,ILOVE Y-O-U,uncertain,23,301,0.7506,needs_review,,False,excluded_category:uncertain
+V05,21,38.4,38.4,6,uncertain,1,13,0.8613,needs_review,Unclear / needs human review,False,excluded_category:uncertain
+V05,22,39.36,44.0,U,individual_sign,11,117,0.9998,needs_review,Possible fingerspelling,True,
+V05,23,45.0,45.0,67,uncertain,1,13,0.4116,needs_review,,False,excluded_category:uncertain
+V05,24,45.6,49.0,Love,individual_sign,10,86,0.8645,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,25,48.0,48.0,67819 I Love,uncertain,1,13,0.5557,needs_review,,False,excluded_category:uncertain
+V05,26,49.44,52.8,U,individual_sign,6,85,0.968,needs_review,Possible fingerspelling,True,
+V05,27,49.44,52.8,ILOVE YOU,uncertain,7,85,0.9692,needs_review,,False,excluded_category:uncertain
+V05,28,53.0,54.24,Watch this REEL again,multi_sign_phrase,3,32,0.8302,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V05,29,55.2,55.2,Md Sil,uncertain,1,0,0.6594,needs_review,,False,excluded_category:uncertain
+V05,30,55.68,55.68,FOLLOW ME,introductory_sentence,1,0,0.9617,needs_review,,False,excluded_category:introductory_sentence
+V05,31,56.0,56.16,FOLLOw ME To SEE MRE,introductory_sentence,2,0,0.5896,needs_review,,False,excluded_category:introductory_sentence
+V06,1,0.0,1.0,Hi,introductory_sentence,3,24,1.0,needs_review,,False,excluded_category:introductory_sentence
+V06,2,0.5,0.5,ha,individual_sign,1,15,1.0,needs_review,,False,fewer_than_2_detected_samples
+V06,3,0.5,0.5,ha,individual_sign,1,15,1.0,needs_review,,False,fewer_than_2_detected_samples
+V06,4,1.5,1.5,Silent,individual_sign,1,15,1.0,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V06,5,2.0,3.0,Silent Signs,introductory_sentence,3,19,0.7639,needs_review,,False,excluded_category:introductory_sentence
+V06,6,5.5,5.5,v,uncertain,1,15,0.3915,needs_review,,False,excluded_category:uncertain
+V06,7,6.0,6.5,for,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,8,7.0,7.5,for ICE,individual_sign,2,16,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,9,8.5,8.5,V,uncertain,1,15,0.3247,needs_review,Unclear / needs human review,False,excluded_category:uncertain
+V06,10,9.0,9.5,for,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,11,10.0,11.5,for ICE,individual_sign,3,46,0.8684,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,12,14.0,14.5,J for,uncertain,2,16,0.6181,needs_review,,False,excluded_category:uncertain
+V06,13,15.0,17.0,J for JUICE,individual_sign,3,61,0.9718,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,14,19.0,19.5,J for,uncertain,2,16,0.5473,needs_review,,False,excluded_category:uncertain
+V06,15,20.0,20.5,J for JUICE,individual_sign,2,16,0.9872,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,16,22.0,28.5,K,individual_sign,8,196,0.8951,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,17,29.0,29.5,K for,individual_sign,2,16,0.9992,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,18,30.0,31.5,K for KING,individual_sign,3,28,0.9428,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,19,32.0,34.0,K,individual_sign,3,61,0.8657,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,20,34.5,35.0,K for,individual_sign,2,16,0.9993,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,21,35.5,36.5,K for KING,individual_sign,3,21,0.9962,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,22,38.0,40.0,L,individual_sign,3,61,0.9743,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,23,40.5,41.0,L for,individual_sign,2,16,0.998,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,24,41.5,42.5,for LEMON,individual_sign,3,31,0.906,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,25,44.5,44.5,L for,individual_sign,1,15,0.9978,needs_review,,False,fewer_than_2_detected_samples
+V06,26,45.0,46.5,L for LEMON,individual_sign,3,46,0.7655,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,27,47.5,47.5,Bonus,demonstration_note,1,15,1.0,needs_review,,False,excluded_category:demonstration_note
+V06,28,48.0,48.5,Bonus Word,demonstration_note,2,16,1.0,needs_review,,False,excluded_category:demonstration_note
+V06,29,50.0,52.0,BELIEVE,individual_sign,5,52,0.9315,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V06,30,53.0,53.5,Thanks For Watching,introductory_sentence,2,15,0.7356,needs_review,,False,excluded_category:introductory_sentence
+V06,31,54.5,54.5,f,uncertain,1,0,0.9964,needs_review,,False,excluded_category:uncertain
+V06,32,54.5,54.5,m r V,uncertain,1,0,0.5485,needs_review,,False,excluded_category:uncertain
+V06,33,55.0,57.03,follow for morell,introductory_sentence,6,0,0.7265,needs_review,,False,excluded_category:introductory_sentence
+V07,1,0.0,1.0,Hi,introductory_sentence,3,26,0.9998,needs_review,,False,excluded_category:introductory_sentence
+V07,2,0.5,0.5,0,uncertain,1,15,0.4716,needs_review,,False,excluded_category:uncertain
+V07,3,1.5,1.5,N,uncertain,1,12,0.3427,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V07,4,1.5,1.5,Silent,individual_sign,1,12,0.9936,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V07,5,2.0,3.0,Silent Sign,introductory_sentence,3,19,0.9247,needs_review,,False,excluded_category:introductory_sentence
+V07,6,3.5,3.5,4,uncertain,1,14,0.8098,needs_review,,False,excluded_category:uncertain
+V07,7,4.0,4.0,0 will,uncertain,1,13,0.7983,needs_review,,False,excluded_category:uncertain
+V07,8,4.5,4.5,avala,uncertain,1,15,0.306,needs_review,,False,excluded_category:uncertain
+V07,9,4.5,5.0,IWill Teach,uncertain,2,16,0.5338,needs_review,,False,excluded_category:uncertain
+V07,10,5.0,5.0,Ju,uncertain,1,15,0.7299,needs_review,,False,excluded_category:uncertain
+V07,11,5.5,5.5,1 Will Teach You,uncertain,1,14,0.6735,needs_review,,False,excluded_category:uncertain
+V07,12,6.0,6.0,'Eow,uncertain,1,15,0.3267,needs_review,,False,excluded_category:uncertain
+V07,13,6.5,6.5,524 How,uncertain,1,9,0.45,needs_review,,False,excluded_category:uncertain
+V07,14,7.0,7.0,Howto,uncertain,1,12,0.3875,needs_review,,False,excluded_category:uncertain
+V07,15,7.5,7.5,1o5 How to,uncertain,1,15,0.7791,needs_review,,False,excluded_category:uncertain
+V07,16,8.0,8.0,@ANI We,uncertain,1,15,0.9026,needs_review,,False,excluded_category:uncertain
+V07,17,8.0,8.0,Eowto SA,uncertain,1,15,0.5484,needs_review,,False,excluded_category:uncertain
+V07,18,8.5,8.5,TO,uncertain,1,10,0.3616,needs_review,,False,excluded_category:uncertain
+V07,19,8.5,8.5,We 6N ADAE [RUSH,uncertain,1,10,0.7458,needs_review,,False,excluded_category:uncertain
+V07,20,9.0,9.5,TO [RUSH,uncertain,2,0,0.6231,needs_review,,False,excluded_category:uncertain
+V07,21,9.0,9.0,C0 ON How,uncertain,1,0,0.6538,needs_review,,False,excluded_category:uncertain
+V07,22,9.5,9.5,ON,uncertain,1,0,0.4817,needs_review,,False,excluded_category:uncertain
+V07,23,9.5,9.5,How to,individual_sign,1,0,0.9976,needs_review,,False,fewer_than_2_detected_samples
+V07,24,10.0,10.0,Ca We 20 ON,uncertain,1,0,0.6019,needs_review,,False,excluded_category:uncertain
+V07,25,10.0,10.0,TO YOUR CRUSH,uncertain,1,0,0.6124,needs_review,,False,excluded_category:uncertain
+V07,26,10.5,10.5,@AN We,uncertain,1,0,0.5751,needs_review,,False,excluded_category:uncertain
+V07,27,10.5,10.5,TO D YOUR AD,uncertain,1,0,0.68,needs_review,,False,excluded_category:uncertain
+V07,28,10.5,10.5,[CRUSH,individual_sign,1,0,0.9421,needs_review,,False,fewer_than_2_detected_samples
+V07,29,11.0,13.0,CAN,individual_sign,3,61,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V07,30,14.5,15.5,CAN,individual_sign,3,31,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V07,31,16.0,16.0,64,uncertain,1,15,0.4224,needs_review,,False,excluded_category:uncertain
+V07,32,16.0,20.0,WE,individual_sign,8,121,0.9746,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V07,33,17.0,17.0,402,uncertain,1,15,0.359,needs_review,,False,excluded_category:uncertain
+V07,34,17.5,17.5,0,uncertain,1,15,0.3251,needs_review,,False,excluded_category:uncertain
+V07,35,20.5,24.5,GO,individual_sign,8,121,0.9651,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V07,36,21.0,21.0,512,uncertain,1,15,0.8149,needs_review,,False,excluded_category:uncertain
+V07,37,21.5,21.5,0,uncertain,1,15,0.4627,needs_review,,False,excluded_category:uncertain
+V07,38,25.0,25.0,4,uncertain,1,15,0.9871,needs_review,,False,excluded_category:uncertain
+V07,39,25.0,25.0,02,uncertain,1,15,0.6469,needs_review,,False,excluded_category:uncertain
+V07,40,25.0,28.0,ON,individual_sign,5,80,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V07,41,29.0,29.0,409,uncertain,1,15,0.3384,needs_review,,False,excluded_category:uncertain
+V07,42,29.5,32.0,A,individual_sign,6,76,0.999,needs_review,Possible fingerspelling,True,
+V07,43,30.0,30.0,402,uncertain,1,15,0.3718,needs_review,,False,excluded_category:uncertain
+V07,44,31.5,31.5,D1,uncertain,1,15,0.4969,needs_review,,False,excluded_category:uncertain
+V07,45,32.5,32.5,Date,individual_sign,1,15,1.0,needs_review,,False,fewer_than_2_detected_samples
+V07,46,33.0,36.5,Can We Go On A Date:,uncertain,6,103,0.6309,needs_review,,False,excluded_category:uncertain
+V07,47,37.0,39.0,THAWNKSFORWATCHING,uncertain,5,57,0.4451,needs_review,,False,excluded_category:uncertain
+V07,48,38.5,38.5,DU,uncertain,1,15,0.8432,needs_review,,False,excluded_category:uncertain
+V07,49,39.5,39.5,54,uncertain,1,15,0.3795,needs_review,,False,excluded_category:uncertain
+V07,50,40.0,40.0,4,uncertain,1,13,0.8531,needs_review,,False,excluded_category:uncertain
+V07,51,41.0,41.0,103,individual_sign,1,9,0.8933,needs_review,,False,fewer_than_2_detected_samples
+V07,52,41.5,41.5,m,uncertain,1,0,0.9624,needs_review,,False,excluded_category:uncertain
+V07,53,42.0,44.0,follow for morell,introductory_sentence,4,0,0.7528,needs_review,,False,excluded_category:introductory_sentence
+V08,1,0.5,1.0,HI,introductory_sentence,2,16,0.9929,needs_review,,False,excluded_category:introductory_sentence
+V08,2,1.5,1.5,SILENT,individual_sign,1,15,0.9991,needs_review,,False,fewer_than_2_detected_samples
+V08,3,2.0,3.0,SILENT SIGN HERE,introductory_sentence,3,30,0.9146,needs_review,,False,excluded_category:introductory_sentence
+V08,4,5.5,9.0,Q,individual_sign,5,106,0.9847,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,5,9.5,9.5,Q FOR,individual_sign,1,15,0.9964,needs_review,,False,fewer_than_2_detected_samples
+V08,6,10.0,11.0,Q FOR| QUEEN,multi_sign_phrase,2,20,0.738,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,7,12.0,18.0,R,individual_sign,7,181,0.9998,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,8,18.5,19.0,R FOR,individual_sign,2,16,0.9923,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,9,19.5,20.5,R FOR RAIN,individual_sign,3,31,0.9486,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,10,21.5,26.0,5,individual_sign,6,136,0.8581,needs_review,Possible fingerspelling,True,
+V08,11,26.5,27.5,5 FOR,individual_sign,3,31,0.8121,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,12,28.0,32.5,5 FOR SUN,individual_sign,6,136,0.9073,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,13,33.0,37.0,T,individual_sign,5,121,0.9032,needs_review,Possible fingerspelling,True,
+V08,14,37.5,38.0,T FOR,individual_sign,2,16,0.9642,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,15,38.5,40.0,T FOR THANK YOU,multi_sign_phrase,3,46,0.9268,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,16,40.5,41.0,BONUS,demonstration_note,2,16,1.0,needs_review,,False,excluded_category:demonstration_note
+V08,17,41.5,42.5,BONUS WORD,demonstration_note,3,31,0.9986,needs_review,,False,excluded_category:demonstration_note
+V08,18,43.0,44.0,NEVER,individual_sign,2,26,0.9998,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,19,44.5,48.5,NEVER GIVE UP,multi_sign_phrase,7,102,0.899,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V08,20,49.0,50.0,Thanks for watching,introductory_sentence,2,31,0.9929,needs_review,,False,excluded_category:introductory_sentence
+V08,21,50.5,50.5,2,uncertain,1,0,0.7737,needs_review,Unclear / needs human review,False,excluded_category:uncertain
+V08,22,50.5,50.5,f m,individual_sign,1,0,0.8743,needs_review,,False,fewer_than_2_detected_samples
+V08,23,51.0,53.0,follow for morell,introductory_sentence,4,0,0.7929,needs_review,,False,excluded_category:introductory_sentence
+V09,1,0.0,1.0,Hi,introductory_sentence,3,16,0.9991,needs_review,,False,excluded_category:introductory_sentence
+V09,2,1.5,2.0,Silent,individual_sign,2,16,1.0,needs_review,Possible unrelated subtitle/OCR error,False,single_video_only (1 < 2 distinct videos)
+V09,3,2.5,2.5,Silent Sign,introductory_sentence,1,10,0.9725,needs_review,,False,excluded_category:introductory_sentence
+V09,4,3.0,4.5,@MAJAAQ Silent Sign,introductory_sentence,4,8,0.7506,needs_review,,False,excluded_category:introductory_sentence
+V09,5,5.0,5.0,@MAJAAQ,uncertain,1,10,0.349,needs_review,,False,excluded_category:uncertain
+V09,6,6.0,7.5,U,individual_sign,4,46,0.9328,needs_review,Possible fingerspelling,True,
+V09,7,6.5,8.0,QMAIAA,uncertain,4,46,0.4057,needs_review,,False,excluded_category:uncertain
+V09,8,8.0,8.0,U For,uncertain,1,15,0.7706,needs_review,,False,excluded_category:uncertain
+V09,9,8.5,8.5,QMAJAAQ U For,uncertain,1,15,0.6895,needs_review,,False,excluded_category:uncertain
+V09,10,9.0,10.0,U For UMBRELLA,individual_sign,2,31,0.9526,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,11,10.5,10.5,QAIAA,uncertain,1,15,0.51,needs_review,,False,excluded_category:uncertain
+V09,12,10.5,11.5,U,individual_sign,3,31,0.9971,needs_review,Possible fingerspelling,True,
+V09,13,12.0,12.0,QMAJAAQ U For,uncertain,1,15,0.6903,needs_review,,False,excluded_category:uncertain
+V09,14,12.5,12.5,QHA,uncertain,1,15,0.3008,needs_review,,False,excluded_category:uncertain
+V09,15,12.5,14.0,U For UMBRELLA,individual_sign,3,46,0.9526,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,16,14.5,15.0,QMAJAAO,uncertain,2,3,0.4494,needs_review,,False,excluded_category:uncertain
+V09,17,15.5,16.0,QMAI,uncertain,2,16,0.5238,needs_review,,False,excluded_category:uncertain
+V09,18,15.5,17.0,V,individual_sign,4,46,0.9988,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V09,19,16.5,16.5,QMAA,uncertain,1,15,0.3078,needs_review,,False,excluded_category:uncertain
+V09,20,17.5,17.5,V For,uncertain,1,15,0.7057,needs_review,,False,excluded_category:uncertain
+V09,21,18.0,18.5,QMAJAAQ V For,multi_sign_phrase,2,0,0.7964,needs_review,,False,fewer_than_5_hand_frames
+V09,22,19.0,19.0,V For VICTORY,uncertain,1,15,0.8462,needs_review,,False,excluded_category:uncertain
+V09,23,19.5,20.5,V For VICTORY,individual_sign,3,31,0.7548,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,24,21.0,22.0,V,individual_sign,3,31,0.9986,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V09,25,22.0,22.0,QMAJAAQ,uncertain,1,15,0.3006,needs_review,,False,excluded_category:uncertain
+V09,26,22.5,22.5,V For,individual_sign,1,15,0.9395,needs_review,,False,fewer_than_2_detected_samples
+V09,27,23.0,23.0,QMAJAAQ ' V For,uncertain,1,8,0.651,needs_review,,False,excluded_category:uncertain
+V09,28,23.5,25.5,V For VICTORY,individual_sign,5,61,0.8727,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,29,26.0,27.0,OMAJAAQ,uncertain,3,1,0.3586,needs_review,,False,excluded_category:uncertain
+V09,30,27.5,30.5,W,individual_sign,6,91,0.9987,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,31,31.0,31.0,W For,individual_sign,1,15,0.9998,needs_review,,False,fewer_than_2_detected_samples
+V09,32,31.5,31.5,QMAJAAQ W For,uncertain,1,15,0.7641,needs_review,,False,excluded_category:uncertain
+V09,33,32.0,32.0,QMA,uncertain,1,15,0.3772,needs_review,,False,excluded_category:uncertain
+V09,34,32.0,34.5,W For WATER,individual_sign,6,76,0.8006,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,35,33.0,33.5,JMA,uncertain,2,16,0.3965,needs_review,,False,excluded_category:uncertain
+V09,36,34.0,34.0,QMA,uncertain,1,15,0.5555,needs_review,,False,excluded_category:uncertain
+V09,37,35.0,36.0,W,individual_sign,2,31,0.9982,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,38,36.5,37.0,W For,individual_sign,2,16,0.9998,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,39,37.5,39.0,W For WATER,individual_sign,4,46,0.877,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,40,39.0,39.0,JMA,uncertain,1,15,0.3281,needs_review,,False,excluded_category:uncertain
+V09,41,40.0,40.0,BONUS,demonstration_note,1,15,1.0,needs_review,,False,excluded_category:demonstration_note
+V09,42,40.5,41.0,BONUS WORD,demonstration_note,2,8,0.9763,needs_review,,False,excluded_category:demonstration_note
+V09,43,41.5,42.0,AM,individual_sign,2,16,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,44,42.0,42.0,QMA,uncertain,1,15,0.3822,needs_review,,False,excluded_category:uncertain
+V09,45,42.5,42.5,@MAJAAQ AM,uncertain,1,15,0.6682,needs_review,,False,excluded_category:uncertain
+V09,46,43.0,43.5,PROUD,individual_sign,2,16,0.7759,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,47,44.0,44.0,PROUDOR YQU,uncertain,1,15,0.3448,needs_review,,False,excluded_category:uncertain
+V09,48,44.5,47.0,am Proud of you,multi_sign_phrase,6,76,0.7244,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V09,49,46.5,49.0,JMA,uncertain,4,76,0.4215,needs_review,,False,excluded_category:uncertain
+V09,50,47.5,50.0,THANKS FOR WATCHING,introductory_sentence,6,66,0.7897,needs_review,,False,excluded_category:introductory_sentence
+V09,51,51.0,51.0,fo w m,uncertain,1,0,0.8215,needs_review,,False,excluded_category:uncertain
+V09,52,51.5,53.5,follow for morell,introductory_sentence,4,0,0.9091,needs_review,,False,excluded_category:introductory_sentence
+V10,1,0.0,1.0,Hi,introductory_sentence,2,28,0.9997,needs_review,,False,excluded_category:introductory_sentence
+V10,2,1.5,1.5,Silent,individual_sign,1,15,0.9999,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V10,3,2.0,2.5,Silent Sign,introductory_sentence,2,16,0.9392,needs_review,,False,excluded_category:introductory_sentence
+V10,4,3.0,3.0,Silent Sign IM HERE,introductory_sentence,1,3,0.7403,needs_review,,False,excluded_category:introductory_sentence
+V10,5,4.5,5.0,Iwill,individual_sign,2,16,0.9869,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V10,6,5.5,6.0,Iwill Teach You,multi_sign_phrase,2,16,0.8448,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V10,7,6.5,7.0,How,individual_sign,2,16,0.9989,needs_review,Possible unrelated subtitle/OCR error,True,
+V10,8,7.5,8.0,How To,individual_sign,2,16,0.8053,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V10,9,8.5,9.0,How To Say,introductory_sentence,2,16,0.9895,needs_review,,False,excluded_category:introductory_sentence
+V10,10,9.5,9.5,Imt So@ry How To Say,introductory_sentence,1,1,0.7281,needs_review,,False,excluded_category:introductory_sentence
+V10,11,10.0,10.5,Imc So@ry,uncertain,2,0,0.5514,needs_review,,False,excluded_category:uncertain
+V10,12,13.0,15.5,Iam SORRY,individual_sign,4,76,0.893,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V10,13,18.5,21.5,Iam SORRY,individual_sign,5,91,0.8944,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V10,14,22.0,23.5,Thanks for watching,introductory_sentence,3,46,0.804,needs_review,,False,excluded_category:introductory_sentence
+V10,15,24.5,24.5,fo w m,multi_sign_phrase,1,0,0.8683,needs_review,,False,fewer_than_2_detected_samples
+V10,16,25.0,25.0,follow for,introductory_sentence,1,0,0.999,needs_review,,False,excluded_category:introductory_sentence
+V10,17,25.5,27.0,follow for morell,introductory_sentence,3,0,0.9727,needs_review,,False,excluded_category:introductory_sentence
+V11,1,1.0,1.0,Silent,individual_sign,1,14,1.0,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V11,2,1.5,2.0,Silent sign,introductory_sentence,2,16,0.9986,needs_review,,False,excluded_category:introductory_sentence
+V11,3,2.5,2.5,HERE,demonstration_note,1,0,0.9989,needs_review,,False,excluded_category:demonstration_note
+V11,4,3.5,7.5,X,individual_sign,6,121,0.9993,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V11,5,8.0,8.0,X FOR,uncertain,1,15,0.6944,needs_review,,False,excluded_category:uncertain
+V11,6,8.5,14.0,X FOR X-RAY,individual_sign,10,156,0.9121,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V11,7,13.0,13.5,oadin,uncertain,2,9,0.914,needs_review,,False,excluded_category:uncertain
+V11,8,16.5,19.0,Y,individual_sign,4,76,0.9426,needs_review,Possible fingerspelling,True,
+V11,9,19.5,20.0,Y FOR,individual_sign,2,16,0.9952,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V11,10,20.5,25.0,YOU,individual_sign,7,136,0.9019,needs_review,Possible isolated sign,False,single_video_only (1 < 2 distinct videos)
+V11,11,20.5,25.0,Y For Ycu,uncertain,7,136,0.516,needs_review,,False,excluded_category:uncertain
+V11,12,21.0,21.0,VOU,uncertain,1,15,0.5537,needs_review,,False,excluded_category:uncertain
+V11,13,21.5,21.5,Y Fo,uncertain,1,15,0.6067,needs_review,,False,excluded_category:uncertain
+V11,14,26.0,28.5,"Note: Zis made by showing ""Z' Sign in Air",explanatory_instruction,4,76,0.7874,needs_review,,False,excluded_category:explanatory_instruction
+V11,15,29.0,29.5,z For,uncertain,2,16,0.5406,needs_review,,False,excluded_category:uncertain
+V11,16,30.0,32.5,7 For ZERO,uncertain,4,76,0.5188,needs_review,,False,excluded_category:uncertain
+V11,17,33.0,33.5,Z For ZERO EOL SEBO,uncertain,2,13,0.6288,needs_review,,False,excluded_category:uncertain
+V11,18,34.0,36.0,z For ZERO,individual_sign,3,61,0.6686,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V11,19,36.5,36.5,Bonus,demonstration_note,1,15,1.0,needs_review,,False,excluded_category:demonstration_note
+V11,20,37.0,37.5,Bonus WORD,demonstration_note,2,16,0.7939,needs_review,,False,excluded_category:demonstration_note
+V11,21,38.0,39.5,GOOD,uncertain,3,45,0.6418,needs_review,,False,excluded_category:uncertain
+V11,22,40.0,41.0,GOOD JOB,individual_sign,2,31,0.8438,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V11,23,41.5,41.5,thenks for wat cbing,uncertain,1,15,0.7351,needs_review,,False,excluded_category:uncertain
+V11,24,42.0,42.0,thlanks ROP,uncertain,1,15,0.3459,needs_review,,False,excluded_category:uncertain
+V11,25,42.5,42.5,thlanks fop Wat @hieg,uncertain,1,15,0.4278,needs_review,,False,excluded_category:uncertain
+V11,26,43.0,43.0,tbanks for,individual_sign,1,3,0.9212,needs_review,,False,fewer_than_2_detected_samples
+V11,27,44.0,44.0,fo W,individual_sign,1,0,0.9725,needs_review,,False,fewer_than_2_detected_samples
+V11,28,44.5,46.47,follow for morell,introductory_sentence,4,0,0.9355,needs_review,,False,excluded_category:introductory_sentence
+V12,1,0.5,0.5,FMAJAAQ,uncertain,1,15,0.3598,needs_review,,False,excluded_category:uncertain
+V12,2,1.0,1.5,pMA Silent Sign,introductory_sentence,2,15,0.672,needs_review,,False,excluded_category:introductory_sentence
+V12,3,2.0,2.0,FMAJAAQ Silent Sign,introductory_sentence,1,8,0.865,needs_review,,False,excluded_category:introductory_sentence
+V12,4,2.5,2.5,Here,demonstration_note,1,0,0.8474,needs_review,,False,excluded_category:demonstration_note
+V12,5,3.5,4.0,Twll,individual_sign,2,14,0.6548,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,6,4.5,4.5,wilTeach,individual_sign,1,15,0.9881,needs_review,,False,fewer_than_2_detected_samples
+V12,7,5.0,5.0,You,individual_sign,1,15,0.9998,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V12,8,5.5,6.0,You how,individual_sign,2,16,0.854,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,9,6.5,6.5,Say,individual_sign,1,15,0.9967,needs_review,,False,fewer_than_2_detected_samples
+V12,10,7.0,7.0,Your Name,individual_sign,1,1,0.9942,needs_review,,False,fewer_than_2_detected_samples
+V12,11,7.5,8.0,My,individual_sign,2,15,0.9999,needs_review,Possible isolated sign,False,single_video_only (1 < 2 distinct videos)
+V12,12,8.5,8.5,Ua My,uncertain,1,15,0.6744,needs_review,,False,excluded_category:uncertain
+V12,13,9.0,10.0,Name,individual_sign,2,31,0.9633,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,14,10.5,11.0,Is,individual_sign,2,16,0.9991,needs_review,Possible isolated sign,True,
+V12,15,11.5,13.5,Spell Your Name,multi_sign_phrase,5,61,0.9411,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,16,11.5,16.0,My Name Is,multi_sign_phrase,9,136,0.7563,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,17,16.5,17.0,A,individual_sign,2,16,0.9999,needs_review,Possible fingerspelling,True,
+V12,18,17.5,20.5,A-R,individual_sign,7,91,0.8422,needs_review,Possible fingerspelling,True,
+V12,19,21.0,22.0,A-RPTT,uncertain,3,31,0.5911,needs_review,,False,excluded_category:uncertain
+V12,20,22.5,22.5,WHAK A-R-PTT-A Repeat With Me},explanatory_instruction,1,15,0.4315,needs_review,,False,excluded_category:explanatory_instruction
+V12,21,23.0,24.5,Repeat With Me,explanatory_instruction,4,45,0.8651,needs_review,,False,excluded_category:explanatory_instruction
+V12,22,23.5,23.5,My,individual_sign,1,15,1.0,needs_review,Unclear / needs human review,False,fewer_than_2_detected_samples
+V12,23,24.0,25.0,My Name Is,multi_sign_phrase,3,31,0.8329,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,24,26.0,26.0,JMAKI,uncertain,1,15,0.3626,needs_review,,False,excluded_category:uncertain
+V12,25,26.5,31.0,ARP,individual_sign,9,136,0.9158,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V12,26,31.5,31.5,AMAJA,uncertain,1,14,0.6139,needs_review,,False,excluded_category:uncertain
+V12,27,32.0,32.0,pMAJAAQ,uncertain,1,0,0.6395,needs_review,,False,excluded_category:uncertain
+V12,28,32.5,32.5,AMA,uncertain,1,10,0.4698,needs_review,,False,excluded_category:uncertain
+V12,29,32.5,34.0,Thanks For Watching,introductory_sentence,4,31,0.8429,needs_review,,False,excluded_category:introductory_sentence
+V12,30,35.0,35.0,foli 0 W mor e*,uncertain,1,0,0.7415,needs_review,,False,excluded_category:uncertain
+V12,31,35.5,37.37,follow for morell,introductory_sentence,4,0,0.8385,needs_review,,False,excluded_category:introductory_sentence
+V13,1,0.5,0.5,Hi,introductory_sentence,1,15,1.0,needs_review,,False,excluded_category:introductory_sentence
+V13,2,1.0,1.0,Hi Sile,individual_sign,1,15,0.9993,needs_review,,False,fewer_than_2_detected_samples
+V13,3,1.5,2.0,Hi Silent Sign,introductory_sentence,2,14,0.998,needs_review,,False,excluded_category:introductory_sentence
+V13,4,2.5,2.5,Here,demonstration_note,1,3,0.9993,needs_review,,False,excluded_category:demonstration_note
+V13,5,4.0,4.0,IWill,uncertain,1,11,0.5741,needs_review,,False,excluded_category:uncertain
+V13,6,4.5,5.0,1Willl TEACH,uncertain,2,16,0.5884,needs_review,,False,excluded_category:uncertain
+V13,7,5.5,5.5,You Three,individual_sign,1,15,0.942,needs_review,,False,fewer_than_2_detected_samples
+V13,8,6.0,6.5,You Three Usefull,demonstration_note,2,16,0.9698,needs_review,,False,excluded_category:demonstration_note
+V13,9,7.5,9.0,Time Words,demonstration_note,4,46,0.8207,needs_review,,False,excluded_category:demonstration_note
+V13,10,11.5,14.5,Today,individual_sign,7,91,0.9935,needs_review,Possible isolated sign,True,
+V13,11,14.5,17.0,Repeat With Me,explanatory_instruction,5,76,0.893,needs_review,,False,excluded_category:explanatory_instruction
+V13,12,16.0,19.5,Today,individual_sign,6,106,0.8348,needs_review,Possible isolated sign,True,
+V13,13,20.0,25.5,Tomorrow,individual_sign,12,166,0.9567,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V13,14,21.5,24.0,Repeat With Me,explanatory_instruction,6,76,0.9265,needs_review,,False,excluded_category:explanatory_instruction
+V13,15,27.0,32.0,Yesterday,individual_sign,10,151,0.9998,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V13,16,28.0,30.5,Repeat With Me,explanatory_instruction,6,76,0.9701,needs_review,,False,excluded_category:explanatory_instruction
+V13,17,33.5,33.5,Thanks,uncertain,1,7,0.6665,needs_review,,False,excluded_category:uncertain
+V13,18,34.0,34.5,Thanks For Watchin,multi_sign_phrase,2,9,0.996,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V13,19,35.5,35.5,foli W mo W,multi_sign_phrase,1,0,0.9705,needs_review,,False,fewer_than_2_detected_samples
+V13,20,36.0,37.9,follow for morell,introductory_sentence,4,0,0.8373,needs_review,,False,excluded_category:introductory_sentence
+V14,1,0.5,0.5,H,uncertain,1,14,0.9984,needs_review,,False,excluded_category:uncertain
+V14,2,1.0,1.0,HI ent Sic,uncertain,1,14,0.7379,needs_review,,False,excluded_category:uncertain
+V14,3,1.5,1.5,Silent Sign,introductory_sentence,1,14,0.9042,needs_review,,False,excluded_category:introductory_sentence
+V14,4,2.0,2.0,HERE,demonstration_note,1,13,0.5222,needs_review,,False,excluded_category:demonstration_note
+V14,5,3.0,3.0,WLL,uncertain,1,12,0.6408,needs_review,,False,excluded_category:uncertain
+V14,6,3.5,3.5,WILL TEACH,uncertain,1,15,0.7565,needs_review,,False,excluded_category:uncertain
+V14,7,4.0,4.0,YOU,individual_sign,1,15,0.9983,needs_review,Possible unrelated subtitle/OCR error,False,fewer_than_2_detected_samples
+V14,8,4.5,7.0,DAYS,individual_sign,5,65,0.8499,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,9,7.5,8.5,DAYS 0F WEEK,multi_sign_phrase,3,31,0.8043,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,10,9.5,18.0,MONDAY,individual_sign,14,256,0.9559,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,11,11.5,12.0,a circle in Air,explanatory_instruction,2,16,0.6896,needs_review,,False,excluded_category:explanatory_instruction
+V14,12,12.5,18.0,Note:Make M letter & then make a circle in Air,explanatory_instruction,10,166,0.8847,needs_review,,False,excluded_category:explanatory_instruction
+V14,13,13.5,16.0,Repeat With Me,explanatory_instruction,5,76,0.9346,needs_review,,False,excluded_category:explanatory_instruction
+V14,14,14.0,14.0,UMAIA MONDAY,uncertain,1,15,0.657,needs_review,,False,excluded_category:uncertain
+V14,15,18.5,26.5,TUESDAY,individual_sign,14,241,0.9729,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,16,21.0,21.0,make circle in air,explanatory_instruction,1,15,0.8635,needs_review,,False,excluded_category:explanatory_instruction
+V14,17,21.5,26.5,Note:Make T letter & then make circle in air,explanatory_instruction,9,151,0.8786,needs_review,,False,excluded_category:explanatory_instruction
+V14,18,23.0,25.5,Repeat With Me,explanatory_instruction,4,76,0.7507,needs_review,,False,excluded_category:explanatory_instruction
+V14,19,27.0,33.0,WEDNESDAY,individual_sign,10,181,0.9065,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,20,28.0,33.0,Note:Make M letter & then make circle in air,explanatory_instruction,8,151,0.909,needs_review,,False,excluded_category:explanatory_instruction
+V14,21,29.0,31.5,Repeat With Me,explanatory_instruction,4,76,0.9031,needs_review,,False,excluded_category:explanatory_instruction
+V14,22,33.5,39.5,THURSDAY,individual_sign,11,181,0.9988,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,23,35.5,35.5,Make H & then make a circle in ait,explanatory_instruction,1,15,0.7434,needs_review,,False,excluded_category:explanatory_instruction
+V14,24,36.0,39.5,Note:Use H hence T is used Already Make H & then make a circle in air,explanatory_instruction,6,106,0.8647,needs_review,,False,excluded_category:explanatory_instruction
+V14,25,36.5,39.0,Repeat With Me,explanatory_instruction,4,76,0.9141,needs_review,,False,excluded_category:explanatory_instruction
+V14,26,40.0,46.0,FRIDAY,individual_sign,10,181,0.9932,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,27,41.5,41.5,make circle in ait,explanatory_instruction,1,15,0.7626,needs_review,,False,excluded_category:explanatory_instruction
+V14,28,42.0,46.0,Note:Make F letter & then make circle in air,explanatory_instruction,8,121,0.9056,needs_review,,False,excluded_category:explanatory_instruction
+V14,29,43.0,43.0,JMAIV FRIDAY,uncertain,1,15,0.6812,needs_review,,False,excluded_category:uncertain
+V14,30,43.0,45.5,Repeat With Me,explanatory_instruction,5,76,0.9633,needs_review,,False,excluded_category:explanatory_instruction
+V14,31,46.5,52.0,SATURDAY,individual_sign,11,166,0.8886,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,32,48.0,48.0,make circle in ai,explanatory_instruction,1,15,0.788,needs_review,,False,excluded_category:explanatory_instruction
+V14,33,48.5,52.0,Note:Make $ letter & then make circle in air,explanatory_instruction,8,106,0.7569,needs_review,,False,excluded_category:explanatory_instruction
+V14,34,48.5,51.0,Repeat With Me,explanatory_instruction,6,76,0.7988,needs_review,,False,excluded_category:explanatory_instruction
+V14,35,50.0,50.0,c,uncertain,1,15,0.4602,needs_review,,False,excluded_category:uncertain
+V14,36,50.5,50.5,QLAIS SA TURDAY,uncertain,1,15,0.6508,needs_review,,False,excluded_category:uncertain
+V14,37,52.5,55.5,Note:Open both of your hands and make a circle in air,explanatory_instruction,6,91,0.7928,needs_review,,False,excluded_category:explanatory_instruction
+V14,38,52.5,55.5,SUNDAY,individual_sign,6,91,0.9924,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V14,39,53.0,54.5,Repeat With Me,explanatory_instruction,3,46,0.827,needs_review,,False,excluded_category:explanatory_instruction
+V14,40,56.0,57.5,Thanks for watching,introductory_sentence,3,37,0.9778,needs_review,,False,excluded_category:introductory_sentence
+V14,41,58.5,58.5,foli W mo 4,multi_sign_phrase,1,0,0.9757,needs_review,,False,fewer_than_2_detected_samples
+V14,42,59.0,59.0,follow for,introductory_sentence,1,0,0.9968,needs_review,,False,excluded_category:introductory_sentence
+V14,43,59.5,60.9,follow for morell,introductory_sentence,3,0,0.9641,needs_review,,False,excluded_category:introductory_sentence
+V15,1,0.5,0.5,1 Va 10) H,uncertain,1,12,0.6792,needs_review,,False,excluded_category:uncertain
+V15,2,1.0,1.0,Silent Sign Hi,introductory_sentence,1,4,0.9547,needs_review,,False,excluded_category:introductory_sentence
+V15,3,1.5,1.5,Hi Silent Sigp,multi_sign_phrase,1,15,0.9069,needs_review,,False,fewer_than_2_detected_samples
+V15,4,2.0,2.0,Here,demonstration_note,1,9,1.0,needs_review,,False,excluded_category:demonstration_note
+V15,5,2.5,2.5,324 W Here,uncertain,1,2,0.7414,needs_review,,False,excluded_category:uncertain
+V15,6,3.0,3.0,Today,individual_sign,1,11,1.0,needs_review,Unclear / needs human review,False,fewer_than_2_detected_samples
+V15,7,3.5,3.5,Io1 ETI 103 Today Were,uncertain,1,8,0.5858,needs_review,,False,excluded_category:uncertain
+V15,8,4.0,4.0,DU 40) Today Were,uncertain,1,15,0.658,needs_review,,False,excluded_category:uncertain
+V15,9,4.5,5.5,54 3 Today We're Learning 40),introductory_sentence,3,31,0.5394,needs_review,,False,excluded_category:introductory_sentence
+V15,10,5.0,5.0,Bvah,uncertain,1,15,0.3595,needs_review,,False,excluded_category:uncertain
+V15,11,6.0,6.0,3el,uncertain,1,13,0.606,needs_review,,False,excluded_category:uncertain
+V15,12,6.0,6.5,Numbers,demonstration_note,2,15,0.8856,needs_review,,False,excluded_category:demonstration_note
+V15,13,7.0,7.0,ETI T Numbers,uncertain,1,15,0.4712,needs_review,,False,excluded_category:uncertain
+V15,14,7.5,7.5,64 402 Numbers 0 To,uncertain,1,15,0.659,needs_review,,False,excluded_category:uncertain
+V15,15,8.0,8.5,TAWIA Numbers To 10,multi_sign_phrase,2,16,0.6804,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,16,9.0,10.0,Numbers 0 To 10,multi_sign_phrase,3,31,0.7402,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,17,10.5,10.5,D1 BVA,uncertain,1,15,0.5967,needs_review,,False,excluded_category:uncertain
+V15,18,10.5,13.5,0,individual_sign,7,91,0.9225,needs_review,,True,
+V15,19,11.5,11.5,D1 aztI,uncertain,1,15,0.4997,needs_review,,False,excluded_category:uncertain
+V15,20,12.0,12.0,2e D1,uncertain,1,15,0.6647,needs_review,,False,excluded_category:uncertain
+V15,21,12.5,12.5,D1J,uncertain,1,15,0.5164,needs_review,,False,excluded_category:uncertain
+V15,22,13.0,13.0,2e,uncertain,1,15,0.7019,needs_review,,False,excluded_category:uncertain
+V15,23,13.5,13.5,D1J aztI,uncertain,1,15,0.6904,needs_review,,False,excluded_category:uncertain
+V15,24,14.0,14.0,2e 12,uncertain,1,15,0.5977,needs_review,,False,excluded_category:uncertain
+V15,25,14.0,15.5,1,individual_sign,4,46,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,26,14.5,14.5,D1,individual_sign,1,15,0.9529,needs_review,,False,fewer_than_2_detected_samples
+V15,27,15.0,15.0,2e,uncertain,1,15,0.7672,needs_review,,False,excluded_category:uncertain
+V15,28,15.5,15.5,2e 19,uncertain,1,15,0.3685,needs_review,,False,excluded_category:uncertain
+V15,29,16.0,16.0,D1 IvA,uncertain,1,15,0.496,needs_review,,False,excluded_category:uncertain
+V15,30,16.0,17.5,2,individual_sign,4,46,0.9529,needs_review,Possible fingerspelling,True,
+V15,31,16.5,16.5,2e D1J,uncertain,1,15,0.5484,needs_review,,False,excluded_category:uncertain
+V15,32,17.0,17.5,2e 10,uncertain,2,16,0.591,needs_review,,False,excluded_category:uncertain
+V15,33,18.0,18.0,1,uncertain,1,15,0.6924,needs_review,,False,excluded_category:uncertain
+V15,34,18.0,21.0,3,individual_sign,7,91,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,35,18.5,19.0,2 D1,uncertain,2,16,0.6287,needs_review,,False,excluded_category:uncertain
+V15,36,19.5,19.5,10,uncertain,1,15,0.3156,needs_review,,False,excluded_category:uncertain
+V15,37,20.0,20.0,ee,uncertain,1,15,0.7891,needs_review,,False,excluded_category:uncertain
+V15,38,20.5,20.5,D1,uncertain,1,15,0.7306,needs_review,,False,excluded_category:uncertain
+V15,39,21.0,21.0,BVa D1,uncertain,1,15,0.464,needs_review,,False,excluded_category:uncertain
+V15,40,21.5,21.5,3e,uncertain,1,15,0.5282,needs_review,,False,excluded_category:uncertain
+V15,41,21.5,23.5,4,individual_sign,5,61,0.7822,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,42,22.0,22.0,2e D1,uncertain,1,15,0.5439,needs_review,,False,excluded_category:uncertain
+V15,43,22.5,25.0,D1,individual_sign,4,76,0.659,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,44,23.0,23.0,2e,uncertain,1,15,0.3599,needs_review,,False,excluded_category:uncertain
+V15,45,24.0,26.0,5,individual_sign,5,61,1.0,needs_review,Possible fingerspelling,True,
+V15,46,24.5,24.5,2e 1 12,uncertain,1,15,0.7615,needs_review,,False,excluded_category:uncertain
+V15,47,25.5,26.0,2e,individual_sign,2,16,0.7219,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,48,26.5,26.5,e D1,uncertain,1,15,0.3759,needs_review,,False,excluded_category:uncertain
+V15,49,26.5,29.5,6,individual_sign,7,91,0.9999,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V15,50,27.0,27.0,eq Vi,uncertain,1,15,0.5411,needs_review,,False,excluded_category:uncertain
+V15,51,27.5,27.5,2e,uncertain,1,15,0.6254,needs_review,,False,excluded_category:uncertain
+V15,52,28.0,28.5,D1,individual_sign,2,16,0.8015,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,53,29.0,29.0,19,uncertain,1,15,0.5039,needs_review,,False,excluded_category:uncertain
+V15,54,29.5,31.0,2e D1,uncertain,3,46,0.514,needs_review,,False,excluded_category:uncertain
+V15,55,30.0,30.0,D1,uncertain,1,15,0.6413,needs_review,,False,excluded_category:uncertain
+V15,56,30.0,33.5,7,individual_sign,8,106,0.9997,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,57,31.5,31.5,ek,uncertain,1,15,0.4013,needs_review,,False,excluded_category:uncertain
+V15,58,32.0,32.0,Iv4 ee,uncertain,1,15,0.4365,needs_review,,False,excluded_category:uncertain
+V15,59,32.0,32.0,D1,uncertain,1,15,0.8038,needs_review,,False,excluded_category:uncertain
+V15,60,32.5,32.5,e 19,uncertain,1,15,0.6803,needs_review,,False,excluded_category:uncertain
+V15,61,33.0,33.0,2 1,uncertain,1,15,0.5257,needs_review,,False,excluded_category:uncertain
+V15,62,33.5,33.5,D1,individual_sign,1,15,0.8881,needs_review,,False,fewer_than_2_detected_samples
+V15,63,34.0,34.0,2ek D1,uncertain,1,15,0.6111,needs_review,,False,excluded_category:uncertain
+V15,64,34.0,37.5,8,individual_sign,8,106,0.985,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,65,34.5,34.5,1l 19,uncertain,1,15,0.668,needs_review,,False,excluded_category:uncertain
+V15,66,35.0,35.0,el Do1,uncertain,1,15,0.328,needs_review,,False,excluded_category:uncertain
+V15,67,35.5,35.5,19,uncertain,1,15,0.5109,needs_review,,False,excluded_category:uncertain
+V15,68,36.0,36.0,2e Iv4 19 azti,uncertain,1,15,0.6136,needs_review,,False,excluded_category:uncertain
+V15,69,37.0,37.0,12,uncertain,1,15,0.7415,needs_review,,False,excluded_category:uncertain
+V15,70,37.5,37.5,2 19,uncertain,1,15,0.3851,needs_review,,False,excluded_category:uncertain
+V15,71,38.0,38.0,Iv,uncertain,1,15,0.4279,needs_review,,False,excluded_category:uncertain
+V15,72,38.0,39.5,9,individual_sign,4,46,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,73,38.5,38.5,2e 12,uncertain,1,15,0.5947,needs_review,,False,excluded_category:uncertain
+V15,74,39.0,39.0,54,individual_sign,1,15,0.903,needs_review,,False,fewer_than_2_detected_samples
+V15,75,39.5,39.5,874 19,uncertain,1,15,0.4668,needs_review,,False,excluded_category:uncertain
+V15,76,40.0,40.0,64 e,uncertain,1,15,0.6448,needs_review,,False,excluded_category:uncertain
+V15,77,40.0,42.0,10,individual_sign,5,61,0.9995,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,78,40.5,40.5,2ek,uncertain,1,15,0.3876,needs_review,,False,excluded_category:uncertain
+V15,79,41.0,42.0,Note:To make 10 give thumps up and rotate in upward pendulum motion,explanatory_instruction,3,31,0.9213,needs_review,,False,excluded_category:explanatory_instruction
+V15,80,41.0,41.0,2e I1,uncertain,1,15,0.7772,needs_review,,False,excluded_category:uncertain
+V15,81,41.5,41.5,2ek 12,uncertain,1,15,0.5377,needs_review,,False,excluded_category:uncertain
+V15,82,42.0,42.0,ee,uncertain,1,15,0.4256,needs_review,,False,excluded_category:uncertain
+V15,83,42.5,42.5,e D1,uncertain,1,15,0.4661,needs_review,,False,excluded_category:uncertain
+V15,84,42.5,43.5,0,individual_sign,2,31,1.0,needs_review,,True,
+V15,85,43.0,43.0,2e 12,uncertain,1,15,0.7205,needs_review,,False,excluded_category:uncertain
+V15,86,43.0,43.0,0 RepeatWiinle,uncertain,1,15,0.5276,needs_review,,False,excluded_category:uncertain
+V15,87,43.5,43.5,10,uncertain,1,15,0.5738,needs_review,,False,excluded_category:uncertain
+V15,88,44.0,44.0,2e,uncertain,1,15,0.774,needs_review,,False,excluded_category:uncertain
+V15,89,44.0,44.5,1,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,90,44.5,44.5,13,uncertain,1,15,0.6602,needs_review,,False,excluded_category:uncertain
+V15,91,45.0,45.0,b4,uncertain,1,15,0.3116,needs_review,,False,excluded_category:uncertain
+V15,92,45.0,45.0,2,uncertain,1,15,1.0,needs_review,Unclear / needs human review,False,excluded_category:uncertain
+V15,93,46.0,46.5,3,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,94,46.5,47.5,2e 12,individual_sign,2,31,0.7304,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,95,47.0,47.0,2e,uncertain,1,15,0.4826,needs_review,,False,excluded_category:uncertain
+V15,96,47.0,47.5,4,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,97,48.0,48.0,10,uncertain,1,15,0.4643,needs_review,,False,excluded_category:uncertain
+V15,98,48.0,48.5,5,individual_sign,2,16,1.0,needs_review,Possible fingerspelling,True,
+V15,99,49.0,49.0,b4,uncertain,1,15,0.4772,needs_review,,False,excluded_category:uncertain
+V15,100,49.0,49.5,6,individual_sign,2,16,0.9999,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V15,101,49.5,49.5,12,uncertain,1,15,0.5601,needs_review,,False,excluded_category:uncertain
+V15,102,50.0,50.0,10,uncertain,1,15,0.7546,needs_review,,False,excluded_category:uncertain
+V15,103,50.5,50.5,64 24,uncertain,1,15,0.6213,needs_review,,False,excluded_category:uncertain
+V15,104,51.0,51.0,b4,uncertain,1,15,0.3471,needs_review,,False,excluded_category:uncertain
+V15,105,51.5,51.5,2ek 10,uncertain,1,15,0.4526,needs_review,,False,excluded_category:uncertain
+V15,106,51.5,52.0,8,individual_sign,2,16,0.9591,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,107,52.0,52.0,51 2e,uncertain,1,15,0.4752,needs_review,,False,excluded_category:uncertain
+V15,108,52.0,52.0,10,uncertain,1,15,0.3881,needs_review,,False,excluded_category:uncertain
+V15,109,52.5,52.5,2e,uncertain,1,15,0.6842,needs_review,,False,excluded_category:uncertain
+V15,110,53.0,53.5,2e D1,uncertain,2,16,0.6066,needs_review,,False,excluded_category:uncertain
+V15,111,53.0,53.0,9,uncertain,1,15,1.0,needs_review,,False,excluded_category:uncertain
+V15,112,53.5,54.0,10,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V15,113,54.0,54.5,D1,uncertain,2,16,0.6296,needs_review,,False,excluded_category:uncertain
+V15,114,55.0,55.0,3,uncertain,1,15,0.907,needs_review,,False,excluded_category:uncertain
+V15,115,55.0,55.5,Thanks For Watching,introductory_sentence,2,16,0.9966,needs_review,,False,excluded_category:introductory_sentence
+V15,116,56.0,56.0,f,uncertain,1,0,0.7371,needs_review,,False,excluded_category:uncertain
+V15,117,56.5,56.5,fo Vow m ortell,uncertain,1,0,0.6548,needs_review,,False,excluded_category:uncertain
+V15,118,57.0,58.73,follow for morell,introductory_sentence,4,0,0.8906,needs_review,,False,excluded_category:introductory_sentence
+V16,1,0.48,0.48,JANI,uncertain,1,3,0.4421,needs_review,,False,excluded_category:uncertain
+V16,2,0.96,0.96,Hi,introductory_sentence,1,10,0.9874,needs_review,,False,excluded_category:introductory_sentence
+V16,3,1.0,1.0,AAC,uncertain,1,10,0.314,needs_review,,False,excluded_category:uncertain
+V16,4,1.0,2.0,Hi Silent Sign,introductory_sentence,4,22,0.8417,needs_review,,False,excluded_category:introductory_sentence
+V16,5,2.0,2.0,UAA,uncertain,1,13,0.5205,needs_review,,False,excluded_category:uncertain
+V16,6,2.4,2.4,AMANAT Here,uncertain,1,8,0.7705,needs_review,,False,excluded_category:uncertain
+V16,7,2.88,2.88,MAMAQ Today,uncertain,1,12,0.8236,needs_review,,False,excluded_category:uncertain
+V16,8,3.0,4.0,Today,individual_sign,3,23,1.0,needs_review,Possible isolated sign,True,
+V16,9,4.32,4.32,Today Wfll,uncertain,1,7,0.7633,needs_review,,False,excluded_category:uncertain
+V16,10,4.8,4.8,Today | Will Teach,uncertain,1,13,0.3569,needs_review,,False,excluded_category:uncertain
+V16,11,5.28,5.28,dMAIAA You,uncertain,1,13,0.6932,needs_review,,False,excluded_category:uncertain
+V16,12,5.76,6.24,You some,individual_sign,3,13,0.991,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,13,6.72,9.6,Common Emotion,individual_sign,6,73,0.9394,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,14,10.0,10.0,MARIAQ),uncertain,1,13,0.3559,needs_review,,False,excluded_category:uncertain
+V16,15,10.08,10.08,IANAQ,uncertain,1,13,0.3913,needs_review,,False,excluded_category:uncertain
+V16,16,11.04,11.04,MANAA,uncertain,1,13,0.5338,needs_review,,False,excluded_category:uncertain
+V16,17,11.52,11.52,2,uncertain,1,13,0.8759,needs_review,Unclear / needs human review,False,excluded_category:uncertain
+V16,18,11.52,20.16,Happy,individual_sign,26,217,0.9702,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,19,12.0,12.0,MANAQ Happy,uncertain,1,13,0.8236,needs_review,,False,excluded_category:uncertain
+V16,20,12.96,13.44,2,individual_sign,3,13,0.7833,needs_review,Possible fingerspelling,True,
+V16,21,13.0,13.0,d4=,uncertain,1,13,0.3928,needs_review,,False,excluded_category:uncertain
+V16,22,14.88,15.0,2,individual_sign,2,4,0.8326,needs_review,Unclear / needs human review,False,fewer_than_5_hand_frames
+V16,23,14.88,17.0,Repeat With Me,explanatory_instruction,8,54,0.9311,needs_review,,False,excluded_category:explanatory_instruction
+V16,24,15.36,15.36,d,uncertain,1,13,0.321,needs_review,,False,excluded_category:uncertain
+V16,25,16.32,17.0,2,individual_sign,3,18,0.825,needs_review,Possible fingerspelling,True,
+V16,26,18.24,20.16,2,individual_sign,4,49,0.8261,needs_review,Possible fingerspelling,True,
+V16,27,20.64,20.64,MANAQ Happy,uncertain,1,13,0.5295,needs_review,,False,excluded_category:uncertain
+V16,28,21.0,27.0,Sad,individual_sign,12,151,0.8693,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,29,21.12,22.08,MANAd Sad,individual_sign,2,25,0.7651,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,30,22.0,22.0,IANAY Sad,uncertain,1,13,0.6579,needs_review,,False,excluded_category:uncertain
+V16,31,23.0,23.04,ANA,uncertain,2,2,0.5803,needs_review,,False,excluded_category:uncertain
+V16,32,23.0,25.0,Repeat With Me,explanatory_instruction,7,51,0.9096,needs_review,,False,excluded_category:explanatory_instruction
+V16,33,24.96,25.0,ANA Sad,individual_sign,2,2,0.7821,needs_review,,False,fewer_than_5_hand_frames
+V16,34,27.36,34.08,Angry,individual_sign,13,169,0.9501,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,35,27.84,27.84,AK,uncertain,1,13,0.3301,needs_review,,False,excluded_category:uncertain
+V16,36,28.0,28.32,AJA Angry,individual_sign,2,9,0.7545,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,37,31.2,33.12,Repeat With Me,explanatory_instruction,5,49,0.8243,needs_review,,False,excluded_category:explanatory_instruction
+V16,38,31.68,31.68,OMAJAAO Angry,uncertain,1,13,0.6185,needs_review,,False,excluded_category:uncertain
+V16,39,34.56,35.52,MAJAAOL Angry,uncertain,2,25,0.6498,needs_review,,False,excluded_category:uncertain
+V16,40,35.0,35.04,IANAO Angry,individual_sign,2,2,0.81,needs_review,,False,fewer_than_5_hand_frames
+V16,41,36.0,36.0,Angry,individual_sign,1,13,1.0,needs_review,,False,fewer_than_2_detected_samples
+V16,42,36.48,39.36,Shocked,individual_sign,8,73,0.9156,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,43,39.36,39.36,AJAC,uncertain,1,13,0.3002,needs_review,,False,excluded_category:uncertain
+V16,44,39.84,40.32,AIAQ Shocked,uncertain,3,13,0.5607,needs_review,,False,excluded_category:uncertain
+V16,45,40.8,45.12,Shocked,individual_sign,15,109,0.9351,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,46,40.8,43.0,Repeat With Me,explanatory_instruction,8,56,0.9181,needs_review,,False,excluded_category:explanatory_instruction
+V16,47,42.24,42.24,GMANAQ,uncertain,1,13,0.5349,needs_review,,False,excluded_category:uncertain
+V16,48,44.16,44.16,A,uncertain,1,13,0.8175,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V16,49,45.6,50.88,Scared,individual_sign,14,133,0.9342,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V16,50,48.0,49.44,Repeat With Me,explanatory_instruction,3,37,0.8866,needs_review,,False,excluded_category:explanatory_instruction
+V16,51,51.0,51.0,ARAOL Scared,uncertain,1,10,0.8011,needs_review,,False,excluded_category:uncertain
+V16,52,51.36,53.28,Thanks For Watching,introductory_sentence,5,44,0.9002,needs_review,,False,excluded_category:introductory_sentence
+V16,53,53.76,53.76,6 m,uncertain,1,0,0.721,needs_review,,False,excluded_category:uncertain
+V16,54,54.0,54.0,foli W morel,multi_sign_phrase,1,0,0.8853,needs_review,,False,fewer_than_2_detected_samples
+V16,55,54.24,56.4,follow for morell,introductory_sentence,5,0,0.9328,needs_review,,False,excluded_category:introductory_sentence
+V17,1,0.0,0.0,@oMbi,uncertain,1,0,0.5054,needs_review,,False,excluded_category:uncertain
+V17,2,0.0,1.0,Hi,introductory_sentence,3,20,0.9999,needs_review,,False,excluded_category:introductory_sentence
+V17,3,1.5,1.5,Silent,uncertain,1,15,0.7101,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V17,4,2.0,3.5,Silent Sign Here,introductory_sentence,4,46,0.8536,needs_review,,False,excluded_category:introductory_sentence
+V17,5,2.5,2.5,ENTSIGNSTTT,uncertain,1,15,0.4188,needs_review,,False,excluded_category:uncertain
+V17,6,4.0,4.0,ah,uncertain,1,15,0.946,needs_review,,False,excluded_category:uncertain
+V17,7,4.0,14.5,M,individual_sign,21,316,0.9992,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,8,4.5,4.5,SIGNS,uncertain,1,15,0.9143,needs_review,,False,excluded_category:uncertain
+V17,9,5.5,5.5,OSILENTSIGNSI,uncertain,1,15,0.5004,needs_review,,False,excluded_category:uncertain
+V17,10,7.0,7.5,@oMow,individual_sign,2,16,0.7016,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,11,7.0,8.0,OSILENTSIGNSI,uncertain,3,31,0.442,needs_review,,False,excluded_category:uncertain
+V17,12,12.5,12.5,@oMot,uncertain,1,15,0.4551,needs_review,,False,excluded_category:uncertain
+V17,13,13.5,13.5,@ooi,uncertain,1,15,0.5162,needs_review,,False,excluded_category:uncertain
+V17,14,15.0,15.5,M For,individual_sign,2,16,0.9702,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,15,15.5,15.5,@oMoi,uncertain,1,13,0.4056,needs_review,,False,excluded_category:uncertain
+V17,16,16.0,17.0,M For MANGO,individual_sign,3,31,0.9102,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,17,17.0,17.0,29_,uncertain,1,15,0.5534,needs_review,,False,excluded_category:uncertain
+V17,18,17.5,17.5,3,uncertain,1,15,0.8833,needs_review,,False,excluded_category:uncertain
+V17,19,17.5,20.0,M,individual_sign,6,76,0.999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,20,17.5,19.0,Repeat With Me,explanatory_instruction,4,46,0.8678,needs_review,,False,excluded_category:explanatory_instruction
+V17,21,18.0,18.0,@9R49,uncertain,1,15,0.66,needs_review,,False,excluded_category:uncertain
+V17,22,19.5,19.5,OISILENTSIGNSE,uncertain,1,15,0.3483,needs_review,,False,excluded_category:uncertain
+V17,23,20.5,21.0,M For,individual_sign,2,16,0.9259,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,24,21.5,22.5,M For MANGO,individual_sign,3,31,0.7185,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,25,22.0,22.0,29,uncertain,1,15,0.3796,needs_review,,False,excluded_category:uncertain
+V17,26,22.5,22.5,89849,uncertain,1,15,0.3604,needs_review,,False,excluded_category:uncertain
+V17,27,23.0,23.5,@oMoi,uncertain,2,16,0.5232,needs_review,,False,excluded_category:uncertain
+V17,28,23.5,28.0,N,individual_sign,9,136,0.9999,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V17,29,26.5,26.5,@oMot,uncertain,1,15,0.5088,needs_review,,False,excluded_category:uncertain
+V17,30,28.5,30.0,N For,individual_sign,4,44,0.8395,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,31,30.0,30.0,TSIGNSI,uncertain,1,15,0.307,needs_review,,False,excluded_category:uncertain
+V17,32,30.5,30.5,aht,uncertain,1,15,0.7504,needs_review,,False,excluded_category:uncertain
+V17,33,30.5,31.0,For NOSE,individual_sign,2,16,1.0,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,34,31.0,32.5,Repeat With Me,explanatory_instruction,4,46,0.7669,needs_review,,False,excluded_category:explanatory_instruction
+V17,35,33.0,35.0,N,individual_sign,5,61,1.0,needs_review,Possible fingerspelling,False,single_video_only (1 < 2 distinct videos)
+V17,36,33.5,35.0,@oMot,uncertain,3,46,0.3858,needs_review,,False,excluded_category:uncertain
+V17,37,35.5,35.5,@oMoia,uncertain,1,15,0.3818,needs_review,,False,excluded_category:uncertain
+V17,38,35.5,35.5,N For,uncertain,1,15,0.9968,needs_review,,False,excluded_category:uncertain
+V17,39,36.0,37.0,N For NOSE,individual_sign,2,31,0.9588,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,40,38.5,38.5,@oMoi,uncertain,1,15,0.3788,needs_review,,False,excluded_category:uncertain
+V17,41,40.5,41.0,0 For,individual_sign,2,16,0.9993,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,42,41.5,43.0,O For ORANGE,individual_sign,4,46,0.9861,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,43,43.0,43.0,89,uncertain,1,15,0.9088,needs_review,,False,excluded_category:uncertain
+V17,44,43.0,44.5,Repeat With Me,explanatory_instruction,4,46,0.7764,needs_review,,False,excluded_category:explanatory_instruction
+V17,45,45.0,45.5,0 For,individual_sign,2,16,0.9993,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,46,46.0,46.5,0 For ORANGE,uncertain,2,16,0.5885,needs_review,,False,excluded_category:uncertain
+V17,47,47.5,55.0,P,individual_sign,16,226,0.9719,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,48,51.0,51.0,3ht,uncertain,1,15,0.5907,needs_review,,False,excluded_category:uncertain
+V17,49,52.0,52.5,OSILENTSICNSI,uncertain,2,16,0.444,needs_review,,False,excluded_category:uncertain
+V17,50,54.0,54.5,OSILENTSIGNSI,uncertain,2,16,0.5519,needs_review,,False,excluded_category:uncertain
+V17,51,55.5,55.5,P For,individual_sign,1,15,0.9847,needs_review,,False,fewer_than_2_detected_samples
+V17,52,56.0,57.5,P For PEN,individual_sign,4,46,0.9668,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,53,56.5,57.5,SIGNSTI,uncertain,3,31,0.4469,needs_review,,False,excluded_category:uncertain
+V17,54,57.5,59.0,Repeat With Me,explanatory_instruction,3,46,0.9273,needs_review,,False,excluded_category:explanatory_instruction
+V17,55,58.0,64.5,P,individual_sign,13,196,0.9692,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,56,59.5,59.5,@oMbi,uncertain,1,15,0.3946,needs_review,,False,excluded_category:uncertain
+V17,57,60.0,60.0,@oMoi,uncertain,1,15,0.5482,needs_review,,False,excluded_category:uncertain
+V17,58,65.0,65.5,P For,individual_sign,2,16,0.9882,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,59,65.5,65.5,@onoi,uncertain,1,15,0.3526,needs_review,,False,excluded_category:uncertain
+V17,60,66.0,66.0,(898,uncertain,1,15,0.4582,needs_review,,False,excluded_category:uncertain
+V17,61,66.0,66.0,IGNS,uncertain,1,15,0.7001,needs_review,,False,excluded_category:uncertain
+V17,62,66.0,66.5,P For PEN,individual_sign,2,16,0.7836,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,63,66.5,66.5,(29,uncertain,1,15,0.8462,needs_review,,False,excluded_category:uncertain
+V17,64,67.0,67.0,OSILENTSICNSTI,uncertain,1,15,0.3372,needs_review,,False,excluded_category:uncertain
+V17,65,68.0,68.0,ENTSIGNSTIT,uncertain,1,15,0.7578,needs_review,,False,excluded_category:uncertain
+V17,66,68.0,68.5,BONUS,demonstration_note,2,16,0.9685,needs_review,,False,excluded_category:demonstration_note
+V17,67,69.0,69.0,aht,uncertain,1,12,0.9196,needs_review,,False,excluded_category:uncertain
+V17,68,69.0,69.0,5,uncertain,1,12,0.8627,needs_review,Possible unrelated subtitle/OCR error,False,excluded_category:uncertain
+V17,69,69.0,69.0,BONUS WORD,demonstration_note,1,12,0.8081,needs_review,,False,excluded_category:demonstration_note
+V17,70,70.0,70.0,You,individual_sign,1,15,0.9999,needs_review,Unclear / needs human review,False,fewer_than_2_detected_samples
+V17,71,70.5,70.5,2984934,uncertain,1,15,0.5162,needs_review,,False,excluded_category:uncertain
+V17,72,70.5,72.0,You Matter,individual_sign,4,46,0.9441,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,73,71.5,71.5,aht,uncertain,1,15,0.5093,needs_review,,False,excluded_category:uncertain
+V17,74,71.5,71.5,ITSIGNSTI1,uncertain,1,15,0.3617,needs_review,,False,excluded_category:uncertain
+V17,75,71.5,73.0,Repeat With Me,explanatory_instruction,4,46,0.7015,needs_review,,False,excluded_category:explanatory_instruction
+V17,76,72.5,73.5,You,individual_sign,3,31,0.9991,needs_review,Possible isolated sign,False,single_video_only (1 < 2 distinct videos)
+V17,77,73.0,73.0,298,uncertain,1,15,0.3668,needs_review,,False,excluded_category:uncertain
+V17,78,73.5,73.5,(914534,uncertain,1,15,0.3026,needs_review,,False,excluded_category:uncertain
+V17,79,73.5,73.5,ENTSIGNSTII,uncertain,1,15,0.4749,needs_review,,False,excluded_category:uncertain
+V17,80,74.0,74.0,TSIGNSH,uncertain,1,15,0.4716,needs_review,,False,excluded_category:uncertain
+V17,81,74.0,74.5,You MATTER,individual_sign,2,16,0.9999,needs_review,,False,single_video_only (1 < 2 distinct videos)
+V17,82,74.5,74.5,SA,uncertain,1,15,0.7026,needs_review,,False,excluded_category:uncertain
+V17,83,75.0,76.0,Thanks for watching,introductory_sentence,3,31,0.8007,needs_review,,False,excluded_category:introductory_sentence
+V17,84,77.0,77.0,W mor el,uncertain,1,0,0.7874,needs_review,,False,excluded_category:uncertain
+V17,85,77.5,79.0,follow for morell,introductory_sentence,3,0,0.8463,needs_review,,False,excluded_category:introductory_sentence

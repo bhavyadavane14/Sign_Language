@@ -1,0 +1,33 @@
+{
+  "num_classes": 12,
+  "case_sensitive_preserved": true,
+  "labels_verified": false,
+  "label_to_index": {
+    "0": 0,
+    "2": 1,
+    "5": 2,
+    "A": 3,
+    "A-R": 4,
+    "ARPITA": 5,
+    "How": 6,
+    "Is": 7,
+    "T": 8,
+    "Today": 9,
+    "U": 10,
+    "Y": 11
+  },
+  "index_to_label": {
+    "0": "0",
+    "1": "2",
+    "2": "5",
+    "3": "A",
+    "4": "A-R",
+    "5": "ARPITA",
+    "6": "How",
+    "7": "Is",
+    "8": "T",
+    "9": "Today",
+    "10": "U",
+    "11": "Y"
+  }
+}

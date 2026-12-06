@@ -1,0 +1,70 @@
+{
+  "sequence_length": 30,
+  "num_features_per_frame": 140,
+  "feature_layout": {
+    "left_wrist_xyz": [
+      0,
+      3
+    ],
+    "right_wrist_xyz": [
+      3,
+      6
+    ],
+    "inter_hand_displacement_and_dist": [
+      6,
+      10
+    ],
+    "left_palm_normalized_21x3": [
+      10,
+      73
+    ],
+    "right_palm_normalized_21x3": [
+      73,
+      136
+    ],
+    "masks_frame_left_right_both": [
+      136,
+      140
+    ]
+  },
+  "selection_criteria": {
+    "categories": [
+      "individual_sign",
+      "multi_sign_phrase"
+    ],
+    "min_frames_with_hands": 5,
+    "min_samples_detected": 2,
+    "min_distinct_source_videos": 2,
+    "preserve_exact_case": true
+  },
+  "split_strategy": "video_id_grouped_zero_unseen_val_test",
+  "palm_scale_mode": "3d",
+  "min_palm_scale": 0.02,
+  "wrist_relative_origin_pinned_zero": true,
+  "source_videos_per_split": {
+    "train": [
+      "V03",
+      "V04",
+      "V09",
+      "V10",
+      "V11",
+      "V13",
+      "V15"
+    ],
+    "val": [
+      "V05",
+      "V07"
+    ],
+    "test": [
+      "V08",
+      "V12",
+      "V16"
+    ]
+  },
+  "train_aug_copies": 4,
+  "augmentation_applied_to": [
+    "train_only"
+  ],
+  "horizontal_flip_applied": false,
+  "random_seed": 42
+}

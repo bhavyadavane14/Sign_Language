@@ -1,0 +1,509 @@
+sample_id,source_sample_id,video_id,filename,track_id,start_sec,end_sec,duration_sec,raw_candidate_label,normalized_label,caption_category,review_status,label_source,raw_landmark_frames,frames_with_hands,is_augmented,class_index,split
+V01_T007,V01_T007,V01,video_01.mp4,7,5.0,11.5,6.5,Thank you,thank you,individual_sign,needs_review,ocr_candidate_unverified,196,168,False,130,train
+V01_T008,V01_T008,V01,video_01.mp4,8,12.0,14.0,2.0,Nice,nice,individual_sign,needs_review,ocr_candidate_unverified,61,55,False,101,train
+V01_T010,V01_T010,V01,video_01.mp4,10,15.5,18.5,3.0,Nice toh meet you,nice toh meet you,multi_sign_phrase,needs_review,ocr_candidate_unverified,91,91,False,102,train
+V01_T011,V01_T011,V01,video_01.mp4,11,20.0,21.0,1.0,Iam,iam,individual_sign,needs_review,ocr_candidate_unverified,31,29,False,68,train
+V01_T012,V01_T012,V01,video_01.mp4,12,21.5,24.5,3.0,Iam learning,iam learning,individual_sign,needs_review,ocr_candidate_unverified,91,89,False,69,train
+V01_T013,V01_T013,V01,video_01.mp4,13,25.5,27.5,2.0,Sign,sign,individual_sign,needs_review,ocr_candidate_unverified,61,59,False,120,train
+V01_T014,V01_T014,V01,video_01.mp4,14,28.0,28.5,0.5,language,language,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,84,train
+V01_T015,V01_T015,V01,video_01.mp4,15,29.0,33.0,4.0,Iamlearning sigh language,iamlearning sigh language,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,121,False,71,train
+V02_T006,V02_T006,V02,video_02.mp4,6,3.5,4.0,0.5,Let's,let's,individual_sign,needs_review,ocr_candidate_unverified,16,13,False,86,train
+V02_T010,V02_T010,V02,video_02.mp4,10,8.5,13.5,5.0,Wait,wait,individual_sign,needs_review,ocr_candidate_unverified,151,148,False,144,train
+V02_T012,V02_T012,V02,video_02.mp4,12,14.0,20.0,6.0,Help,help,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,63,train
+V02_T015,V02_T015,V02,video_02.mp4,15,20.5,26.5,6.0,Water,water,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,146,train
+V02_T018,V02_T018,V02,video_02.mp4,18,27.0,33.5,6.5,Friend,friend,individual_sign,needs_review,ocr_candidate_unverified,196,196,False,55,train
+V02_T020,V02_T020,V02,video_02.mp4,20,34.5,42.0,7.5,Family,family,individual_sign,needs_review,ocr_candidate_unverified,226,226,False,48,train
+V02_T021,V02_T021,V02,video_02.mp4,21,42.5,46.0,3.5,Strong,strong,individual_sign,needs_review,ocr_candidate_unverified,106,106,False,123,train
+V03_T003,V03_T003,V03,video_03.mp4,3,1.5,2.0,0.5,Is,is,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,73,val
+V03_T004,V03_T004,V03,video_03.mp4,4,2.5,3.0,0.5,A-,a-,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,19,val
+V03_T007,V03_T007,V03,video_03.mp4,7,5.5,6.0,0.5,I-,i-,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,67,val
+V03_T008,V03_T008,V03,video_03.mp4,8,6.5,7.0,0.5,T,t,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,126,val
+V03_T009,V03_T009,V03,video_03.mp4,9,7.5,8.0,0.5,ARPITA,arpita,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,27,val
+V03_T010,V03_T010,V03,video_03.mp4,10,8.5,9.0,0.5,study Time,study time,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,124,val
+V03_T011,V03_T011,V03,video_03.mp4,11,8.5,9.0,0.5,Now let s learn something,now let s learn something,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,False,103,val
+V03_T012,V03_T012,V03,video_03.mp4,12,9.5,10.0,0.5,A,a,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,17,val
+V03_T013,V03_T013,V03,video_03.mp4,13,10.5,11.0,0.5,FOR,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,49,val
+V03_T014,V03_T014,V03,video_03.mp4,14,11.5,12.5,1.0,APPLE,apple,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,25,val
+V03_T015,V03_T015,V03,video_03.mp4,15,14.0,17.0,3.0,A FOR APPLE,a for apple,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,18,val
+V03_T016,V03_T016,V03,video_03.mp4,16,17.5,19.0,1.5,B,b,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,28,val
+V03_T017,V03_T017,V03,video_03.mp4,17,19.5,20.5,1.0,FOR,for,individual_sign,needs_review,ocr_candidate_unverified,31,29,False,49,val
+V03_T018,V03_T018,V03,video_03.mp4,18,21.0,21.5,0.5,BALL,ball,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,30,val
+V03_T019,V03_T019,V03,video_03.mp4,19,22.5,25.5,3.0,B FOR BALL,b for ball,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,29,val
+V03_T020,V03_T020,V03,video_03.mp4,20,26.5,27.5,1.0,C,c,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,34,val
+V03_T021,V03_T021,V03,video_03.mp4,21,28.0,28.5,0.5,FOR,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,49,val
+V03_T022,V03_T022,V03,video_03.mp4,22,29.0,31.0,2.0,CAT,cat,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,36,val
+V03_T023,V03_T023,V03,video_03.mp4,23,31.5,32.0,0.5,D,d,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,38,val
+V03_T024,V03_T024,V03,video_03.mp4,24,34.5,36.0,1.5,FOR,for,individual_sign,needs_review,ocr_candidate_unverified,46,43,False,49,val
+V03_T025,V03_T025,V03,video_03.mp4,25,36.5,37.5,1.0,DOG,dog,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,45,val
+V03_T026,V03_T026,V03,video_03.mp4,26,38.0,41.0,3.0,BONUS WORDI,bonus wordi,individual_sign,needs_review,ocr_candidate_unverified,91,90,False,33,val
+V03_T028,V03_T028,V03,video_03.mp4,28,42.0,43.0,1.0,BEAUTIFUL,beautiful,individual_sign,needs_review,ocr_candidate_unverified,31,26,False,31,val
+V03_T029,V03_T029,V03,video_03.mp4,29,43.5,46.0,2.5,YOU ARE BEAUTIFUL,you are beautiful,multi_sign_phrase,needs_review,ocr_candidate_unverified,76,62,False,157,val
+V04_T004,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,20,train
+V04_T008,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,arpita,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,27,train
+V04_T009,V04_T009,V04,video_04.mp4,9,6.5,7.0,0.5,it's time to learn,it's time to learn,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,False,74,train
+V04_T012,V04_T012,V04,video_04.mp4,12,14.0,15.0,1.0,DFor,dfor,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,43,train
+V04_T013,V04_T013,V04,video_04.mp4,13,15.5,17.5,2.0,Dinner,dinner,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,44,train
+V04_T014,V04_T014,V04,video_04.mp4,14,18.0,21.0,3.0,D for Dinner,d for dinner,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,39,train
+V04_T021,V04_T021,V04,video_04.mp4,21,28.0,33.5,5.5,Efor Elephant,efor elephant,individual_sign,needs_review,ocr_candidate_unverified,166,163,False,47,train
+V04_T028,V04_T028,V04,video_04.mp4,28,38.0,42.0,4.0,Fox,fox,individual_sign,needs_review,ocr_candidate_unverified,121,121,False,53,train
+V04_T036,V04_T036,V04,video_04.mp4,36,55.0,56.5,1.5,Gfor,gfor,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,57,train
+V04_T037,V04_T037,V04,video_04.mp4,37,57.0,58.0,1.0,Gift,gift,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,58,train
+V04_T038,V04_T038,V04,video_04.mp4,38,59.0,64.0,5.0,Let' s Make H,let' s make h,multi_sign_phrase,needs_review,ocr_candidate_unverified,151,151,False,85,train
+V04_T041,V04_T041,V04,video_04.mp4,41,65.0,67.0,2.0,Happy Coy,happy coy,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,62,train
+V04_T047,V04_T047,V04,video_04.mp4,47,70.5,71.5,1.0,Youare Awesome,youare awesome,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,161,train
+V05_T005,V05_T005,V05,video_05.mp4,5,3.84,4.0,0.16,will,will,individual_sign,needs_review,ocr_candidate_unverified,5,5,False,149,train
+V05_T006,V05_T006,V05,video_05.mp4,6,4.32,5.28,0.96,Will teach you,will teach you,multi_sign_phrase,needs_review,ocr_candidate_unverified,25,25,False,150,train
+V05_T007,V05_T007,V05,video_05.mp4,7,5.76,6.0,0.24,How,how,individual_sign,needs_review,ocr_candidate_unverified,7,7,False,64,train
+V05_T009,V05_T009,V05,video_05.mp4,9,6.72,7.2,0.48,How to Spell,how to spell,multi_sign_phrase,needs_review,ocr_candidate_unverified,13,13,False,66,train
+V05_T010,V05_T010,V05,video_05.mp4,10,7.68,10.0,2.32,ILOVE U For ur CRUSH,ilove u for ur crush,multi_sign_phrase,needs_review,ocr_candidate_unverified,59,59,False,72,train
+V05_T012,V05_T012,V05,video_05.mp4,12,17.28,20.64,3.36,0,0,individual_sign,needs_review,ocr_candidate_unverified,85,85,False,0,train
+V05_T014,V05_T014,V05,video_05.mp4,14,22.0,22.56,0.56,FV,fv,individual_sign,needs_review,ocr_candidate_unverified,15,15,False,56,train
+V05_T016,V05_T016,V05,video_05.mp4,16,26.4,29.76,3.36,E,e,individual_sign,needs_review,ocr_candidate_unverified,85,85,False,46,train
+V05_T019,V05_T019,V05,video_05.mp4,19,32.0,35.0,3.0,Y,y,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,153,train
+V05_T022,V05_T022,V05,video_05.mp4,22,39.36,44.0,4.64,U,u,individual_sign,needs_review,ocr_candidate_unverified,117,117,False,137,train
+V05_T024,V05_T024,V05,video_05.mp4,24,45.6,49.0,3.4,Love,love,individual_sign,needs_review,ocr_candidate_unverified,86,86,False,87,train
+V05_T026,V05_T026,V05,video_05.mp4,26,49.44,52.8,3.36,U,u,individual_sign,needs_review,ocr_candidate_unverified,85,85,False,137,train
+V05_T028,V05_T028,V05,video_05.mp4,28,53.0,54.24,1.24,Watch this REEL again,watch this reel again,multi_sign_phrase,needs_review,ocr_candidate_unverified,32,32,False,145,train
+V06_T007,V06_T007,V06,video_06.mp4,7,6.0,6.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,49,train
+V06_T008,V06_T008,V06,video_06.mp4,8,7.0,7.5,0.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,50,train
+V06_T010,V06_T010,V06,video_06.mp4,10,9.0,9.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,49,train
+V06_T011,V06_T011,V06,video_06.mp4,11,10.0,11.5,1.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,50,train
+V06_T013,V06_T013,V06,video_06.mp4,13,15.0,17.0,2.0,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,77,train
+V06_T015,V06_T015,V06,video_06.mp4,15,20.0,20.5,0.5,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,77,train
+V06_T016,V06_T016,V06,video_06.mp4,16,22.0,28.5,6.5,K,k,individual_sign,needs_review,ocr_candidate_unverified,196,196,False,78,train
+V06_T017,V06_T017,V06,video_06.mp4,17,29.0,29.5,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,79,train
+V06_T018,V06_T018,V06,video_06.mp4,18,30.0,31.5,1.5,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,46,28,False,80,train
+V06_T019,V06_T019,V06,video_06.mp4,19,32.0,34.0,2.0,K,k,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,78,train
+V06_T020,V06_T020,V06,video_06.mp4,20,34.5,35.0,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,79,train
+V06_T021,V06_T021,V06,video_06.mp4,21,35.5,36.5,1.0,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,31,21,False,80,train
+V06_T022,V06_T022,V06,video_06.mp4,22,38.0,40.0,2.0,L,l,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,81,train
+V06_T023,V06_T023,V06,video_06.mp4,23,40.5,41.0,0.5,L for,l for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,82,train
+V06_T024,V06_T024,V06,video_06.mp4,24,41.5,42.5,1.0,for LEMON,for lemon,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,51,train
+V06_T026,V06_T026,V06,video_06.mp4,26,45.0,46.5,1.5,L for LEMON,l for lemon,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,83,train
+V06_T029,V06_T029,V06,video_06.mp4,29,50.0,52.0,2.0,BELIEVE,believe,individual_sign,needs_review,ocr_candidate_unverified,61,52,False,32,train
+V07_T029,V07_T029,V07,video_07.mp4,29,11.0,13.0,2.0,CAN,can,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,35,test
+V07_T030,V07_T030,V07,video_07.mp4,30,14.5,15.5,1.0,CAN,can,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,35,test
+V07_T032,V07_T032,V07,video_07.mp4,32,16.0,20.0,4.0,WE,we,individual_sign,needs_review,ocr_candidate_unverified,121,121,False,147,test
+V07_T035,V07_T035,V07,video_07.mp4,35,20.5,24.5,4.0,GO,go,individual_sign,needs_review,ocr_candidate_unverified,121,121,False,59,test
+V07_T040,V07_T040,V07,video_07.mp4,40,25.0,28.0,3.0,ON,on,individual_sign,needs_review,ocr_candidate_unverified,91,80,False,106,test
+V07_T042,V07_T042,V07,video_07.mp4,42,29.5,32.0,2.5,A,a,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,17,test
+V08_T004,V08_T004,V08,video_08.mp4,4,5.5,9.0,3.5,Q,q,individual_sign,needs_review,ocr_candidate_unverified,106,106,False,111,train
+V08_T006,V08_T006,V08,video_08.mp4,6,10.0,11.0,1.0,Q FOR| QUEEN,q for| queen,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,20,False,112,train
+V08_T007,V08_T007,V08,video_08.mp4,7,12.0,18.0,6.0,R,r,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,113,train
+V08_T008,V08_T008,V08,video_08.mp4,8,18.5,19.0,0.5,R FOR,r for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,114,train
+V08_T009,V08_T009,V08,video_08.mp4,9,19.5,20.5,1.0,R FOR RAIN,r for rain,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,115,train
+V08_T010,V08_T010,V08,video_08.mp4,10,21.5,26.0,4.5,5,5,individual_sign,needs_review,ocr_candidate_unverified,136,136,False,9,train
+V08_T011,V08_T011,V08,video_08.mp4,11,26.5,27.5,1.0,5 FOR,5 for,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,10,train
+V08_T012,V08_T012,V08,video_08.mp4,12,28.0,32.5,4.5,5 FOR SUN,5 for sun,individual_sign,needs_review,ocr_candidate_unverified,136,136,False,11,train
+V08_T013,V08_T013,V08,video_08.mp4,13,33.0,37.0,4.0,T,t,individual_sign,needs_review,ocr_candidate_unverified,121,121,False,126,train
+V08_T014,V08_T014,V08,video_08.mp4,14,37.5,38.0,0.5,T FOR,t for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,127,train
+V08_T015,V08_T015,V08,video_08.mp4,15,38.5,40.0,1.5,T FOR THANK YOU,t for thank you,multi_sign_phrase,needs_review,ocr_candidate_unverified,46,46,False,128,train
+V08_T018,V08_T018,V08,video_08.mp4,18,43.0,44.0,1.0,NEVER,never,individual_sign,needs_review,ocr_candidate_unverified,31,26,False,99,train
+V08_T019,V08_T019,V08,video_08.mp4,19,44.5,48.5,4.0,NEVER GIVE UP,never give up,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,102,False,100,train
+V09_T002,V09_T002,V09,video_09.mp4,2,1.5,2.0,0.5,Silent,silent,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,121,train
+V09_T006,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,u,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,137,train
+V09_T010,V09_T010,V09,video_09.mp4,10,9.0,10.0,1.0,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,138,train
+V09_T012,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,u,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,137,train
+V09_T015,V09_T015,V09,video_09.mp4,15,12.5,14.0,1.5,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,138,train
+V09_T018,V09_T018,V09,video_09.mp4,18,15.5,17.0,1.5,V,v,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,139,train
+V09_T023,V09_T023,V09,video_09.mp4,23,19.5,20.5,1.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,140,train
+V09_T024,V09_T024,V09,video_09.mp4,24,21.0,22.0,1.0,V,v,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,139,train
+V09_T028,V09_T028,V09,video_09.mp4,28,23.5,25.5,2.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,140,train
+V09_T030,V09_T030,V09,video_09.mp4,30,27.5,30.5,3.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,141,train
+V09_T034,V09_T034,V09,video_09.mp4,34,32.0,34.5,2.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,143,train
+V09_T037,V09_T037,V09,video_09.mp4,37,35.0,36.0,1.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,141,train
+V09_T038,V09_T038,V09,video_09.mp4,38,36.5,37.0,0.5,W For,w for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,142,train
+V09_T039,V09_T039,V09,video_09.mp4,39,37.5,39.0,1.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,143,train
+V09_T043,V09_T043,V09,video_09.mp4,43,41.5,42.0,0.5,AM,am,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,22,train
+V09_T046,V09_T046,V09,video_09.mp4,46,43.0,43.5,0.5,PROUD,proud,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,110,train
+V09_T048,V09_T048,V09,video_09.mp4,48,44.5,47.0,2.5,am Proud of you,am proud of you,multi_sign_phrase,needs_review,ocr_candidate_unverified,76,76,False,23,train
+V10_T005,V10_T005,V10,video_10.mp4,5,4.5,5.0,0.5,Iwill,iwill,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,75,val
+V10_T006,V10_T006,V10,video_10.mp4,6,5.5,6.0,0.5,Iwill Teach You,iwill teach you,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,False,76,val
+V10_T007,V10_T007,V10,video_10.mp4,7,6.5,7.0,0.5,How,how,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,64,val
+V10_T008,V10_T008,V10,video_10.mp4,8,7.5,8.0,0.5,How To,how to,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,65,val
+V10_T012,V10_T012,V10,video_10.mp4,12,13.0,15.5,2.5,Iam SORRY,iam sorry,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,70,val
+V10_T013,V10_T013,V10,video_10.mp4,13,18.5,21.5,3.0,Iam SORRY,iam sorry,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,70,val
+V11_T004,V11_T004,V11,video_11.mp4,4,3.5,7.5,4.0,X,x,individual_sign,needs_review,ocr_candidate_unverified,121,121,False,151,val
+V11_T006,V11_T006,V11,video_11.mp4,6,8.5,14.0,5.5,X FOR X-RAY,x for x-ray,individual_sign,needs_review,ocr_candidate_unverified,166,156,False,152,val
+V11_T008,V11_T008,V11,video_11.mp4,8,16.5,19.0,2.5,Y,y,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,153,val
+V11_T009,V11_T009,V11,video_11.mp4,9,19.5,20.0,0.5,Y FOR,y for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,154,val
+V11_T010,V11_T010,V11,video_11.mp4,10,20.5,25.0,4.5,YOU,you,individual_sign,needs_review,ocr_candidate_unverified,136,136,False,156,val
+V11_T018,V11_T018,V11,video_11.mp4,18,34.0,36.0,2.0,z For ZERO,z for zero,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,162,val
+V11_T022,V11_T022,V11,video_11.mp4,22,40.0,41.0,1.0,GOOD JOB,good job,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,60,val
+V12_T005,V12_T005,V12,video_12.mp4,5,3.5,4.0,0.5,Twll,twll,individual_sign,needs_review,ocr_candidate_unverified,16,14,False,136,train
+V12_T008,V12_T008,V12,video_12.mp4,8,5.5,6.0,0.5,You how,you how,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,158,train
+V12_T011,V12_T011,V12,video_12.mp4,11,7.5,8.0,0.5,My,my,individual_sign,needs_review,ocr_candidate_unverified,16,15,False,93,train
+V12_T013,V12_T013,V12,video_12.mp4,13,9.0,10.0,1.0,Name,name,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,98,train
+V12_T014,V12_T014,V12,video_12.mp4,14,10.5,11.0,0.5,Is,is,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,73,train
+V12_T015,V12_T015,V12,video_12.mp4,15,11.5,13.5,2.0,Spell Your Name,spell your name,multi_sign_phrase,needs_review,ocr_candidate_unverified,61,61,False,122,train
+V12_T016,V12_T016,V12,video_12.mp4,16,11.5,16.0,4.5,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,136,136,False,94,train
+V12_T017,V12_T017,V12,video_12.mp4,17,16.5,17.0,0.5,A,a,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,17,train
+V12_T018,V12_T018,V12,video_12.mp4,18,17.5,20.5,3.0,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,20,train
+V12_T023,V12_T023,V12,video_12.mp4,23,24.0,25.0,1.0,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,False,94,train
+V12_T025,V12_T025,V12,video_12.mp4,25,26.5,31.0,4.5,ARP,arp,individual_sign,needs_review,ocr_candidate_unverified,136,136,False,26,train
+V13_T010,V13_T010,V13,video_13.mp4,10,11.5,14.5,3.0,Today,today,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,133,test
+V13_T012,V13_T012,V13,video_13.mp4,12,16.0,19.5,3.5,Today,today,individual_sign,needs_review,ocr_candidate_unverified,106,106,False,133,test
+V13_T013,V13_T013,V13,video_13.mp4,13,20.0,25.5,5.5,Tomorrow,tomorrow,individual_sign,needs_review,ocr_candidate_unverified,166,166,False,134,test
+V13_T015,V13_T015,V13,video_13.mp4,15,27.0,32.0,5.0,Yesterday,yesterday,individual_sign,needs_review,ocr_candidate_unverified,151,151,False,155,test
+V13_T018,V13_T018,V13,video_13.mp4,18,34.0,34.5,0.5,Thanks For Watchin,thanks for watchin,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,9,False,131,test
+V14_T008,V14_T008,V14,video_14.mp4,8,4.5,7.0,2.5,DAYS,days,individual_sign,needs_review,ocr_candidate_unverified,76,65,False,41,train
+V14_T009,V14_T009,V14,video_14.mp4,9,7.5,8.5,1.0,DAYS 0F WEEK,days 0f week,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,False,42,train
+V14_T010,V14_T010,V14,video_14.mp4,10,9.5,18.0,8.5,MONDAY,monday,individual_sign,needs_review,ocr_candidate_unverified,256,256,False,92,train
+V14_T015,V14_T015,V14,video_14.mp4,15,18.5,26.5,8.0,TUESDAY,tuesday,individual_sign,needs_review,ocr_candidate_unverified,241,241,False,135,train
+V14_T019,V14_T019,V14,video_14.mp4,19,27.0,33.0,6.0,WEDNESDAY,wednesday,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,148,train
+V14_T022,V14_T022,V14,video_14.mp4,22,33.5,39.5,6.0,THURSDAY,thursday,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,132,train
+V14_T026,V14_T026,V14,video_14.mp4,26,40.0,46.0,6.0,FRIDAY,friday,individual_sign,needs_review,ocr_candidate_unverified,181,181,False,54,train
+V14_T031,V14_T031,V14,video_14.mp4,31,46.5,52.0,5.5,SATURDAY,saturday,individual_sign,needs_review,ocr_candidate_unverified,166,166,False,117,train
+V14_T038,V14_T038,V14,video_14.mp4,38,52.5,55.5,3.0,SUNDAY,sunday,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,125,train
+V15_T015,V15_T015,V15,video_15.mp4,15,8.0,8.5,0.5,TAWIA Numbers To 10,tawia numbers to 10,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,False,129,test
+V15_T016,V15_T016,V15,video_15.mp4,16,9.0,10.0,1.0,Numbers 0 To 10,numbers 0 to 10,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,False,104,test
+V15_T018,V15_T018,V15,video_15.mp4,18,10.5,13.5,3.0,0,0,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,0,test
+V15_T025,V15_T025,V15,video_15.mp4,25,14.0,15.5,1.5,1,1,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,2,test
+V15_T030,V15_T030,V15,video_15.mp4,30,16.0,17.5,1.5,2,2,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,4,test
+V15_T034,V15_T034,V15,video_15.mp4,34,18.0,21.0,3.0,3,3,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,7,test
+V15_T041,V15_T041,V15,video_15.mp4,41,21.5,23.5,2.0,4,4,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,8,test
+V15_T043,V15_T043,V15,video_15.mp4,43,22.5,25.0,2.5,D1,d1,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,40,test
+V15_T045,V15_T045,V15,video_15.mp4,45,24.0,26.0,2.0,5,5,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,9,test
+V15_T047,V15_T047,V15,video_15.mp4,47,25.5,26.0,0.5,2e,2e,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,5,test
+V15_T049,V15_T049,V15,video_15.mp4,49,26.5,29.5,3.0,6,6,individual_sign,needs_review,ocr_candidate_unverified,91,91,False,12,test
+V15_T052,V15_T052,V15,video_15.mp4,52,28.0,28.5,0.5,D1,d1,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,40,test
+V15_T056,V15_T056,V15,video_15.mp4,56,30.0,33.5,3.5,7,7,individual_sign,needs_review,ocr_candidate_unverified,106,106,False,13,test
+V15_T064,V15_T064,V15,video_15.mp4,64,34.0,37.5,3.5,8,8,individual_sign,needs_review,ocr_candidate_unverified,106,106,False,14,test
+V15_T072,V15_T072,V15,video_15.mp4,72,38.0,39.5,1.5,9,9,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,15,test
+V15_T077,V15_T077,V15,video_15.mp4,77,40.0,42.0,2.0,10,10,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,3,test
+V15_T084,V15_T084,V15,video_15.mp4,84,42.5,43.5,1.0,0,0,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,0,test
+V15_T089,V15_T089,V15,video_15.mp4,89,44.0,44.5,0.5,1,1,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,2,test
+V15_T093,V15_T093,V15,video_15.mp4,93,46.0,46.5,0.5,3,3,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,7,test
+V15_T094,V15_T094,V15,video_15.mp4,94,46.5,47.5,1.0,2e 12,2e 12,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,6,test
+V15_T096,V15_T096,V15,video_15.mp4,96,47.0,47.5,0.5,4,4,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,8,test
+V15_T098,V15_T098,V15,video_15.mp4,98,48.0,48.5,0.5,5,5,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,9,test
+V15_T100,V15_T100,V15,video_15.mp4,100,49.0,49.5,0.5,6,6,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,12,test
+V15_T106,V15_T106,V15,video_15.mp4,106,51.5,52.0,0.5,8,8,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,14,test
+V15_T112,V15_T112,V15,video_15.mp4,112,53.5,54.0,0.5,10,10,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,3,test
+V16_T008,V16_T008,V16,video_16.mp4,8,3.0,4.0,1.0,Today,today,individual_sign,needs_review,ocr_candidate_unverified,26,23,False,133,train
+V16_T012,V16_T012,V16,video_16.mp4,12,5.76,6.24,0.48,You some,you some,individual_sign,needs_review,ocr_candidate_unverified,13,13,False,160,train
+V16_T013,V16_T013,V16,video_16.mp4,13,6.72,9.6,2.88,Common Emotion,common emotion,individual_sign,needs_review,ocr_candidate_unverified,73,73,False,37,train
+V16_T018,V16_T018,V16,video_16.mp4,18,11.52,20.16,8.64,Happy,happy,individual_sign,needs_review,ocr_candidate_unverified,217,217,False,61,train
+V16_T020,V16_T020,V16,video_16.mp4,20,12.96,13.44,0.48,2,2,individual_sign,needs_review,ocr_candidate_unverified,13,13,False,4,train
+V16_T025,V16_T025,V16,video_16.mp4,25,16.32,17.0,0.68,2,2,individual_sign,needs_review,ocr_candidate_unverified,18,18,False,4,train
+V16_T026,V16_T026,V16,video_16.mp4,26,18.24,20.16,1.92,2,2,individual_sign,needs_review,ocr_candidate_unverified,49,49,False,4,train
+V16_T028,V16_T028,V16,video_16.mp4,28,21.0,27.0,6.0,Sad,sad,individual_sign,needs_review,ocr_candidate_unverified,151,151,False,116,train
+V16_T029,V16_T029,V16,video_16.mp4,29,21.12,22.08,0.96,MANAd Sad,manad sad,individual_sign,needs_review,ocr_candidate_unverified,25,25,False,91,train
+V16_T034,V16_T034,V16,video_16.mp4,34,27.36,34.08,6.72,Angry,angry,individual_sign,needs_review,ocr_candidate_unverified,169,169,False,24,train
+V16_T036,V16_T036,V16,video_16.mp4,36,28.0,28.32,0.32,AJA Angry,aja angry,individual_sign,needs_review,ocr_candidate_unverified,9,9,False,21,train
+V16_T042,V16_T042,V16,video_16.mp4,42,36.48,39.36,2.88,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,73,73,False,119,train
+V16_T045,V16_T045,V16,video_16.mp4,45,40.8,45.12,4.32,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,109,109,False,119,train
+V16_T049,V16_T049,V16,video_16.mp4,49,45.6,50.88,5.28,Scared,scared,individual_sign,needs_review,ocr_candidate_unverified,133,133,False,118,train
+V17_T007,V17_T007,V17,video_17.mp4,7,4.0,14.5,10.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,316,316,False,88,train
+V17_T010,V17_T010,V17,video_17.mp4,10,7.0,7.5,0.5,@oMow,@omow,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,16,train
+V17_T014,V17_T014,V17,video_17.mp4,14,15.0,15.5,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,89,train
+V17_T016,V17_T016,V17,video_17.mp4,16,16.0,17.0,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,90,train
+V17_T019,V17_T019,V17,video_17.mp4,19,17.5,20.0,2.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,76,76,False,88,train
+V17_T023,V17_T023,V17,video_17.mp4,23,20.5,21.0,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,89,train
+V17_T024,V17_T024,V17,video_17.mp4,24,21.5,22.5,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,90,train
+V17_T028,V17_T028,V17,video_17.mp4,28,23.5,28.0,4.5,N,n,individual_sign,needs_review,ocr_candidate_unverified,136,136,False,95,train
+V17_T030,V17_T030,V17,video_17.mp4,30,28.5,30.0,1.5,N For,n for,individual_sign,needs_review,ocr_candidate_unverified,46,44,False,96,train
+V17_T033,V17_T033,V17,video_17.mp4,33,30.5,31.0,0.5,For NOSE,for nose,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,52,train
+V17_T035,V17_T035,V17,video_17.mp4,35,33.0,35.0,2.0,N,n,individual_sign,needs_review,ocr_candidate_unverified,61,61,False,95,train
+V17_T039,V17_T039,V17,video_17.mp4,39,36.0,37.0,1.0,N For NOSE,n for nose,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,97,train
+V17_T041,V17_T041,V17,video_17.mp4,41,40.5,41.0,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,1,train
+V17_T042,V17_T042,V17,video_17.mp4,42,41.5,43.0,1.5,O For ORANGE,o for orange,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,105,train
+V17_T045,V17_T045,V17,video_17.mp4,45,45.0,45.5,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,1,train
+V17_T047,V17_T047,V17,video_17.mp4,47,47.5,55.0,7.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,226,226,False,107,train
+V17_T052,V17_T052,V17,video_17.mp4,52,56.0,57.5,1.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,109,train
+V17_T055,V17_T055,V17,video_17.mp4,55,58.0,64.5,6.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,196,196,False,107,train
+V17_T058,V17_T058,V17,video_17.mp4,58,65.0,65.5,0.5,P For,p for,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,108,train
+V17_T062,V17_T062,V17,video_17.mp4,62,66.0,66.5,0.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,109,train
+V17_T072,V17_T072,V17,video_17.mp4,72,70.5,72.0,1.5,You Matter,you matter,individual_sign,needs_review,ocr_candidate_unverified,46,46,False,159,train
+V17_T076,V17_T076,V17,video_17.mp4,76,72.5,73.5,1.0,You,you,individual_sign,needs_review,ocr_candidate_unverified,31,31,False,156,train
+V17_T081,V17_T081,V17,video_17.mp4,81,74.0,74.5,0.5,You MATTER,you matter,individual_sign,needs_review,ocr_candidate_unverified,16,16,False,159,train
+V01_T007_aug1,V01_T007,V01,video_01.mp4,7,5.0,11.5,6.5,Thank you,thank you,individual_sign,needs_review,ocr_candidate_unverified,196,168,True,130,train
+V01_T008_aug1,V01_T008,V01,video_01.mp4,8,12.0,14.0,2.0,Nice,nice,individual_sign,needs_review,ocr_candidate_unverified,61,55,True,101,train
+V01_T010_aug1,V01_T010,V01,video_01.mp4,10,15.5,18.5,3.0,Nice toh meet you,nice toh meet you,multi_sign_phrase,needs_review,ocr_candidate_unverified,91,91,True,102,train
+V01_T011_aug1,V01_T011,V01,video_01.mp4,11,20.0,21.0,1.0,Iam,iam,individual_sign,needs_review,ocr_candidate_unverified,31,29,True,68,train
+V01_T012_aug1,V01_T012,V01,video_01.mp4,12,21.5,24.5,3.0,Iam learning,iam learning,individual_sign,needs_review,ocr_candidate_unverified,91,89,True,69,train
+V01_T013_aug1,V01_T013,V01,video_01.mp4,13,25.5,27.5,2.0,Sign,sign,individual_sign,needs_review,ocr_candidate_unverified,61,59,True,120,train
+V01_T014_aug1,V01_T014,V01,video_01.mp4,14,28.0,28.5,0.5,language,language,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,84,train
+V01_T015_aug1,V01_T015,V01,video_01.mp4,15,29.0,33.0,4.0,Iamlearning sigh language,iamlearning sigh language,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,121,True,71,train
+V02_T006_aug1,V02_T006,V02,video_02.mp4,6,3.5,4.0,0.5,Let's,let's,individual_sign,needs_review,ocr_candidate_unverified,16,13,True,86,train
+V02_T010_aug1,V02_T010,V02,video_02.mp4,10,8.5,13.5,5.0,Wait,wait,individual_sign,needs_review,ocr_candidate_unverified,151,148,True,144,train
+V02_T012_aug1,V02_T012,V02,video_02.mp4,12,14.0,20.0,6.0,Help,help,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,63,train
+V02_T015_aug1,V02_T015,V02,video_02.mp4,15,20.5,26.5,6.0,Water,water,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,146,train
+V02_T018_aug1,V02_T018,V02,video_02.mp4,18,27.0,33.5,6.5,Friend,friend,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,55,train
+V02_T020_aug1,V02_T020,V02,video_02.mp4,20,34.5,42.0,7.5,Family,family,individual_sign,needs_review,ocr_candidate_unverified,226,226,True,48,train
+V02_T021_aug1,V02_T021,V02,video_02.mp4,21,42.5,46.0,3.5,Strong,strong,individual_sign,needs_review,ocr_candidate_unverified,106,106,True,123,train
+V04_T004_aug1,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,20,train
+V04_T008_aug1,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,arpita,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,27,train
+V04_T009_aug1,V04_T009,V04,video_04.mp4,9,6.5,7.0,0.5,it's time to learn,it's time to learn,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,True,74,train
+V04_T012_aug1,V04_T012,V04,video_04.mp4,12,14.0,15.0,1.0,DFor,dfor,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,43,train
+V04_T013_aug1,V04_T013,V04,video_04.mp4,13,15.5,17.5,2.0,Dinner,dinner,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,44,train
+V04_T014_aug1,V04_T014,V04,video_04.mp4,14,18.0,21.0,3.0,D for Dinner,d for dinner,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,39,train
+V04_T021_aug1,V04_T021,V04,video_04.mp4,21,28.0,33.5,5.5,Efor Elephant,efor elephant,individual_sign,needs_review,ocr_candidate_unverified,166,163,True,47,train
+V04_T028_aug1,V04_T028,V04,video_04.mp4,28,38.0,42.0,4.0,Fox,fox,individual_sign,needs_review,ocr_candidate_unverified,121,121,True,53,train
+V04_T036_aug1,V04_T036,V04,video_04.mp4,36,55.0,56.5,1.5,Gfor,gfor,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,57,train
+V04_T037_aug1,V04_T037,V04,video_04.mp4,37,57.0,58.0,1.0,Gift,gift,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,58,train
+V04_T038_aug1,V04_T038,V04,video_04.mp4,38,59.0,64.0,5.0,Let' s Make H,let' s make h,multi_sign_phrase,needs_review,ocr_candidate_unverified,151,151,True,85,train
+V04_T041_aug1,V04_T041,V04,video_04.mp4,41,65.0,67.0,2.0,Happy Coy,happy coy,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,62,train
+V04_T047_aug1,V04_T047,V04,video_04.mp4,47,70.5,71.5,1.0,Youare Awesome,youare awesome,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,161,train
+V05_T005_aug1,V05_T005,V05,video_05.mp4,5,3.84,4.0,0.16,will,will,individual_sign,needs_review,ocr_candidate_unverified,5,5,True,149,train
+V05_T006_aug1,V05_T006,V05,video_05.mp4,6,4.32,5.28,0.96,Will teach you,will teach you,multi_sign_phrase,needs_review,ocr_candidate_unverified,25,25,True,150,train
+V05_T007_aug1,V05_T007,V05,video_05.mp4,7,5.76,6.0,0.24,How,how,individual_sign,needs_review,ocr_candidate_unverified,7,7,True,64,train
+V05_T009_aug1,V05_T009,V05,video_05.mp4,9,6.72,7.2,0.48,How to Spell,how to spell,multi_sign_phrase,needs_review,ocr_candidate_unverified,13,13,True,66,train
+V05_T010_aug1,V05_T010,V05,video_05.mp4,10,7.68,10.0,2.32,ILOVE U For ur CRUSH,ilove u for ur crush,multi_sign_phrase,needs_review,ocr_candidate_unverified,59,59,True,72,train
+V05_T012_aug1,V05_T012,V05,video_05.mp4,12,17.28,20.64,3.36,0,0,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,0,train
+V05_T014_aug1,V05_T014,V05,video_05.mp4,14,22.0,22.56,0.56,FV,fv,individual_sign,needs_review,ocr_candidate_unverified,15,15,True,56,train
+V05_T016_aug1,V05_T016,V05,video_05.mp4,16,26.4,29.76,3.36,E,e,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,46,train
+V05_T019_aug1,V05_T019,V05,video_05.mp4,19,32.0,35.0,3.0,Y,y,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,153,train
+V05_T022_aug1,V05_T022,V05,video_05.mp4,22,39.36,44.0,4.64,U,u,individual_sign,needs_review,ocr_candidate_unverified,117,117,True,137,train
+V05_T024_aug1,V05_T024,V05,video_05.mp4,24,45.6,49.0,3.4,Love,love,individual_sign,needs_review,ocr_candidate_unverified,86,86,True,87,train
+V05_T026_aug1,V05_T026,V05,video_05.mp4,26,49.44,52.8,3.36,U,u,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,137,train
+V05_T028_aug1,V05_T028,V05,video_05.mp4,28,53.0,54.24,1.24,Watch this REEL again,watch this reel again,multi_sign_phrase,needs_review,ocr_candidate_unverified,32,32,True,145,train
+V06_T007_aug1,V06_T007,V06,video_06.mp4,7,6.0,6.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,49,train
+V06_T008_aug1,V06_T008,V06,video_06.mp4,8,7.0,7.5,0.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,50,train
+V06_T010_aug1,V06_T010,V06,video_06.mp4,10,9.0,9.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,49,train
+V06_T011_aug1,V06_T011,V06,video_06.mp4,11,10.0,11.5,1.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,50,train
+V06_T013_aug1,V06_T013,V06,video_06.mp4,13,15.0,17.0,2.0,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,77,train
+V06_T015_aug1,V06_T015,V06,video_06.mp4,15,20.0,20.5,0.5,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,77,train
+V06_T016_aug1,V06_T016,V06,video_06.mp4,16,22.0,28.5,6.5,K,k,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,78,train
+V06_T017_aug1,V06_T017,V06,video_06.mp4,17,29.0,29.5,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,79,train
+V06_T018_aug1,V06_T018,V06,video_06.mp4,18,30.0,31.5,1.5,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,46,28,True,80,train
+V06_T019_aug1,V06_T019,V06,video_06.mp4,19,32.0,34.0,2.0,K,k,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,78,train
+V06_T020_aug1,V06_T020,V06,video_06.mp4,20,34.5,35.0,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,79,train
+V06_T021_aug1,V06_T021,V06,video_06.mp4,21,35.5,36.5,1.0,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,31,21,True,80,train
+V06_T022_aug1,V06_T022,V06,video_06.mp4,22,38.0,40.0,2.0,L,l,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,81,train
+V06_T023_aug1,V06_T023,V06,video_06.mp4,23,40.5,41.0,0.5,L for,l for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,82,train
+V06_T024_aug1,V06_T024,V06,video_06.mp4,24,41.5,42.5,1.0,for LEMON,for lemon,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,51,train
+V06_T026_aug1,V06_T026,V06,video_06.mp4,26,45.0,46.5,1.5,L for LEMON,l for lemon,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,83,train
+V06_T029_aug1,V06_T029,V06,video_06.mp4,29,50.0,52.0,2.0,BELIEVE,believe,individual_sign,needs_review,ocr_candidate_unverified,61,52,True,32,train
+V08_T004_aug1,V08_T004,V08,video_08.mp4,4,5.5,9.0,3.5,Q,q,individual_sign,needs_review,ocr_candidate_unverified,106,106,True,111,train
+V08_T006_aug1,V08_T006,V08,video_08.mp4,6,10.0,11.0,1.0,Q FOR| QUEEN,q for| queen,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,20,True,112,train
+V08_T007_aug1,V08_T007,V08,video_08.mp4,7,12.0,18.0,6.0,R,r,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,113,train
+V08_T008_aug1,V08_T008,V08,video_08.mp4,8,18.5,19.0,0.5,R FOR,r for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,114,train
+V08_T009_aug1,V08_T009,V08,video_08.mp4,9,19.5,20.5,1.0,R FOR RAIN,r for rain,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,115,train
+V08_T010_aug1,V08_T010,V08,video_08.mp4,10,21.5,26.0,4.5,5,5,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,9,train
+V08_T011_aug1,V08_T011,V08,video_08.mp4,11,26.5,27.5,1.0,5 FOR,5 for,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,10,train
+V08_T012_aug1,V08_T012,V08,video_08.mp4,12,28.0,32.5,4.5,5 FOR SUN,5 for sun,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,11,train
+V08_T013_aug1,V08_T013,V08,video_08.mp4,13,33.0,37.0,4.0,T,t,individual_sign,needs_review,ocr_candidate_unverified,121,121,True,126,train
+V08_T014_aug1,V08_T014,V08,video_08.mp4,14,37.5,38.0,0.5,T FOR,t for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,127,train
+V08_T015_aug1,V08_T015,V08,video_08.mp4,15,38.5,40.0,1.5,T FOR THANK YOU,t for thank you,multi_sign_phrase,needs_review,ocr_candidate_unverified,46,46,True,128,train
+V08_T018_aug1,V08_T018,V08,video_08.mp4,18,43.0,44.0,1.0,NEVER,never,individual_sign,needs_review,ocr_candidate_unverified,31,26,True,99,train
+V08_T019_aug1,V08_T019,V08,video_08.mp4,19,44.5,48.5,4.0,NEVER GIVE UP,never give up,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,102,True,100,train
+V09_T002_aug1,V09_T002,V09,video_09.mp4,2,1.5,2.0,0.5,Silent,silent,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,121,train
+V09_T006_aug1,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,u,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,137,train
+V09_T010_aug1,V09_T010,V09,video_09.mp4,10,9.0,10.0,1.0,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,138,train
+V09_T012_aug1,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,u,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,137,train
+V09_T015_aug1,V09_T015,V09,video_09.mp4,15,12.5,14.0,1.5,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,138,train
+V09_T018_aug1,V09_T018,V09,video_09.mp4,18,15.5,17.0,1.5,V,v,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,139,train
+V09_T023_aug1,V09_T023,V09,video_09.mp4,23,19.5,20.5,1.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,140,train
+V09_T024_aug1,V09_T024,V09,video_09.mp4,24,21.0,22.0,1.0,V,v,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,139,train
+V09_T028_aug1,V09_T028,V09,video_09.mp4,28,23.5,25.5,2.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,140,train
+V09_T030_aug1,V09_T030,V09,video_09.mp4,30,27.5,30.5,3.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,141,train
+V09_T034_aug1,V09_T034,V09,video_09.mp4,34,32.0,34.5,2.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,143,train
+V09_T037_aug1,V09_T037,V09,video_09.mp4,37,35.0,36.0,1.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,141,train
+V09_T038_aug1,V09_T038,V09,video_09.mp4,38,36.5,37.0,0.5,W For,w for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,142,train
+V09_T039_aug1,V09_T039,V09,video_09.mp4,39,37.5,39.0,1.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,143,train
+V09_T043_aug1,V09_T043,V09,video_09.mp4,43,41.5,42.0,0.5,AM,am,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,22,train
+V09_T046_aug1,V09_T046,V09,video_09.mp4,46,43.0,43.5,0.5,PROUD,proud,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,110,train
+V09_T048_aug1,V09_T048,V09,video_09.mp4,48,44.5,47.0,2.5,am Proud of you,am proud of you,multi_sign_phrase,needs_review,ocr_candidate_unverified,76,76,True,23,train
+V12_T005_aug1,V12_T005,V12,video_12.mp4,5,3.5,4.0,0.5,Twll,twll,individual_sign,needs_review,ocr_candidate_unverified,16,14,True,136,train
+V12_T008_aug1,V12_T008,V12,video_12.mp4,8,5.5,6.0,0.5,You how,you how,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,158,train
+V12_T011_aug1,V12_T011,V12,video_12.mp4,11,7.5,8.0,0.5,My,my,individual_sign,needs_review,ocr_candidate_unverified,16,15,True,93,train
+V12_T013_aug1,V12_T013,V12,video_12.mp4,13,9.0,10.0,1.0,Name,name,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,98,train
+V12_T014_aug1,V12_T014,V12,video_12.mp4,14,10.5,11.0,0.5,Is,is,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,73,train
+V12_T015_aug1,V12_T015,V12,video_12.mp4,15,11.5,13.5,2.0,Spell Your Name,spell your name,multi_sign_phrase,needs_review,ocr_candidate_unverified,61,61,True,122,train
+V12_T016_aug1,V12_T016,V12,video_12.mp4,16,11.5,16.0,4.5,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,136,136,True,94,train
+V12_T017_aug1,V12_T017,V12,video_12.mp4,17,16.5,17.0,0.5,A,a,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,17,train
+V12_T018_aug1,V12_T018,V12,video_12.mp4,18,17.5,20.5,3.0,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,20,train
+V12_T023_aug1,V12_T023,V12,video_12.mp4,23,24.0,25.0,1.0,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,True,94,train
+V12_T025_aug1,V12_T025,V12,video_12.mp4,25,26.5,31.0,4.5,ARP,arp,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,26,train
+V14_T008_aug1,V14_T008,V14,video_14.mp4,8,4.5,7.0,2.5,DAYS,days,individual_sign,needs_review,ocr_candidate_unverified,76,65,True,41,train
+V14_T009_aug1,V14_T009,V14,video_14.mp4,9,7.5,8.5,1.0,DAYS 0F WEEK,days 0f week,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,True,42,train
+V14_T010_aug1,V14_T010,V14,video_14.mp4,10,9.5,18.0,8.5,MONDAY,monday,individual_sign,needs_review,ocr_candidate_unverified,256,256,True,92,train
+V14_T015_aug1,V14_T015,V14,video_14.mp4,15,18.5,26.5,8.0,TUESDAY,tuesday,individual_sign,needs_review,ocr_candidate_unverified,241,241,True,135,train
+V14_T019_aug1,V14_T019,V14,video_14.mp4,19,27.0,33.0,6.0,WEDNESDAY,wednesday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,148,train
+V14_T022_aug1,V14_T022,V14,video_14.mp4,22,33.5,39.5,6.0,THURSDAY,thursday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,132,train
+V14_T026_aug1,V14_T026,V14,video_14.mp4,26,40.0,46.0,6.0,FRIDAY,friday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,54,train
+V14_T031_aug1,V14_T031,V14,video_14.mp4,31,46.5,52.0,5.5,SATURDAY,saturday,individual_sign,needs_review,ocr_candidate_unverified,166,166,True,117,train
+V14_T038_aug1,V14_T038,V14,video_14.mp4,38,52.5,55.5,3.0,SUNDAY,sunday,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,125,train
+V16_T008_aug1,V16_T008,V16,video_16.mp4,8,3.0,4.0,1.0,Today,today,individual_sign,needs_review,ocr_candidate_unverified,26,23,True,133,train
+V16_T012_aug1,V16_T012,V16,video_16.mp4,12,5.76,6.24,0.48,You some,you some,individual_sign,needs_review,ocr_candidate_unverified,13,13,True,160,train
+V16_T013_aug1,V16_T013,V16,video_16.mp4,13,6.72,9.6,2.88,Common Emotion,common emotion,individual_sign,needs_review,ocr_candidate_unverified,73,73,True,37,train
+V16_T018_aug1,V16_T018,V16,video_16.mp4,18,11.52,20.16,8.64,Happy,happy,individual_sign,needs_review,ocr_candidate_unverified,217,217,True,61,train
+V16_T020_aug1,V16_T020,V16,video_16.mp4,20,12.96,13.44,0.48,2,2,individual_sign,needs_review,ocr_candidate_unverified,13,13,True,4,train
+V16_T025_aug1,V16_T025,V16,video_16.mp4,25,16.32,17.0,0.68,2,2,individual_sign,needs_review,ocr_candidate_unverified,18,18,True,4,train
+V16_T026_aug1,V16_T026,V16,video_16.mp4,26,18.24,20.16,1.92,2,2,individual_sign,needs_review,ocr_candidate_unverified,49,49,True,4,train
+V16_T028_aug1,V16_T028,V16,video_16.mp4,28,21.0,27.0,6.0,Sad,sad,individual_sign,needs_review,ocr_candidate_unverified,151,151,True,116,train
+V16_T029_aug1,V16_T029,V16,video_16.mp4,29,21.12,22.08,0.96,MANAd Sad,manad sad,individual_sign,needs_review,ocr_candidate_unverified,25,25,True,91,train
+V16_T034_aug1,V16_T034,V16,video_16.mp4,34,27.36,34.08,6.72,Angry,angry,individual_sign,needs_review,ocr_candidate_unverified,169,169,True,24,train
+V16_T036_aug1,V16_T036,V16,video_16.mp4,36,28.0,28.32,0.32,AJA Angry,aja angry,individual_sign,needs_review,ocr_candidate_unverified,9,9,True,21,train
+V16_T042_aug1,V16_T042,V16,video_16.mp4,42,36.48,39.36,2.88,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,73,73,True,119,train
+V16_T045_aug1,V16_T045,V16,video_16.mp4,45,40.8,45.12,4.32,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,109,109,True,119,train
+V16_T049_aug1,V16_T049,V16,video_16.mp4,49,45.6,50.88,5.28,Scared,scared,individual_sign,needs_review,ocr_candidate_unverified,133,133,True,118,train
+V17_T007_aug1,V17_T007,V17,video_17.mp4,7,4.0,14.5,10.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,316,316,True,88,train
+V17_T010_aug1,V17_T010,V17,video_17.mp4,10,7.0,7.5,0.5,@oMow,@omow,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,16,train
+V17_T014_aug1,V17_T014,V17,video_17.mp4,14,15.0,15.5,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,89,train
+V17_T016_aug1,V17_T016,V17,video_17.mp4,16,16.0,17.0,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,90,train
+V17_T019_aug1,V17_T019,V17,video_17.mp4,19,17.5,20.0,2.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,88,train
+V17_T023_aug1,V17_T023,V17,video_17.mp4,23,20.5,21.0,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,89,train
+V17_T024_aug1,V17_T024,V17,video_17.mp4,24,21.5,22.5,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,90,train
+V17_T028_aug1,V17_T028,V17,video_17.mp4,28,23.5,28.0,4.5,N,n,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,95,train
+V17_T030_aug1,V17_T030,V17,video_17.mp4,30,28.5,30.0,1.5,N For,n for,individual_sign,needs_review,ocr_candidate_unverified,46,44,True,96,train
+V17_T033_aug1,V17_T033,V17,video_17.mp4,33,30.5,31.0,0.5,For NOSE,for nose,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,52,train
+V17_T035_aug1,V17_T035,V17,video_17.mp4,35,33.0,35.0,2.0,N,n,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,95,train
+V17_T039_aug1,V17_T039,V17,video_17.mp4,39,36.0,37.0,1.0,N For NOSE,n for nose,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,97,train
+V17_T041_aug1,V17_T041,V17,video_17.mp4,41,40.5,41.0,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,1,train
+V17_T042_aug1,V17_T042,V17,video_17.mp4,42,41.5,43.0,1.5,O For ORANGE,o for orange,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,105,train
+V17_T045_aug1,V17_T045,V17,video_17.mp4,45,45.0,45.5,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,1,train
+V17_T047_aug1,V17_T047,V17,video_17.mp4,47,47.5,55.0,7.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,226,226,True,107,train
+V17_T052_aug1,V17_T052,V17,video_17.mp4,52,56.0,57.5,1.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,109,train
+V17_T055_aug1,V17_T055,V17,video_17.mp4,55,58.0,64.5,6.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,107,train
+V17_T058_aug1,V17_T058,V17,video_17.mp4,58,65.0,65.5,0.5,P For,p for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,108,train
+V17_T062_aug1,V17_T062,V17,video_17.mp4,62,66.0,66.5,0.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,109,train
+V17_T072_aug1,V17_T072,V17,video_17.mp4,72,70.5,72.0,1.5,You Matter,you matter,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,159,train
+V17_T076_aug1,V17_T076,V17,video_17.mp4,76,72.5,73.5,1.0,You,you,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,156,train
+V17_T081_aug1,V17_T081,V17,video_17.mp4,81,74.0,74.5,0.5,You MATTER,you matter,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,159,train
+V01_T007_aug2,V01_T007,V01,video_01.mp4,7,5.0,11.5,6.5,Thank you,thank you,individual_sign,needs_review,ocr_candidate_unverified,196,168,True,130,train
+V01_T008_aug2,V01_T008,V01,video_01.mp4,8,12.0,14.0,2.0,Nice,nice,individual_sign,needs_review,ocr_candidate_unverified,61,55,True,101,train
+V01_T010_aug2,V01_T010,V01,video_01.mp4,10,15.5,18.5,3.0,Nice toh meet you,nice toh meet you,multi_sign_phrase,needs_review,ocr_candidate_unverified,91,91,True,102,train
+V01_T011_aug2,V01_T011,V01,video_01.mp4,11,20.0,21.0,1.0,Iam,iam,individual_sign,needs_review,ocr_candidate_unverified,31,29,True,68,train
+V01_T012_aug2,V01_T012,V01,video_01.mp4,12,21.5,24.5,3.0,Iam learning,iam learning,individual_sign,needs_review,ocr_candidate_unverified,91,89,True,69,train
+V01_T013_aug2,V01_T013,V01,video_01.mp4,13,25.5,27.5,2.0,Sign,sign,individual_sign,needs_review,ocr_candidate_unverified,61,59,True,120,train
+V01_T014_aug2,V01_T014,V01,video_01.mp4,14,28.0,28.5,0.5,language,language,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,84,train
+V01_T015_aug2,V01_T015,V01,video_01.mp4,15,29.0,33.0,4.0,Iamlearning sigh language,iamlearning sigh language,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,121,True,71,train
+V02_T006_aug2,V02_T006,V02,video_02.mp4,6,3.5,4.0,0.5,Let's,let's,individual_sign,needs_review,ocr_candidate_unverified,16,13,True,86,train
+V02_T010_aug2,V02_T010,V02,video_02.mp4,10,8.5,13.5,5.0,Wait,wait,individual_sign,needs_review,ocr_candidate_unverified,151,148,True,144,train
+V02_T012_aug2,V02_T012,V02,video_02.mp4,12,14.0,20.0,6.0,Help,help,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,63,train
+V02_T015_aug2,V02_T015,V02,video_02.mp4,15,20.5,26.5,6.0,Water,water,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,146,train
+V02_T018_aug2,V02_T018,V02,video_02.mp4,18,27.0,33.5,6.5,Friend,friend,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,55,train
+V02_T020_aug2,V02_T020,V02,video_02.mp4,20,34.5,42.0,7.5,Family,family,individual_sign,needs_review,ocr_candidate_unverified,226,226,True,48,train
+V02_T021_aug2,V02_T021,V02,video_02.mp4,21,42.5,46.0,3.5,Strong,strong,individual_sign,needs_review,ocr_candidate_unverified,106,106,True,123,train
+V04_T004_aug2,V04_T004,V04,video_04.mp4,4,3.0,3.5,0.5,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,20,train
+V04_T008_aug2,V04_T008,V04,video_04.mp4,8,5.5,6.0,0.5,ARPITA,arpita,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,27,train
+V04_T009_aug2,V04_T009,V04,video_04.mp4,9,6.5,7.0,0.5,it's time to learn,it's time to learn,multi_sign_phrase,needs_review,ocr_candidate_unverified,16,16,True,74,train
+V04_T012_aug2,V04_T012,V04,video_04.mp4,12,14.0,15.0,1.0,DFor,dfor,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,43,train
+V04_T013_aug2,V04_T013,V04,video_04.mp4,13,15.5,17.5,2.0,Dinner,dinner,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,44,train
+V04_T014_aug2,V04_T014,V04,video_04.mp4,14,18.0,21.0,3.0,D for Dinner,d for dinner,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,39,train
+V04_T021_aug2,V04_T021,V04,video_04.mp4,21,28.0,33.5,5.5,Efor Elephant,efor elephant,individual_sign,needs_review,ocr_candidate_unverified,166,163,True,47,train
+V04_T028_aug2,V04_T028,V04,video_04.mp4,28,38.0,42.0,4.0,Fox,fox,individual_sign,needs_review,ocr_candidate_unverified,121,121,True,53,train
+V04_T036_aug2,V04_T036,V04,video_04.mp4,36,55.0,56.5,1.5,Gfor,gfor,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,57,train
+V04_T037_aug2,V04_T037,V04,video_04.mp4,37,57.0,58.0,1.0,Gift,gift,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,58,train
+V04_T038_aug2,V04_T038,V04,video_04.mp4,38,59.0,64.0,5.0,Let' s Make H,let' s make h,multi_sign_phrase,needs_review,ocr_candidate_unverified,151,151,True,85,train
+V04_T041_aug2,V04_T041,V04,video_04.mp4,41,65.0,67.0,2.0,Happy Coy,happy coy,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,62,train
+V04_T047_aug2,V04_T047,V04,video_04.mp4,47,70.5,71.5,1.0,Youare Awesome,youare awesome,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,161,train
+V05_T005_aug2,V05_T005,V05,video_05.mp4,5,3.84,4.0,0.16,will,will,individual_sign,needs_review,ocr_candidate_unverified,5,5,True,149,train
+V05_T006_aug2,V05_T006,V05,video_05.mp4,6,4.32,5.28,0.96,Will teach you,will teach you,multi_sign_phrase,needs_review,ocr_candidate_unverified,25,25,True,150,train
+V05_T007_aug2,V05_T007,V05,video_05.mp4,7,5.76,6.0,0.24,How,how,individual_sign,needs_review,ocr_candidate_unverified,7,7,True,64,train
+V05_T009_aug2,V05_T009,V05,video_05.mp4,9,6.72,7.2,0.48,How to Spell,how to spell,multi_sign_phrase,needs_review,ocr_candidate_unverified,13,13,True,66,train
+V05_T010_aug2,V05_T010,V05,video_05.mp4,10,7.68,10.0,2.32,ILOVE U For ur CRUSH,ilove u for ur crush,multi_sign_phrase,needs_review,ocr_candidate_unverified,59,59,True,72,train
+V05_T012_aug2,V05_T012,V05,video_05.mp4,12,17.28,20.64,3.36,0,0,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,0,train
+V05_T014_aug2,V05_T014,V05,video_05.mp4,14,22.0,22.56,0.56,FV,fv,individual_sign,needs_review,ocr_candidate_unverified,15,15,True,56,train
+V05_T016_aug2,V05_T016,V05,video_05.mp4,16,26.4,29.76,3.36,E,e,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,46,train
+V05_T019_aug2,V05_T019,V05,video_05.mp4,19,32.0,35.0,3.0,Y,y,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,153,train
+V05_T022_aug2,V05_T022,V05,video_05.mp4,22,39.36,44.0,4.64,U,u,individual_sign,needs_review,ocr_candidate_unverified,117,117,True,137,train
+V05_T024_aug2,V05_T024,V05,video_05.mp4,24,45.6,49.0,3.4,Love,love,individual_sign,needs_review,ocr_candidate_unverified,86,86,True,87,train
+V05_T026_aug2,V05_T026,V05,video_05.mp4,26,49.44,52.8,3.36,U,u,individual_sign,needs_review,ocr_candidate_unverified,85,85,True,137,train
+V05_T028_aug2,V05_T028,V05,video_05.mp4,28,53.0,54.24,1.24,Watch this REEL again,watch this reel again,multi_sign_phrase,needs_review,ocr_candidate_unverified,32,32,True,145,train
+V06_T007_aug2,V06_T007,V06,video_06.mp4,7,6.0,6.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,49,train
+V06_T008_aug2,V06_T008,V06,video_06.mp4,8,7.0,7.5,0.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,50,train
+V06_T010_aug2,V06_T010,V06,video_06.mp4,10,9.0,9.5,0.5,for,for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,49,train
+V06_T011_aug2,V06_T011,V06,video_06.mp4,11,10.0,11.5,1.5,for ICE,for ice,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,50,train
+V06_T013_aug2,V06_T013,V06,video_06.mp4,13,15.0,17.0,2.0,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,77,train
+V06_T015_aug2,V06_T015,V06,video_06.mp4,15,20.0,20.5,0.5,J for JUICE,j for juice,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,77,train
+V06_T016_aug2,V06_T016,V06,video_06.mp4,16,22.0,28.5,6.5,K,k,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,78,train
+V06_T017_aug2,V06_T017,V06,video_06.mp4,17,29.0,29.5,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,79,train
+V06_T018_aug2,V06_T018,V06,video_06.mp4,18,30.0,31.5,1.5,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,46,28,True,80,train
+V06_T019_aug2,V06_T019,V06,video_06.mp4,19,32.0,34.0,2.0,K,k,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,78,train
+V06_T020_aug2,V06_T020,V06,video_06.mp4,20,34.5,35.0,0.5,K for,k for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,79,train
+V06_T021_aug2,V06_T021,V06,video_06.mp4,21,35.5,36.5,1.0,K for KING,k for king,individual_sign,needs_review,ocr_candidate_unverified,31,21,True,80,train
+V06_T022_aug2,V06_T022,V06,video_06.mp4,22,38.0,40.0,2.0,L,l,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,81,train
+V06_T023_aug2,V06_T023,V06,video_06.mp4,23,40.5,41.0,0.5,L for,l for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,82,train
+V06_T024_aug2,V06_T024,V06,video_06.mp4,24,41.5,42.5,1.0,for LEMON,for lemon,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,51,train
+V06_T026_aug2,V06_T026,V06,video_06.mp4,26,45.0,46.5,1.5,L for LEMON,l for lemon,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,83,train
+V06_T029_aug2,V06_T029,V06,video_06.mp4,29,50.0,52.0,2.0,BELIEVE,believe,individual_sign,needs_review,ocr_candidate_unverified,61,52,True,32,train
+V08_T004_aug2,V08_T004,V08,video_08.mp4,4,5.5,9.0,3.5,Q,q,individual_sign,needs_review,ocr_candidate_unverified,106,106,True,111,train
+V08_T006_aug2,V08_T006,V08,video_08.mp4,6,10.0,11.0,1.0,Q FOR| QUEEN,q for| queen,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,20,True,112,train
+V08_T007_aug2,V08_T007,V08,video_08.mp4,7,12.0,18.0,6.0,R,r,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,113,train
+V08_T008_aug2,V08_T008,V08,video_08.mp4,8,18.5,19.0,0.5,R FOR,r for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,114,train
+V08_T009_aug2,V08_T009,V08,video_08.mp4,9,19.5,20.5,1.0,R FOR RAIN,r for rain,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,115,train
+V08_T010_aug2,V08_T010,V08,video_08.mp4,10,21.5,26.0,4.5,5,5,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,9,train
+V08_T011_aug2,V08_T011,V08,video_08.mp4,11,26.5,27.5,1.0,5 FOR,5 for,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,10,train
+V08_T012_aug2,V08_T012,V08,video_08.mp4,12,28.0,32.5,4.5,5 FOR SUN,5 for sun,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,11,train
+V08_T013_aug2,V08_T013,V08,video_08.mp4,13,33.0,37.0,4.0,T,t,individual_sign,needs_review,ocr_candidate_unverified,121,121,True,126,train
+V08_T014_aug2,V08_T014,V08,video_08.mp4,14,37.5,38.0,0.5,T FOR,t for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,127,train
+V08_T015_aug2,V08_T015,V08,video_08.mp4,15,38.5,40.0,1.5,T FOR THANK YOU,t for thank you,multi_sign_phrase,needs_review,ocr_candidate_unverified,46,46,True,128,train
+V08_T018_aug2,V08_T018,V08,video_08.mp4,18,43.0,44.0,1.0,NEVER,never,individual_sign,needs_review,ocr_candidate_unverified,31,26,True,99,train
+V08_T019_aug2,V08_T019,V08,video_08.mp4,19,44.5,48.5,4.0,NEVER GIVE UP,never give up,multi_sign_phrase,needs_review,ocr_candidate_unverified,121,102,True,100,train
+V09_T002_aug2,V09_T002,V09,video_09.mp4,2,1.5,2.0,0.5,Silent,silent,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,121,train
+V09_T006_aug2,V09_T006,V09,video_09.mp4,6,6.0,7.5,1.5,U,u,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,137,train
+V09_T010_aug2,V09_T010,V09,video_09.mp4,10,9.0,10.0,1.0,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,138,train
+V09_T012_aug2,V09_T012,V09,video_09.mp4,12,10.5,11.5,1.0,U,u,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,137,train
+V09_T015_aug2,V09_T015,V09,video_09.mp4,15,12.5,14.0,1.5,U For UMBRELLA,u for umbrella,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,138,train
+V09_T018_aug2,V09_T018,V09,video_09.mp4,18,15.5,17.0,1.5,V,v,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,139,train
+V09_T023_aug2,V09_T023,V09,video_09.mp4,23,19.5,20.5,1.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,140,train
+V09_T024_aug2,V09_T024,V09,video_09.mp4,24,21.0,22.0,1.0,V,v,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,139,train
+V09_T028_aug2,V09_T028,V09,video_09.mp4,28,23.5,25.5,2.0,V For VICTORY,v for victory,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,140,train
+V09_T030_aug2,V09_T030,V09,video_09.mp4,30,27.5,30.5,3.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,141,train
+V09_T034_aug2,V09_T034,V09,video_09.mp4,34,32.0,34.5,2.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,143,train
+V09_T037_aug2,V09_T037,V09,video_09.mp4,37,35.0,36.0,1.0,W,w,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,141,train
+V09_T038_aug2,V09_T038,V09,video_09.mp4,38,36.5,37.0,0.5,W For,w for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,142,train
+V09_T039_aug2,V09_T039,V09,video_09.mp4,39,37.5,39.0,1.5,W For WATER,w for water,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,143,train
+V09_T043_aug2,V09_T043,V09,video_09.mp4,43,41.5,42.0,0.5,AM,am,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,22,train
+V09_T046_aug2,V09_T046,V09,video_09.mp4,46,43.0,43.5,0.5,PROUD,proud,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,110,train
+V09_T048_aug2,V09_T048,V09,video_09.mp4,48,44.5,47.0,2.5,am Proud of you,am proud of you,multi_sign_phrase,needs_review,ocr_candidate_unverified,76,76,True,23,train
+V12_T005_aug2,V12_T005,V12,video_12.mp4,5,3.5,4.0,0.5,Twll,twll,individual_sign,needs_review,ocr_candidate_unverified,16,14,True,136,train
+V12_T008_aug2,V12_T008,V12,video_12.mp4,8,5.5,6.0,0.5,You how,you how,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,158,train
+V12_T011_aug2,V12_T011,V12,video_12.mp4,11,7.5,8.0,0.5,My,my,individual_sign,needs_review,ocr_candidate_unverified,16,15,True,93,train
+V12_T013_aug2,V12_T013,V12,video_12.mp4,13,9.0,10.0,1.0,Name,name,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,98,train
+V12_T014_aug2,V12_T014,V12,video_12.mp4,14,10.5,11.0,0.5,Is,is,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,73,train
+V12_T015_aug2,V12_T015,V12,video_12.mp4,15,11.5,13.5,2.0,Spell Your Name,spell your name,multi_sign_phrase,needs_review,ocr_candidate_unverified,61,61,True,122,train
+V12_T016_aug2,V12_T016,V12,video_12.mp4,16,11.5,16.0,4.5,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,136,136,True,94,train
+V12_T017_aug2,V12_T017,V12,video_12.mp4,17,16.5,17.0,0.5,A,a,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,17,train
+V12_T018_aug2,V12_T018,V12,video_12.mp4,18,17.5,20.5,3.0,A-R,a-r,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,20,train
+V12_T023_aug2,V12_T023,V12,video_12.mp4,23,24.0,25.0,1.0,My Name Is,my name is,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,True,94,train
+V12_T025_aug2,V12_T025,V12,video_12.mp4,25,26.5,31.0,4.5,ARP,arp,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,26,train
+V14_T008_aug2,V14_T008,V14,video_14.mp4,8,4.5,7.0,2.5,DAYS,days,individual_sign,needs_review,ocr_candidate_unverified,76,65,True,41,train
+V14_T009_aug2,V14_T009,V14,video_14.mp4,9,7.5,8.5,1.0,DAYS 0F WEEK,days 0f week,multi_sign_phrase,needs_review,ocr_candidate_unverified,31,31,True,42,train
+V14_T010_aug2,V14_T010,V14,video_14.mp4,10,9.5,18.0,8.5,MONDAY,monday,individual_sign,needs_review,ocr_candidate_unverified,256,256,True,92,train
+V14_T015_aug2,V14_T015,V14,video_14.mp4,15,18.5,26.5,8.0,TUESDAY,tuesday,individual_sign,needs_review,ocr_candidate_unverified,241,241,True,135,train
+V14_T019_aug2,V14_T019,V14,video_14.mp4,19,27.0,33.0,6.0,WEDNESDAY,wednesday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,148,train
+V14_T022_aug2,V14_T022,V14,video_14.mp4,22,33.5,39.5,6.0,THURSDAY,thursday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,132,train
+V14_T026_aug2,V14_T026,V14,video_14.mp4,26,40.0,46.0,6.0,FRIDAY,friday,individual_sign,needs_review,ocr_candidate_unverified,181,181,True,54,train
+V14_T031_aug2,V14_T031,V14,video_14.mp4,31,46.5,52.0,5.5,SATURDAY,saturday,individual_sign,needs_review,ocr_candidate_unverified,166,166,True,117,train
+V14_T038_aug2,V14_T038,V14,video_14.mp4,38,52.5,55.5,3.0,SUNDAY,sunday,individual_sign,needs_review,ocr_candidate_unverified,91,91,True,125,train
+V16_T008_aug2,V16_T008,V16,video_16.mp4,8,3.0,4.0,1.0,Today,today,individual_sign,needs_review,ocr_candidate_unverified,26,23,True,133,train
+V16_T012_aug2,V16_T012,V16,video_16.mp4,12,5.76,6.24,0.48,You some,you some,individual_sign,needs_review,ocr_candidate_unverified,13,13,True,160,train
+V16_T013_aug2,V16_T013,V16,video_16.mp4,13,6.72,9.6,2.88,Common Emotion,common emotion,individual_sign,needs_review,ocr_candidate_unverified,73,73,True,37,train
+V16_T018_aug2,V16_T018,V16,video_16.mp4,18,11.52,20.16,8.64,Happy,happy,individual_sign,needs_review,ocr_candidate_unverified,217,217,True,61,train
+V16_T020_aug2,V16_T020,V16,video_16.mp4,20,12.96,13.44,0.48,2,2,individual_sign,needs_review,ocr_candidate_unverified,13,13,True,4,train
+V16_T025_aug2,V16_T025,V16,video_16.mp4,25,16.32,17.0,0.68,2,2,individual_sign,needs_review,ocr_candidate_unverified,18,18,True,4,train
+V16_T026_aug2,V16_T026,V16,video_16.mp4,26,18.24,20.16,1.92,2,2,individual_sign,needs_review,ocr_candidate_unverified,49,49,True,4,train
+V16_T028_aug2,V16_T028,V16,video_16.mp4,28,21.0,27.0,6.0,Sad,sad,individual_sign,needs_review,ocr_candidate_unverified,151,151,True,116,train
+V16_T029_aug2,V16_T029,V16,video_16.mp4,29,21.12,22.08,0.96,MANAd Sad,manad sad,individual_sign,needs_review,ocr_candidate_unverified,25,25,True,91,train
+V16_T034_aug2,V16_T034,V16,video_16.mp4,34,27.36,34.08,6.72,Angry,angry,individual_sign,needs_review,ocr_candidate_unverified,169,169,True,24,train
+V16_T036_aug2,V16_T036,V16,video_16.mp4,36,28.0,28.32,0.32,AJA Angry,aja angry,individual_sign,needs_review,ocr_candidate_unverified,9,9,True,21,train
+V16_T042_aug2,V16_T042,V16,video_16.mp4,42,36.48,39.36,2.88,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,73,73,True,119,train
+V16_T045_aug2,V16_T045,V16,video_16.mp4,45,40.8,45.12,4.32,Shocked,shocked,individual_sign,needs_review,ocr_candidate_unverified,109,109,True,119,train
+V16_T049_aug2,V16_T049,V16,video_16.mp4,49,45.6,50.88,5.28,Scared,scared,individual_sign,needs_review,ocr_candidate_unverified,133,133,True,118,train
+V17_T007_aug2,V17_T007,V17,video_17.mp4,7,4.0,14.5,10.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,316,316,True,88,train
+V17_T010_aug2,V17_T010,V17,video_17.mp4,10,7.0,7.5,0.5,@oMow,@omow,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,16,train
+V17_T014_aug2,V17_T014,V17,video_17.mp4,14,15.0,15.5,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,89,train
+V17_T016_aug2,V17_T016,V17,video_17.mp4,16,16.0,17.0,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,90,train
+V17_T019_aug2,V17_T019,V17,video_17.mp4,19,17.5,20.0,2.5,M,m,individual_sign,needs_review,ocr_candidate_unverified,76,76,True,88,train
+V17_T023_aug2,V17_T023,V17,video_17.mp4,23,20.5,21.0,0.5,M For,m for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,89,train
+V17_T024_aug2,V17_T024,V17,video_17.mp4,24,21.5,22.5,1.0,M For MANGO,m for mango,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,90,train
+V17_T028_aug2,V17_T028,V17,video_17.mp4,28,23.5,28.0,4.5,N,n,individual_sign,needs_review,ocr_candidate_unverified,136,136,True,95,train
+V17_T030_aug2,V17_T030,V17,video_17.mp4,30,28.5,30.0,1.5,N For,n for,individual_sign,needs_review,ocr_candidate_unverified,46,44,True,96,train
+V17_T033_aug2,V17_T033,V17,video_17.mp4,33,30.5,31.0,0.5,For NOSE,for nose,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,52,train
+V17_T035_aug2,V17_T035,V17,video_17.mp4,35,33.0,35.0,2.0,N,n,individual_sign,needs_review,ocr_candidate_unverified,61,61,True,95,train
+V17_T039_aug2,V17_T039,V17,video_17.mp4,39,36.0,37.0,1.0,N For NOSE,n for nose,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,97,train
+V17_T041_aug2,V17_T041,V17,video_17.mp4,41,40.5,41.0,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,1,train
+V17_T042_aug2,V17_T042,V17,video_17.mp4,42,41.5,43.0,1.5,O For ORANGE,o for orange,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,105,train
+V17_T045_aug2,V17_T045,V17,video_17.mp4,45,45.0,45.5,0.5,0 For,0 for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,1,train
+V17_T047_aug2,V17_T047,V17,video_17.mp4,47,47.5,55.0,7.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,226,226,True,107,train
+V17_T052_aug2,V17_T052,V17,video_17.mp4,52,56.0,57.5,1.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,109,train
+V17_T055_aug2,V17_T055,V17,video_17.mp4,55,58.0,64.5,6.5,P,p,individual_sign,needs_review,ocr_candidate_unverified,196,196,True,107,train
+V17_T058_aug2,V17_T058,V17,video_17.mp4,58,65.0,65.5,0.5,P For,p for,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,108,train
+V17_T062_aug2,V17_T062,V17,video_17.mp4,62,66.0,66.5,0.5,P For PEN,p for pen,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,109,train
+V17_T072_aug2,V17_T072,V17,video_17.mp4,72,70.5,72.0,1.5,You Matter,you matter,individual_sign,needs_review,ocr_candidate_unverified,46,46,True,159,train
+V17_T076_aug2,V17_T076,V17,video_17.mp4,76,72.5,73.5,1.0,You,you,individual_sign,needs_review,ocr_candidate_unverified,31,31,True,156,train
+V17_T081_aug2,V17_T081,V17,video_17.mp4,81,74.0,74.5,0.5,You MATTER,you matter,individual_sign,needs_review,ocr_candidate_unverified,16,16,True,159,train

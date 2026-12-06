@@ -1,0 +1,40 @@
+{
+  "sequence_length": 30,
+  "num_features_per_frame": 140,
+  "feature_layout": {
+    "left_wrist_xyz": [
+      0,
+      3
+    ],
+    "right_wrist_xyz": [
+      3,
+      6
+    ],
+    "inter_hand_displacement_and_dist": [
+      6,
+      10
+    ],
+    "left_palm_normalized_21x3": [
+      10,
+      73
+    ],
+    "right_palm_normalized_21x3": [
+      73,
+      136
+    ],
+    "masks_frame_left_right_both": [
+      136,
+      140
+    ]
+  },
+  "include_phrases": true,
+  "min_samples_detected": 2,
+  "min_hand_frames": 5,
+  "split_grouping": "video_id",
+  "train_augmentation_copies": 2,
+  "augmentation_applied_to": [
+    "train"
+  ],
+  "horizontal_flip_applied": false,
+  "random_seed": 42
+}

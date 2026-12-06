@@ -1,0 +1,17 @@
+{
+  "total_videos": 17,
+  "succeeded_videos": 17,
+  "failed_videos": 0,
+  "total_raw_ocr_detections": 3174,
+  "total_tracked_intervals": 720,
+  "individual_sign_intervals": 240,
+  "multi_sign_phrase_intervals": 28,
+  "introductory_intervals": 70,
+  "instruction_intervals": 37,
+  "demonstration_note_intervals": 25,
+  "uncertain_intervals": 320,
+  "needs_review_intervals": 348,
+  "candidate_sign_intervals": 240,
+  "likely_non_sign_intervals": 132,
+  "failures": []
+}
