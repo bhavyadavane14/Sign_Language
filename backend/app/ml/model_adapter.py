@@ -12,15 +12,21 @@ import logging
 import string
 import joblib
 from typing import Optional, Dict, Any, List
+from pathlib import Path
 
 import numpy as np
+
+from app.ml.temporal_adapter import TemporalSignAdapter, NUM_TEMPORAL_FEATURES
 
 logger = logging.getLogger(__name__)
 
 # Base paths
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
-# Trained Random Forest Model Artifacts
+# Validated temporal bundle directory (Experiments 3 & 4)
+DEFAULT_TEMPORAL_DIR = os.path.join(PROJECT_ROOT, "backend", "model", "signx_temporal")
+
+# Trained Random Forest Model Artifacts (legacy fallback preserved until temporal model passes validation)
 RF_MODEL_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "trained_model", "sign_language_rf_model.joblib")
 CLASSES_JSON_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "classes.json")
 EVAL_METRICS_PATH = os.path.join(PROJECT_ROOT, "backend", "model", "trained_model", "evaluation_metrics.json")
@@ -42,9 +48,30 @@ class ModelAdapter:
     Loads and runs the trained Random Forest classifier or deep learning models.
     """
 
-    def __init__(self, model_path: Optional[str] = None):
+    def __init__(self, model_path: Optional[str] = None, temporal_dir: Optional[str] = None):
         self.model_path = model_path
+        if temporal_dir is not None:
+            self.temporal_dir = temporal_dir
+        elif os.environ.get("SIGNX_TEMPORAL_MODEL_DIR"):
+            self.temporal_dir = os.environ["SIGNX_TEMPORAL_MODEL_DIR"]
+        else:
+            self.temporal_dir = DEFAULT_TEMPORAL_DIR
+            try:
+                from app.core.config import settings
+                cfg_dir = getattr(settings, "SIGNX_TEMPORAL_MODEL_DIR", "")
+                if cfg_dir:
+                    p = Path(cfg_dir)
+                    if not p.is_absolute():
+                        cand = Path(PROJECT_ROOT) / "backend" / p
+                        if not cand.exists():
+                            cand = Path(PROJECT_ROOT) / p
+                        self.temporal_dir = str(cand)
+                    else:
+                        self.temporal_dir = str(p)
+            except Exception:
+                pass
         self.model = None
+        self.temporal_adapter: Optional[TemporalSignAdapter] = None
         self.classes: List[str] = []
         self.is_loaded: bool = False
         self._framework: str = "scikit-learn"
@@ -52,7 +79,7 @@ class ModelAdapter:
         self._mean: Optional[np.ndarray] = None
         self._std: Optional[np.ndarray] = None
         self._history_buffer: List[np.ndarray] = []
-        
+
         self.load_model()
 
     def _load_classes_from_json(self) -> bool:
@@ -73,11 +100,36 @@ class ModelAdapter:
         """
         Load the trained model.
         Priority:
-        1. Trained Random Forest (sign_language_rf_model.joblib)
-        2. PyTorch Bi-LSTM (isl_bilstm_best.pth)
-        3. TensorFlow .h5 model
+        1. Validated SignX-AI-Lab temporal bundle (signx_temporal_model.pt + class_mapping.json)
+        2. Existing legacy Random Forest (sign_language_rf_model.joblib)
+        3. Legacy TensorFlow .h5 if explicitly provided
         """
-        # 1. Primary: Load trained Random Forest model
+        # 1. Validated temporal LSTM/GRU bundle (only loaded when present & explicitly valid)
+        candidate_temporal_dir = self.temporal_dir
+        if self.model_path and os.path.isdir(self.model_path):
+            candidate_temporal_dir = self.model_path
+        elif self.model_path and self.model_path.endswith(".pt"):
+            candidate_temporal_dir = str(Path(self.model_path).parent)
+
+        skip_temporal = bool(self.model_path and self.model_path.endswith(".joblib"))
+        if not skip_temporal and candidate_temporal_dir and os.path.exists(candidate_temporal_dir):
+            t_adapter = TemporalSignAdapter(candidate_temporal_dir)
+            if t_adapter.is_loaded:
+                self.temporal_adapter = t_adapter
+                self.model = t_adapter.model
+                self.classes = list(t_adapter.classes)
+                self.is_loaded = True
+                self._framework = "signx_temporal"
+                self._model_format = f".pt ({t_adapter.architecture})"
+                self.model_path = str(Path(candidate_temporal_dir) / "signx_temporal_model.pt")
+                logger.info(
+                    "Loaded validated temporal %s bundle (%d classes)",
+                    t_adapter.architecture.upper(),
+                    len(self.classes),
+                )
+                return True
+
+        # 2. Fallback: Load existing Random Forest model (preserved intact)
         target_rf = self.model_path if (self.model_path and self.model_path.endswith(".joblib")) else RF_MODEL_PATH
         if os.path.exists(target_rf):
             try:
@@ -168,16 +220,47 @@ class ModelAdapter:
 
         return False
 
+    def predict_temporal(
+        self, seq_tx139: np.ndarray, valid_len: int, mask_t: np.ndarray
+    ) -> Optional[np.ndarray]:
+        """Run temporal sequence prediction via the validated SignX temporal adapter."""
+        if self._framework != "signx_temporal" or self.temporal_adapter is None:
+            return None
+        return self.temporal_adapter.predict_sequence(seq_tx139, valid_len, mask_t)
+
     def predict(self, features: np.ndarray) -> Optional[np.ndarray]:
         """
         Run inference on preprocessed landmark features.
-        Accepts: 72-feature invariant vector, 63-feature hand landmarks, or body sequence.
+        Accepts: 72-feature invariant vector, temporal (T, 139) sequence, or legacy fallback vectors.
         """
         if not self.is_loaded or self.model is None:
             return None
 
         try:
             feat = np.asarray(features, dtype=np.float32)
+
+            if self._framework == "signx_temporal" and self.temporal_adapter is not None:
+                if feat.ndim == 1:
+                    if len(feat) != NUM_TEMPORAL_FEATURES:
+                        return None
+                    t_max = self.temporal_adapter.max_seq_len
+                    seq = np.zeros((t_max, NUM_TEMPORAL_FEATURES), dtype=np.float32)
+                    seq[0] = feat
+                    mask = np.arange(t_max) < 1
+                    return self.temporal_adapter.predict_sequence(seq, 1, mask)
+                elif feat.ndim == 2 and feat.shape[1] == NUM_TEMPORAL_FEATURES:
+                    valid_mask = np.any(feat != 0.0, axis=1)
+                    valid_len = int(np.where(valid_mask)[0][-1] + 1) if np.any(valid_mask) else 0
+                    t_max = self.temporal_adapter.max_seq_len
+                    if feat.shape[0] != t_max:
+                        padded = np.zeros((t_max, NUM_TEMPORAL_FEATURES), dtype=np.float32)
+                        use_n = min(feat.shape[0], t_max)
+                        padded[:use_n] = feat[:use_n]
+                        feat = padded
+                        valid_len = min(valid_len, use_n)
+                    mask = np.arange(t_max) < valid_len
+                    return self.temporal_adapter.predict_sequence(feat, valid_len, mask)
+                return None
 
             # 1. Random Forest inference
             if self._framework == "scikit-learn":
@@ -242,9 +325,37 @@ class ModelAdapter:
         return None
 
     def get_model_info(self) -> Dict[str, Any]:
-        if self._framework == "scikit-learn":
+        if self._framework == "signx_temporal" and self.temporal_adapter is not None:
+            metrics = self.temporal_adapter.experiment_metrics or {}
+            test_m = metrics.get("test_metrics", {})
+            acc_val = test_m.get("accuracy")
+            acc_str = f"{acc_val * 100:.2f}% (Verified held-out test)" if isinstance(acc_val, (int, float)) else "Pending Colab test report"
             return {
-                "model_type": "Random Forest Classifier (Video Demonstration Trained)",
+                "model_type": f"Masked Bidirectional {self.temporal_adapter.architecture.upper()} (Approved Temporal Model)",
+                "framework": "signx_temporal",
+                "model_format": self._model_format,
+                "input_type": f"Two-hand 3D palm-normalized sequence (max {self.temporal_adapter.max_seq_len} frames x {NUM_TEMPORAL_FEATURES} features)",
+                "preprocessing": "Wrist-relative 3D palm-scale normalization + pack_padded_sequence masking",
+                "num_classes": len(self.classes),
+                "supported_classes": self.classes,
+                "model_status": "loaded" if self.is_loaded else "not_loaded",
+                "temporal_model_ready": bool(self.is_loaded),
+                "deployment_mode": "production_validated_temporal",
+                "accuracy": acc_str,
+                "single_signer_warning": self.temporal_adapter.single_signer,
+            }
+        elif self._framework == "scikit-learn":
+            acc_str = "Unavailable"
+            if os.path.exists(EVAL_METRICS_PATH):
+                try:
+                    with open(EVAL_METRICS_PATH, "r", encoding="utf-8") as f:
+                        ev = json.load(f)
+                    if isinstance(ev.get("accuracy"), (int, float)):
+                        acc_str = f"{ev['accuracy'] * 100:.2f}% (Legacy video split metrics on disk)"
+                except Exception:
+                    pass
+            return {
+                "model_type": "Random Forest Classifier (Legacy Fallback)",
                 "framework": "scikit-learn",
                 "model_format": self._model_format,
                 "input_type": "MediaPipe Hand Landmarks (72-feature invariant biomechanical vector)",
@@ -252,7 +363,9 @@ class ModelAdapter:
                 "num_classes": len(self.classes),
                 "supported_classes": self.classes,
                 "model_status": "loaded" if self.is_loaded else "not_loaded",
-                "accuracy": "95.12% (Held-out video test split)",
+                "temporal_model_ready": False,
+                "deployment_mode": "development_legacy_fallback",
+                "accuracy": acc_str,
             }
         elif self._framework == "pytorch":
             return {

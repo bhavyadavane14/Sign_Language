@@ -1,54 +1,99 @@
 """
 SIGNX API - Translator Routes
 ===============================
-Endpoints for sign language translation and model information.
+Endpoints for sign language translation, sequence inference, and model information.
 """
 
 import logging
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from typing import Optional, Any, List
 
 from app.ml.inference import get_inference_engine
+from app.schemas.translation import FrameRequest, TranslationPredictionResponse
+from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["translator"])
 
 
-class FrameRequest(BaseModel):
-    """Request body for single frame or landmark translation."""
-    frame: Optional[str] = None
-    image: Optional[str] = None
-    landmarks: Optional[Any] = None
-    session_id: Optional[str] = None
-
-
 class SessionResetRequest(BaseModel):
     """Request body for session reset."""
+
     session_id: Optional[str] = None
 
 
-@router.post("/translate/frame")
-@router.post("/translate/predict")
+def _validate_non_empty_landmark_shape(landmarks: object) -> None:
+    """Reject clearly malformed non-empty landmark arrays with HTTP 422."""
+    if not isinstance(landmarks, list) or len(landmarks) == 0:
+        return
+    # Nested hands list: [[21 pts], ...]
+    if isinstance(landmarks[0], list) and (len(landmarks[0]) > 0 and isinstance(landmarks[0][0], (dict, list))):
+        for h in landmarks:
+            if not isinstance(h, list) or len(h) != 21:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Expected 21 landmarks per hand, got {len(h) if isinstance(h, list) else type(h).__name__}",
+                )
+        return
+    if len(landmarks) != 21:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Expected 21 landmarks per hand, got {len(landmarks)}",
+        )
+
+
+@router.post("/translate/frame", response_model=TranslationPredictionResponse)
+@router.post("/translate/predict", response_model=TranslationPredictionResponse)
 async def translate_frame(request: FrameRequest):
-    """
-    Translate a single camera frame or landmark array.
-    
-    Receives base64 image or pre-extracted landmarks, runs the trained
-    high-accuracy model pipeline, and returns prediction.
-    """
+    """Translate a camera frame, landmark payload, or full landmark sequence."""
     try:
         engine = get_inference_engine()
-        if request.landmarks is not None and len(request.landmarks) > 0:
-            result = engine.process_landmarks(request.landmarks)
-            return result
+
+        if request.sequence is not None:
+            if len(request.sequence) == 0:
+                raise HTTPException(status_code=422, detail="Sequence must not be empty")
+            return engine.process_sequence(
+                request.sequence,
+                session_id=request.session_id,
+                confidence_threshold=request.confidence_threshold,
+            )
+
+        if request.landmarks is not None:
+            _validate_non_empty_landmark_shape(request.landmarks)
+        if request.left_hand is not None and isinstance(request.left_hand, list) and len(request.left_hand) > 0:
+            _validate_non_empty_landmark_shape(request.left_hand)
+        if request.right_hand is not None and isinstance(request.right_hand, list) and len(request.right_hand) > 0:
+            _validate_non_empty_landmark_shape(request.right_hand)
+
+        has_landmarks_payload = (
+            request.hands is not None
+            or request.left_hand is not None
+            or request.right_hand is not None
+            or (request.landmarks is not None and isinstance(request.landmarks, list))
+        )
+        if has_landmarks_payload:
+            return engine.process_landmarks(
+                landmarks_input=request.landmarks,
+                hands_input=request.hands,
+                left_hand_input=request.left_hand,
+                right_hand_input=request.right_hand,
+                session_id=request.session_id,
+                confidence_threshold=request.confidence_threshold,
+            )
 
         raw_image = request.frame or request.image
         if not raw_image:
-            raise HTTPException(status_code=400, detail="No frame, image, or landmarks provided")
+            raise HTTPException(
+                status_code=400,
+                detail="No frame, image, landmarks, or sequence provided",
+            )
 
-        result = engine.process_frame(raw_image)
-        return result
+        return engine.process_frame(
+            raw_image,
+            session_id=request.session_id,
+            confidence_threshold=request.confidence_threshold,
+        )
 
     except HTTPException:
         raise
@@ -57,24 +102,44 @@ async def translate_frame(request: FrameRequest):
         raise HTTPException(status_code=500, detail="Translation processing failed")
 
 
+@router.post("/translate/sequence", response_model=TranslationPredictionResponse)
+async def translate_sequence(request: FrameRequest):
+    """Run batch temporal sequence inference on an ordered list of hand landmark frames."""
+    try:
+        if request.sequence is None or len(request.sequence) == 0:
+            raise HTTPException(
+                status_code=422, detail="Field 'sequence' must be a non-empty list of landmark frames"
+            )
+        engine = get_inference_engine()
+        return engine.process_sequence(
+            request.sequence,
+            session_id=request.session_id,
+            confidence_threshold=request.confidence_threshold,
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Sequence translation error: {e}")
+        raise HTTPException(status_code=500, detail="Sequence translation processing failed")
+
+
 @router.post("/translate/session/reset")
 async def reset_session(request: SessionResetRequest):
-    """Reset the translation session (clear sentence builder)."""
+    """Reset the translation session (clear sentence builder & temporal buffer)."""
     try:
         engine = get_inference_engine()
-        result = engine.reset_session()
-        return result
+        return engine.reset_session(session_id=request.session_id)
     except Exception as e:
         logger.error(f"Session reset error: {e}")
         raise HTTPException(status_code=500, detail="Session reset failed")
 
 
 @router.get("/translate/status")
-async def get_translation_status():
+async def get_translation_status(session_id: Optional[str] = None):
     """Get the current translation engine status."""
     try:
         engine = get_inference_engine()
-        return engine.get_status()
+        return engine.get_status(session_id=session_id)
     except Exception as e:
         logger.error(f"Status error: {e}")
         raise HTTPException(status_code=500, detail="Failed to get status")
@@ -82,18 +147,11 @@ async def get_translation_status():
 
 @router.get("/model/info")
 async def get_model_info():
-    """
-    Get model information for the Model Information page.
-    
-    Returns actual model details — does NOT invent accuracy claims.
-    """
+    """Return actual loaded model details without inventing accuracy claims."""
     try:
         engine = get_inference_engine()
         model_info = engine.model_adapter.get_model_info()
-        return {
-            "success": True,
-            **model_info,
-        }
+        return {"success": True, **model_info}
     except Exception as e:
         logger.error(f"Model info error: {e}")
         return {
@@ -105,12 +163,7 @@ async def get_model_info():
 
 @router.get("/isl/resources")
 async def get_isl_resources():
-    """
-    Get ISL learning resources and references.
-    
-    Returns links to official ISL resources (ISLRTC).
-    Does NOT redistribute protected content.
-    """
+    """Get official ISL learning resources (ISLRTC)."""
     return {
         "resources": [
             {
@@ -134,7 +187,7 @@ async def get_isl_resources():
         ],
         "model_vocabulary": {
             "description": "Signs currently supported by the SIGNX AI model",
-            "note": "The AI model currently supports ISL alphabet (A-Z) and digits (0-9). The complete ISL vocabulary is much larger.",
+            "note": "The AI model vocabulary reflects the loaded model bundle. Full natural ISL is larger.",
             "supported_classes": 36,
             "categories": {
                 "alphabet": "A-Z (26 signs)",

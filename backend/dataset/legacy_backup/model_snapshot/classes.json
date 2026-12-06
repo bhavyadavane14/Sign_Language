@@ -1,0 +1,247 @@
+{
+  "dataset_version": "3.0.0-multi-video-comprehensive",
+  "default_classes": [
+    "A",
+    "APPLE",
+    "B",
+    "BALL",
+    "BEAUTIFUL",
+    "C",
+    "D",
+    "DINNER",
+    "E",
+    "ELEPHANT",
+    "F",
+    "FAMILY",
+    "FOX",
+    "FRIEND",
+    "G",
+    "GIFT",
+    "H",
+    "HAPPY",
+    "HELLO",
+    "HELP",
+    "I AM",
+    "LANGUAGE",
+    "LEARNING",
+    "M",
+    "MANGO",
+    "MATTER",
+    "MEET",
+    "N",
+    "NICE",
+    "NOSE",
+    "O",
+    "ORANGE",
+    "P",
+    "PEN",
+    "SIGN",
+    "STRONG",
+    "THANK YOU",
+    "WAIT",
+    "WATER",
+    "YOU"
+  ],
+  "class_metadata": {
+    "A": {
+      "display_name": "A",
+      "description": "Indian Sign Language gesture for A",
+      "category": "alphabets"
+    },
+    "APPLE": {
+      "display_name": "Apple",
+      "description": "Indian Sign Language gesture for APPLE",
+      "category": "conversation"
+    },
+    "B": {
+      "display_name": "B",
+      "description": "Indian Sign Language gesture for B",
+      "category": "alphabets"
+    },
+    "BALL": {
+      "display_name": "Ball",
+      "description": "Indian Sign Language gesture for BALL",
+      "category": "conversation"
+    },
+    "BEAUTIFUL": {
+      "display_name": "Beautiful",
+      "description": "Indian Sign Language gesture for BEAUTIFUL",
+      "category": "conversation"
+    },
+    "C": {
+      "display_name": "C",
+      "description": "Indian Sign Language gesture for C",
+      "category": "alphabets"
+    },
+    "D": {
+      "display_name": "D",
+      "description": "Indian Sign Language gesture for D",
+      "category": "alphabets"
+    },
+    "DINNER": {
+      "display_name": "Dinner",
+      "description": "Indian Sign Language gesture for DINNER",
+      "category": "conversation"
+    },
+    "E": {
+      "display_name": "E",
+      "description": "Indian Sign Language gesture for E",
+      "category": "alphabets"
+    },
+    "ELEPHANT": {
+      "display_name": "Elephant",
+      "description": "Indian Sign Language gesture for ELEPHANT",
+      "category": "conversation"
+    },
+    "F": {
+      "display_name": "F",
+      "description": "Indian Sign Language gesture for F",
+      "category": "alphabets"
+    },
+    "FAMILY": {
+      "display_name": "Family",
+      "description": "Indian Sign Language gesture for FAMILY",
+      "category": "conversation"
+    },
+    "FOX": {
+      "display_name": "Fox",
+      "description": "Indian Sign Language gesture for FOX",
+      "category": "conversation"
+    },
+    "FRIEND": {
+      "display_name": "Friend",
+      "description": "Indian Sign Language gesture for FRIEND",
+      "category": "conversation"
+    },
+    "G": {
+      "display_name": "G",
+      "description": "Indian Sign Language gesture for G",
+      "category": "alphabets"
+    },
+    "GIFT": {
+      "display_name": "Gift",
+      "description": "Indian Sign Language gesture for GIFT",
+      "category": "conversation"
+    },
+    "H": {
+      "display_name": "H",
+      "description": "Indian Sign Language gesture for H",
+      "category": "alphabets"
+    },
+    "HAPPY": {
+      "display_name": "Happy",
+      "description": "Indian Sign Language gesture for HAPPY",
+      "category": "conversation"
+    },
+    "HELLO": {
+      "display_name": "Hello",
+      "description": "Indian Sign Language gesture for HELLO",
+      "category": "conversation"
+    },
+    "HELP": {
+      "display_name": "Help",
+      "description": "Indian Sign Language gesture for HELP",
+      "category": "conversation"
+    },
+    "I AM": {
+      "display_name": "I Am",
+      "description": "Indian Sign Language gesture for I AM",
+      "category": "conversation"
+    },
+    "LANGUAGE": {
+      "display_name": "Language",
+      "description": "Indian Sign Language gesture for LANGUAGE",
+      "category": "conversation"
+    },
+    "LEARNING": {
+      "display_name": "Learning",
+      "description": "Indian Sign Language gesture for LEARNING",
+      "category": "conversation"
+    },
+    "M": {
+      "display_name": "M",
+      "description": "Indian Sign Language gesture for M",
+      "category": "alphabets"
+    },
+    "MANGO": {
+      "display_name": "Mango",
+      "description": "Indian Sign Language gesture for MANGO",
+      "category": "conversation"
+    },
+    "MATTER": {
+      "display_name": "Matter",
+      "description": "Indian Sign Language gesture for MATTER",
+      "category": "conversation"
+    },
+    "MEET": {
+      "display_name": "Meet",
+      "description": "Indian Sign Language gesture for MEET",
+      "category": "conversation"
+    },
+    "N": {
+      "display_name": "N",
+      "description": "Indian Sign Language gesture for N",
+      "category": "alphabets"
+    },
+    "NICE": {
+      "display_name": "Nice",
+      "description": "Indian Sign Language gesture for NICE",
+      "category": "conversation"
+    },
+    "NOSE": {
+      "display_name": "Nose",
+      "description": "Indian Sign Language gesture for NOSE",
+      "category": "conversation"
+    },
+    "O": {
+      "display_name": "O",
+      "description": "Indian Sign Language gesture for O",
+      "category": "alphabets"
+    },
+    "ORANGE": {
+      "display_name": "Orange",
+      "description": "Indian Sign Language gesture for ORANGE",
+      "category": "conversation"
+    },
+    "P": {
+      "display_name": "P",
+      "description": "Indian Sign Language gesture for P",
+      "category": "alphabets"
+    },
+    "PEN": {
+      "display_name": "Pen",
+      "description": "Indian Sign Language gesture for PEN",
+      "category": "conversation"
+    },
+    "SIGN": {
+      "display_name": "Sign",
+      "description": "Indian Sign Language gesture for SIGN",
+      "category": "conversation"
+    },
+    "STRONG": {
+      "display_name": "Strong",
+      "description": "Indian Sign Language gesture for STRONG",
+      "category": "conversation"
+    },
+    "THANK YOU": {
+      "display_name": "Thank You",
+      "description": "Indian Sign Language gesture for THANK YOU",
+      "category": "conversation"
+    },
+    "WAIT": {
+      "display_name": "Wait",
+      "description": "Indian Sign Language gesture for WAIT",
+      "category": "conversation"
+    },
+    "WATER": {
+      "display_name": "Water",
+      "description": "Indian Sign Language gesture for WATER",
+      "category": "conversation"
+    },
+    "YOU": {
+      "display_name": "You",
+      "description": "Indian Sign Language gesture for YOU",
+      "category": "conversation"
+    }
+  }
+}

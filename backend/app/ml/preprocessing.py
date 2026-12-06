@@ -25,6 +25,8 @@ logger = logging.getLogger(__name__)
 # Detector singletons
 _detector_type = None
 _detector_instance = None
+_two_hand_detector_type = None
+_two_hand_detector_instance = None
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.dirname(SCRIPT_DIR)
@@ -66,6 +68,51 @@ def _get_detector():
             logger.error(f"Could not init MediaPipe Solutions: {e}")
 
     raise RuntimeError("No MediaPipe detector available.")
+
+
+def _get_two_hand_detector():
+    """Lazy-initialize 2-hand MediaPipe detector for temporal 139-D image extraction."""
+    global _two_hand_detector_type, _two_hand_detector_instance
+    if _two_hand_detector_instance is not None:
+        return _two_hand_detector_type, _two_hand_detector_instance
+
+    import mediapipe as mp
+
+    if os.path.exists(TASK_MODEL_PATH):
+        try:
+            from mediapipe.tasks import python as mp_python
+            from mediapipe.tasks.python import vision
+
+            options = vision.HandLandmarkerOptions(
+                base_options=mp_python.BaseOptions(model_asset_path=TASK_MODEL_PATH),
+                running_mode=vision.RunningMode.IMAGE,
+                num_hands=2,
+                min_hand_detection_confidence=0.40,
+                min_hand_presence_confidence=0.40,
+            )
+            detector = vision.HandLandmarker.create_from_options(options)
+            _two_hand_detector_type = "tasks"
+            _two_hand_detector_instance = detector
+            logger.info("Initialized 2-hand MediaPipe Tasks HandLandmarker")
+            return _two_hand_detector_type, _two_hand_detector_instance
+        except Exception as e:
+            logger.warning(f"Could not init 2-hand MediaPipe Tasks: {e}")
+
+    if hasattr(mp, "solutions") and hasattr(mp.solutions, "hands"):
+        try:
+            hands = mp.solutions.hands.Hands(
+                static_image_mode=True,
+                max_num_hands=2,
+                min_detection_confidence=0.40,
+            )
+            _two_hand_detector_type = "solutions"
+            _two_hand_detector_instance = hands
+            logger.info("Initialized 2-hand MediaPipe Solutions Hands")
+            return _two_hand_detector_type, _two_hand_detector_instance
+        except Exception as e:
+            logger.error(f"Could not init 2-hand MediaPipe Solutions: {e}")
+
+    return _get_detector()
 
 
 def decode_base64_image(image_b64: str) -> Optional[np.ndarray]:
@@ -188,6 +235,70 @@ def extract_landmarks(image_b64: str) -> Optional[np.ndarray]:
 
     except Exception as e:
         logger.error(f"Landmark extraction error: {e}")
+        return None
+
+
+def extract_two_hands_from_image(
+    image_b64: str,
+) -> Optional[Tuple[Optional[np.ndarray], Optional[np.ndarray]]]:
+    """Extract up to 2 hands (21x3 each) + handedness from base64 image for temporal 139-D features."""
+    try:
+        img_bgr = decode_base64_image(image_b64)
+        if img_bgr is None:
+            return None
+
+        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
+        det_type, detector = _get_two_hand_detector()
+        left_pts: Optional[np.ndarray] = None
+        right_pts: Optional[np.ndarray] = None
+
+        if det_type == "tasks":
+            import mediapipe as mp
+            mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=img_rgb)
+            res = detector.detect(mp_img)
+            handed_list = getattr(res, "handedness", None) or []
+            for idx, lms in enumerate(res.hand_landmarks or []):
+                if len(lms) != 21:
+                    continue
+                arr = np.array([[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in lms], dtype=np.float32)
+                side = ""
+                if idx < len(handed_list) and handed_list[idx]:
+                    side = str(getattr(handed_list[idx][0], "category_name", "")).strip().lower()
+                if side == "right" and right_pts is None:
+                    right_pts = arr
+                elif side == "left" and left_pts is None:
+                    left_pts = arr
+                elif left_pts is None:
+                    left_pts = arr
+                elif right_pts is None:
+                    right_pts = arr
+        else:
+            res = detector.process(img_rgb)
+            handed_list = getattr(res, "multi_handedness", None) or []
+            for idx, hand_lms in enumerate(res.multi_hand_landmarks or []):
+                if len(hand_lms.landmark) != 21:
+                    continue
+                arr = np.array(
+                    [[lm.x, lm.y, getattr(lm, "z", 0.0)] for lm in hand_lms.landmark],
+                    dtype=np.float32,
+                )
+                side = ""
+                if idx < len(handed_list) and handed_list[idx].classification:
+                    side = str(handed_list[idx].classification[0].label).strip().lower()
+                if side == "right" and right_pts is None:
+                    right_pts = arr
+                elif side == "left" and left_pts is None:
+                    left_pts = arr
+                elif left_pts is None:
+                    left_pts = arr
+                elif right_pts is None:
+                    right_pts = arr
+
+        if left_pts is None and right_pts is None:
+            return None
+        return left_pts, right_pts
+    except Exception as e:
+        logger.error(f"Two-hand landmark extraction error: {e}")
         return None
 
 

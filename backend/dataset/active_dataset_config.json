@@ -1,0 +1,21 @@
+{
+  "dataset_name": "silentsigns111_isl_17videos",
+  "dataset_version": "4.0.0-signx-ai-lab-17videos",
+  "source_creator": "@silentsigns111",
+  "single_signer": true,
+  "signer_note": "All 17 videos are from a single creator (@silentsigns111). Never represent them as 17 different signers.",
+  "video_count": 17,
+  "raw_videos_dir": "../../SignX-AI-Lab/dataset/raw_videos",
+  "landmarks_dir": "../../SignX-AI-Lab/dataset/processed/landmarks",
+  "inventory_csv": "../../SignX-AI-Lab/dataset/processed/inventory/dataset_inventory.csv",
+  "approved_annotations_csv": "../../SignX-AI-Lab/dataset/processed/human_review_v2/approved_annotations_template.csv",
+  "preparation_script": "../../SignX-AI-Lab/scripts/prepare_approved_dataset.py",
+  "colab_notebook": "../../SignX-AI-Lab/notebooks/SignX_Production_Training.ipynb",
+  "legacy_backup_dir": "./legacy_backup",
+  "feature_contract": {
+    "per_frame_features": 139,
+    "sequence_length": 30,
+    "palm_scale_mode": "3d",
+    "min_palm_scale": 0.02
+  }
+}

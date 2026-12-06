@@ -1,8 +1,11 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 
+export type CameraPermissionState = 'prompt' | 'granted' | 'denied' | 'unavailable';
+
 export const useCamera = () => {
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [permissionState, setPermissionState] = useState<CameraPermissionState>('prompt');
   const [availableCameras, setAvailableCameras] = useState<{ id: string; label: string }[]>([]);
   const [activeCameraId, setActiveCameraId] = useState<string>('');
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -72,6 +75,7 @@ export const useCamera = () => {
       };
 
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      setPermissionState('granted');
 
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -101,7 +105,16 @@ export const useCamera = () => {
         setIsCameraActive(true);
         setError(null);
       } catch (fallbackErr: any) {
-        setError(fallbackErr.message || 'Unable to access your laptop webcam. Please verify camera permissions in your browser.');
+        const errName = fallbackErr?.name || '';
+        if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+          setPermissionState('denied');
+          setError('Camera permission denied. Please allow webcam access in your browser settings and click Try Again.');
+        } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+          setPermissionState('unavailable');
+          setError('No webcam device detected. Connect a camera and try again.');
+        } else {
+          setError(fallbackErr.message || 'Unable to access your laptop webcam. Please verify camera permissions in your browser.');
+        }
         setIsCameraActive(false);
       }
     }
@@ -137,6 +150,21 @@ export const useCamera = () => {
   }, [isCameraActive]);
 
   useEffect(() => {
+    if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: 'camera' as PermissionName })
+        .then(status => {
+          if (status.state === 'granted' || status.state === 'denied' || status.state === 'prompt') {
+            setPermissionState(status.state);
+          }
+          status.onchange = () => {
+            if (status.state === 'granted' || status.state === 'denied' || status.state === 'prompt') {
+              setPermissionState(status.state);
+            }
+          };
+        })
+        .catch(() => {});
+    }
     getCleanCameras();
   }, [getCleanCameras]);
 
@@ -148,6 +176,7 @@ export const useCamera = () => {
     captureFrame, 
     videoRef, 
     error,
+    permissionState,
     availableCameras,
     activeCameraId
   };

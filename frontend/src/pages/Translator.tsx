@@ -15,7 +15,7 @@ import { historyService } from '../services/historyService';
 import { ttsService, synthesizeSentence } from '../services/ttsService';
 
 export default function Translator() {
-  const { isCameraActive, startCamera, stopCamera, switchCamera, videoRef, availableCameras, activeCameraId, error: cameraError } = useCamera();
+  const { isCameraActive, startCamera, stopCamera, switchCamera, videoRef, availableCameras, activeCameraId, error: cameraError, permissionState } = useCamera();
   const { t, language, setLanguage } = useApp();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -27,9 +27,12 @@ export default function Translator() {
     detectedSign, 
     confidence, 
     handCount,
+    bufferedFrames,
+    detectionPhase,
     statusText,
     isModelLoaded,
-    error: visionError 
+    error: visionError,
+    resetSession
   } = useMediaPipeHands(videoRef, canvasRef, isCameraActive);
 
   // Navigation & UI States
@@ -139,6 +142,7 @@ export default function Translator() {
     candidateRef.current = { sign: '', startTime: 0 };
     lastCommittedRef.current = { sign: '', time: 0 };
     setHoldingState(null);
+    resetSession();
   };
 
   const handleUndoWord = () => {
@@ -235,13 +239,19 @@ export default function Translator() {
                       <span>
                         {visionError
                           ? `Vision: ${visionError}`
-                          : holdingState && holdingState.progress < 100 
-                            ? `Holding ${holdingState.sign} (${holdingState.progress}%)`
-                            : holdingState && holdingState.progress >= 100
-                              ? `✓ Added "${holdingState.sign}"`
-                              : isDetecting 
-                                ? 'Detecting gestures...' 
-                                : t('position_hand')
+                          : permissionState === 'denied'
+                            ? 'Camera permission denied'
+                            : holdingState && holdingState.progress < 100 
+                              ? `Holding ${holdingState.sign} (${holdingState.progress}%)`
+                              : holdingState && holdingState.progress >= 100
+                                ? `✓ Added "${holdingState.sign}"`
+                                : detectionPhase === 'buffering'
+                                  ? `Buffering gesture (${bufferedFrames}/5)...`
+                                  : detectionPhase === 'low_confidence'
+                                    ? 'Low confidence — hold sign steadily'
+                                    : isDetecting 
+                                      ? 'Detecting gestures...' 
+                                      : t('position_hand')
                         }
                       </span>
                     </div>
@@ -254,7 +264,7 @@ export default function Translator() {
                     <div className="p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-amber-300 text-charcoal-800 text-xs flex items-center gap-2.5 shadow-sm">
                       <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                       <span className="truncate">
-                        MediaPipe vision active • Awaiting trained weights (`signx_model.h5`)
+                        MediaPipe vision active • Awaiting validated Sign X temporal bundle
                       </span>
                     </div>
                   </div>

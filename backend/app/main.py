@@ -10,8 +10,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, translator, chatbot, speech, history, users
+from app.api import auth, translator, chatbot, speech, history, users, learning
 from app.core.config import settings
+from app.core.database import init_db
+import app.models.user  # noqa: F401 - register ORM models before init_db
+import app.models.translation  # noqa: F401 - register ORM models before init_db
 
 # Configure logging
 logging.basicConfig(
@@ -27,6 +30,7 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("🤟 SIGNX API starting up...")
     logger.info(f"Model path: {settings.MODEL_PATH}")
+    await init_db()
 
     # Attempt to load the ML model (non-blocking if not found)
     try:
@@ -75,6 +79,7 @@ app.include_router(chatbot.router, prefix="/api", tags=["Chatbot"])
 app.include_router(speech.router, prefix="/api", tags=["Speech"])
 app.include_router(history.router, prefix="/api", tags=["History"])
 app.include_router(users.router, prefix="/api", tags=["Users"])
+app.include_router(learning.router, prefix="/api", tags=["Learning"])
 
 
 @app.get("/", tags=["Root"])
@@ -95,11 +100,17 @@ async def health_check():
         from app.ml.model_adapter import get_model_adapter
         adapter = get_model_adapter()
         model_status = "loaded" if adapter.is_loaded else "not_loaded"
+        temporal_ready = bool(adapter._framework == "signx_temporal" and adapter.is_loaded)
+        dep_mode = "production_validated_temporal" if temporal_ready else "development_legacy_fallback"
     except Exception:
         model_status = "unavailable"
+        temporal_ready = False
+        dep_mode = "unavailable"
 
     return {
         "status": "healthy",
         "model_status": model_status,
+        "temporal_model_ready": temporal_ready,
+        "deployment_mode": dep_mode,
         "version": "1.0.0",
     }

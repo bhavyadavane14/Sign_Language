@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-06T14:15:28.784347+00:00",
+  "purpose": "Backup of legacy 5-video custom_isl_dataset training scripts and model metadata before switching active training config to 17-video SignX-AI-Lab corpus.",
+  "files": [
+    {
+      "original": "backend\\dataset\\custom_isl_dataset\\process_and_train.py",
+      "backup": "backend\\dataset\\legacy_backup\\custom_isl_dataset\\process_and_train.py",
+      "sha256": "8e78b5af8534470300f130899c9fb3bc3420577809bd783bc9ff807a9cdfed4f",
+      "size_bytes": 16346
+    },
+    {
+      "original": "backend\\dataset\\custom_isl_dataset\\train_all_videos.py",
+      "backup": "backend\\dataset\\legacy_backup\\custom_isl_dataset\\train_all_videos.py",
+      "sha256": "16afa777993e65158bcb1b2b477db03d227e4649373b61b511fc4353873e93dc",
+      "size_bytes": 14748
+    },
+    {
+      "original": "backend\\dataset\\custom_isl_dataset\\train_two_videos.py",
+      "backup": "backend\\dataset\\legacy_backup\\custom_isl_dataset\\train_two_videos.py",
+      "sha256": "b9be7cd5d157b51f69bc3950e9f1ce293b5a85901e91297f5fbdabc199329239",
+      "size_bytes": 11502
+    },
+    {
+      "original": "backend\\model\\classes.json",
+      "backup": "backend\\dataset\\legacy_backup\\model_snapshot\\classes.json",
+      "sha256": "58aa510542b385e3fdc42e4bbe8a02e394b2fc971386174438f2bbf470955003",
+      "size_bytes": 6395
+    },
+    {
+      "original": "backend\\model\\trained_model\\evaluation_metrics.json",
+      "backup": "backend\\dataset\\legacy_backup\\model_snapshot\\evaluation_metrics.json",
+      "sha256": "421243505ed390a5b56dafbb87e00b3f29a34b0a8de673dfb6bf4a21eb132f90",
+      "size_bytes": 1224
+    }
+  ]
+}

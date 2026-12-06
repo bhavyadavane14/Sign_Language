@@ -13,6 +13,8 @@ python-multipart
 mediapipe
 opencv-python-headless
 numpy
+scikit-learn
+joblib
 google-generativeai
 gTTS
 Pillow

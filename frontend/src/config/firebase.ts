@@ -47,43 +47,84 @@ export const isFirebaseConfigured = () => {
   return true; // Live keys are configured for signx-web
 };
 
+const PROFILE_CACHE_PREFIX = "signx_profile_cache_";
+
+function readCachedUserProfile(uid: string): Record<string, any> | null {
+  try {
+    const raw = localStorage.getItem(`${PROFILE_CACHE_PREFIX}${uid}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedUserProfile(uid: string, profile: Record<string, any>) {
+  try {
+    localStorage.setItem(`${PROFILE_CACHE_PREFIX}${uid}`, JSON.stringify(profile));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 // User Profile Database Helpers (Cloud Firestore) - Non-blocking with timeout
 export async function saveUserProfile(
   user: { uid: string; email?: string | null; displayName?: string | null; photoURL?: string | null }, 
   extraData?: Record<string, any>
 ) {
+  const payload = {
+    uid: user.uid,
+    email: user.email,
+    name: user.displayName || user.email?.split("@")[0] || "SignX User",
+    photoURL: user.photoURL,
+    lastLogin: new Date().toISOString(),
+    ...extraData,
+  };
+  writeCachedUserProfile(user.uid, payload);
+
   try {
     const userRef = doc(db, "users", user.uid);
-    // Timeout Firestore sync after 1200ms so it NEVER blocks user authentication flow
-    const syncPromise = setDoc(userRef, {
-      uid: user.uid,
-      email: user.email,
-      name: user.displayName || user.email?.split("@")[0] || "SignX User",
-      photoURL: user.photoURL,
-      lastLogin: new Date().toISOString(),
-      ...extraData,
-    }, { merge: true });
+    // Timeout Firestore sync after 800ms so it NEVER blocks user authentication flow
+    const syncPromise = setDoc(userRef, payload, { merge: true });
 
     await Promise.race([
       syncPromise,
-      new Promise((resolve) => setTimeout(resolve, 1200))
+      new Promise((resolve) => setTimeout(resolve, 800))
     ]);
   } catch (error) {
     console.warn("Firestore user sync notice:", error);
   }
 }
 
-export async function getUserProfile(uid: string): Promise<Record<string, any> | null> {
+export async function getUserProfile(
+  uid: string,
+  timeoutMs = 800
+): Promise<Record<string, any> | null> {
+  const cached = readCachedUserProfile(uid);
   try {
     const userRef = doc(db, "users", uid);
-    const snap = await getDoc(userRef);
-    if (snap.exists()) {
-      return snap.data();
+    const snapPromise = getDoc(userRef).then((snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        writeCachedUserProfile(uid, data);
+        return data;
+      }
+      return cached;
+    });
+
+    if (timeoutMs <= 0) {
+      return await snapPromise;
     }
-    return null;
+
+    const result = await Promise.race([
+      snapPromise,
+      new Promise<Record<string, any> | null>((resolve) =>
+        setTimeout(() => resolve(cached), timeoutMs)
+      ),
+    ]);
+    return result;
   } catch (error) {
     console.warn("Firestore fetch profile notice:", error);
-    return null;
+    return cached;
   }
 }
 

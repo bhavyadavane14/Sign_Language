@@ -29,6 +29,7 @@ env/
 *.h5
 *.pb
 *.tflite
+!frontend/public/mediapipe/*.tflite
 *.onnx
 *.pt
 *.bin
@@ -73,3 +74,7 @@ frontend/android/.idea/
 
 backend/dataset/include_frames/
 **/dataset/include_frames/
+
+# Local regenerable visual-review contact-sheet caches (>300 MB combined; kept locally, excluded from Git push)
+SignX-AI-Lab/dataset/processed/review_gallery/
+SignX-AI-Lab/dataset/processed/priority1_ai_review/

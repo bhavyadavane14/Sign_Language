@@ -1,6 +1,17 @@
 export interface RecognitionResult {
-  sign: string;
+  success: boolean;
+  detected: boolean;
+  label: string | null;
   confidence: number;
+  status: string;
+  message: string;
+  // Backwards-compatible aliases preserved
+  sign: string;
+  predictionStatus?: string;
+  handDetected?: boolean;
+  accepted?: boolean;
+  sentence?: string;
+  validFrames?: number;
 }
 
 export interface Translation {

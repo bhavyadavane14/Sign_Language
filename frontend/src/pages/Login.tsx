@@ -65,7 +65,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
   const [successMsg, setSuccessMsg] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const { login } = useAuth();
+  const { login, updateUser } = useAuth();
   const navigate = useNavigate();
 
   // Listen for Google Sign-In redirect results (e.g. on mobile/tablets)
@@ -73,7 +73,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     getRedirectResult(auth).then(async (result) => {
       if (result && result.user) {
         setIsLoading(true);
-        const existingProfile = await getUserProfile(result.user.uid).catch(() => null);
+        const existingProfile = await getUserProfile(result.user.uid, 600).catch(() => null);
 
         const userData = {
           id: result.user.uid,
@@ -87,11 +87,9 @@ export default function Login({ initialSignUp = false }: LoginProps) {
           joinedDate: existingProfile?.joinedDate || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
         };
 
-        // Sync with Firestore profile
-        await saveUserProfile(result.user, userData).catch(console.warn);
-
-        // Save to AuthContext state & localStorage
+        // Save to AuthContext state & localStorage immediately; sync Firestore non-blocking
         login('firebase-google-' + result.user.uid, userData as any);
+        void saveUserProfile(result.user, userData).catch(console.warn);
         setSuccessMsg('Google sign-in successful! Redirecting to dashboard...');
         navigate('/translator');
       }
@@ -179,10 +177,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
         joinedDate: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
       };
 
-      // 2. Save complete manual profile to Cloud Firestore
-      await saveUserProfile(cred.user, userProfilePayload).catch(console.warn);
-
-      // 3. Save to AuthContext state & localStorage
+      // 2. Save to AuthContext state & localStorage immediately; sync Firestore in background
       login('firebase-token-' + cred.user.uid, {
         id: cred.user.uid,
         email: cleanEmail,
@@ -193,11 +188,10 @@ export default function Login({ initialSignUp = false }: LoginProps) {
         bio: bio.trim(),
         joinedDate: userProfilePayload.joinedDate,
       } as any);
+      void saveUserProfile(cred.user, userProfilePayload).catch(console.warn);
 
       setSuccessMsg('Account & Profile created successfully! Opening dashboard...');
-      setTimeout(() => {
-        navigate('/translator');
-      }, 500);
+      navigate('/translator');
     } catch (err: any) {
       setError(formatAuthError(err));
       setIsLoading(false);
@@ -221,8 +215,8 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     try {
       const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
       
-      // Fetch user profile from Firestore to populate details
-      const existingProfile = await getUserProfile(cred.user.uid).catch(() => null);
+      // Fast-path profile fetch (<= 600ms timeout + cache); background sync refreshes if slow
+      const existingProfile = await getUserProfile(cred.user.uid, 600).catch(() => null);
 
       login('firebase-token-' + cred.user.uid, {
         id: cred.user.uid,
@@ -234,6 +228,21 @@ export default function Login({ initialSignUp = false }: LoginProps) {
         phone: existingProfile?.phone || '',
         bio: existingProfile?.bio || '',
       } as any);
+
+      if (!existingProfile) {
+        void getUserProfile(cred.user.uid, 0).then((remoteProfile) => {
+          if (remoteProfile) {
+            updateUser({
+              name: remoteProfile.name,
+              photoURL: remoteProfile.photoURL,
+              preferredLanguage: remoteProfile.preferredLanguage,
+              role: remoteProfile.role,
+              phone: remoteProfile.phone,
+              bio: remoteProfile.bio,
+            } as any);
+          }
+        }).catch(() => {});
+      }
 
       setSuccessMsg('Login successful! Redirecting...');
       navigate('/translator');
@@ -252,7 +261,7 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       
-      const existingProfile = await getUserProfile(result.user.uid).catch(() => null);
+      const existingProfile = await getUserProfile(result.user.uid, 600).catch(() => null);
 
       const userData = {
         id: result.user.uid,
@@ -266,11 +275,9 @@ export default function Login({ initialSignUp = false }: LoginProps) {
         joinedDate: existingProfile?.joinedDate || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
       };
 
-      // Save Google user information to Firestore database
-      await saveUserProfile(result.user, userData).catch(console.warn);
-
-      // Save user profile to AuthContext so Profile page has complete info
+      // Save user profile to AuthContext immediately; sync Firestore asynchronously
       login('firebase-google-' + result.user.uid, userData as any);
+      void saveUserProfile(result.user, userData).catch(console.warn);
 
       setSuccessMsg('Google sign-in successful! Redirecting...');
       navigate('/translator');

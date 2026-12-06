@@ -5,14 +5,14 @@
  * Extracts 21 3D spatial landmarks and runs real-time ISL Gesture Recognition.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { 
   HandLandmark, 
   drawSignXReticle, 
-  extractNormalizedFeatures,
   recognizeHandGesture 
 } from '../services/handGestureRecognizer';
 import { translatorService } from '../services/translatorService';
+import api from '../services/api';
 
 declare global {
   interface Window {
@@ -20,6 +20,14 @@ declare global {
     Camera?: any;
   }
 }
+
+export type DetectionPhase =
+  | 'initializing'
+  | 'no_detection'
+  | 'buffering'
+  | 'low_confidence'
+  | 'recognized'
+  | 'error';
 
 export interface HandDetectionState {
   isReady: boolean;
@@ -29,8 +37,11 @@ export interface HandDetectionState {
   confidence: number;
   landmarks: HandLandmark[] | null;
   handCount: number;
+  bufferedFrames: number;
+  detectionPhase: DetectionPhase;
   statusText: string;
   isModelLoaded: boolean;
+  temporalModelReady: boolean;
   error: string | null;
 }
 
@@ -47,8 +58,11 @@ export function useMediaPipeHands(
     confidence: 0,
     landmarks: null,
     handCount: 0,
+    bufferedFrames: 0,
+    detectionPhase: 'initializing',
     statusText: 'Position your hand inside the frame.',
-    isModelLoaded: true, // Active neural & kinematic models
+    isModelLoaded: true, // Updated dynamically from backend /health when available
+    temporalModelReady: false,
     error: null,
   });
 
@@ -58,11 +72,49 @@ export function useMediaPipeHands(
   const lastFpsTimeRef = useRef(Date.now());
   const isProcessingRef = useRef(false);
 
-  // Temporal smoothing buffer for stable gesture recognition
+  // Temporal smoothing & frame buffer for stable gesture recognition
+  const temporalBufferRef = useRef<Array<Array<{ landmarks: HandLandmark[]; handedness?: string }>>>([]);
+  const emptyStreakRef = useRef<number>(0);
   const recentPredictionsRef = useRef<Array<{ sign: string; conf: number }>>([]);
   const lastStableSignRef = useRef<string | null>(null);
   const lastBackendCallRef = useRef<number>(0);
   const isBackendCallingRef = useRef<boolean>(false);
+  const backendReachableRef = useRef<boolean | null>(null);
+  const sessionIdRef = useRef<string>(`web_${Date.now()}`);
+
+  const resetSession = useCallback(() => {
+    temporalBufferRef.current = [];
+    emptyStreakRef.current = 0;
+    recentPredictionsRef.current = [];
+    lastStableSignRef.current = null;
+    translatorService.resetSession(sessionIdRef.current);
+  }, []);
+
+  // Probe backend /health once on mount so temporal readiness & model availability are accurate
+  useEffect(() => {
+    let active = true;
+    const hasCustomBackend = Boolean(import.meta.env.VITE_API_URL);
+    const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!hasCustomBackend && !isLocalhost) return;
+
+    api.get('/health', { timeout: 2500 })
+      .then(res => {
+        if (!active || !res?.data) return;
+        backendReachableRef.current = true;
+        const loaded = res.data.model_status === 'loaded';
+        const temporalReady = Boolean(res.data.temporal_model_ready);
+        setState(s => ({
+          ...s,
+          isModelLoaded: loaded,
+          temporalModelReady: temporalReady,
+        }));
+      })
+      .catch(() => {
+        if (!active) return;
+        backendReachableRef.current = false;
+      });
+    return () => { active = false; };
+  }, []);
 
   // 1. Load MediaPipe Hands dynamically
   useEffect(() => {
@@ -76,10 +128,14 @@ export function useMediaPipeHands(
           (window.location.protocol === 'http:' && window.location.hostname === 'localhost' && !window.location.port)
         );
 
+        const isLocalhostHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
         if (!window.Hands) {
           await new Promise<void>((resolve, reject) => {
             const script = document.createElement('script');
-            script.src = isCapacitor ? '/mediapipe/hands.js' : 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
+            script.src = (isCapacitor || isLocalhostHost)
+              ? '/mediapipe/hands.js'
+              : 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
             script.crossOrigin = 'anonymous';
             script.onload = () => resolve();
             script.onerror = () => {
@@ -98,7 +154,7 @@ export function useMediaPipeHands(
 
         const hands = new window.Hands({
           locateFile: (file: string) => {
-            if (isCapacitor || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            if (isCapacitor || isLocalhostHost) {
               return `/mediapipe/${file}`;
             }
             return `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${file}`;
@@ -147,28 +203,135 @@ export function useMediaPipeHands(
 
           if (handCount > 0) {
             const primaryHand = (validHands[0] || []) as HandLandmark[];
+            emptyStreakRef.current = 0;
+
+            const handedList = results.multiHandedness || [];
+            const handsPayload = validHands.map((handPts: HandLandmark[], idx: number) => ({
+              landmarks: handPts,
+              handedness: handedList[idx]?.label || undefined,
+            }));
+            temporalBufferRef.current.push(handsPayload);
+            if (temporalBufferRef.current.length > 30) {
+              temporalBufferRef.current.shift();
+            }
+            const bufLen = temporalBufferRef.current.length;
 
             // 1. Draw SignX Green Reticle & Skeleton for genuine hands
             drawSignXReticle(ctx, validHands, canvas.width, canvas.height);
 
-            // 2. Perform Real-Time ISL Gesture Recognition supporting both hands
-            const recognition = recognizeHandGesture(validHands);
-
-            // 3. Query trained Random Forest ML model from backend if available (throttled ~180ms)
+            // 2. Query backend inference adapter (sends both hands + handedness & primaryHand fallback)
             const nowTime = Date.now();
             const hasCustomBackend = Boolean(import.meta.env.VITE_API_URL);
             const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+            const canUseBackend = (hasCustomBackend || isLocalhost) && backendReachableRef.current !== false;
 
-            if ((hasCustomBackend || isLocalhost) && nowTime - lastBackendCallRef.current > 180 && !isBackendCallingRef.current && primaryHand.length === 21) {
+            const applyDominantPrediction = () => {
+              if (recentPredictionsRef.current.length === 0) return;
+              const counts: Record<string, { count: number; confSum: number }> = {};
+              recentPredictionsRef.current.forEach(item => {
+                if (!counts[item.sign]) counts[item.sign] = { count: 0, confSum: 0 };
+                counts[item.sign].count += 1;
+                counts[item.sign].confSum += item.conf;
+              });
+
+              let dominantSign = recentPredictionsRef.current[recentPredictionsRef.current.length - 1].sign;
+              let maxCount = 0;
+              for (const [sign, stats] of Object.entries(counts)) {
+                if (stats.count > maxCount) {
+                  maxCount = stats.count;
+                  dominantSign = sign;
+                }
+              }
+              const dominantConf = counts[dominantSign]
+                ? counts[dominantSign].confSum / counts[dominantSign].count
+                : 0.0;
+              lastStableSignRef.current = dominantSign;
+
+              setState(s => ({
+                ...s,
+                isDetecting: true,
+                handCount,
+                bufferedFrames: bufLen,
+                detectionPhase: 'recognized',
+                landmarks: primaryHand,
+                detectedSign: dominantSign,
+                confidence: dominantConf,
+                statusText: `${handCount > 1 ? 'Both hands detected: ' : ''}Recognized ${dominantSign} (${Math.round(dominantConf * 100)}%)`,
+                isModelLoaded: true,
+              }));
+            };
+
+            if (canUseBackend && nowTime - lastBackendCallRef.current > 180 && !isBackendCallingRef.current && primaryHand.length === 21) {
               lastBackendCallRef.current = nowTime;
               isBackendCallingRef.current = true;
-              translatorService.predictLandmarks(primaryHand)
+              translatorService.predictLandmarks(primaryHand, handsPayload, sessionIdRef.current)
                 .then(res => {
-                  if (res && res.sign && res.confidence >= 0.50) {
-                    recentPredictionsRef.current.push({ sign: res.sign, conf: res.confidence });
+                  if (!res) return;
+                  if (res.status === 'offline') {
+                    backendReachableRef.current = false;
+                    return;
+                  }
+                  backendReachableRef.current = true;
+
+                  if (res.status === 'model_not_loaded') {
+                    recentPredictionsRef.current = [];
+                    setState(s => ({
+                      ...s,
+                      isDetecting: true,
+                      handCount,
+                      bufferedFrames: bufLen,
+                      detectionPhase: 'no_detection',
+                      landmarks: primaryHand,
+                      detectedSign: null,
+                      confidence: 0,
+                      isModelLoaded: false,
+                      statusText: res.message || 'Model not loaded.',
+                    }));
+                  } else if (res.status === 'insufficient_frames') {
+                    recentPredictionsRef.current = [];
+                    setState(s => ({
+                      ...s,
+                      isDetecting: true,
+                      handCount,
+                      bufferedFrames: res.validFrames ?? bufLen,
+                      detectionPhase: 'buffering',
+                      landmarks: primaryHand,
+                      detectedSign: null,
+                      confidence: 0,
+                      statusText: res.message || `Buffering temporal frames (${bufLen}/5)...`,
+                    }));
+                  } else if (res.status === 'uncertain') {
+                    recentPredictionsRef.current = [];
+                    setState(s => ({
+                      ...s,
+                      isDetecting: true,
+                      handCount,
+                      bufferedFrames: res.validFrames ?? bufLen,
+                      detectionPhase: 'low_confidence',
+                      landmarks: primaryHand,
+                      detectedSign: null,
+                      confidence: res.confidence,
+                      statusText: res.message || 'Low confidence gesture — hold steady.',
+                    }));
+                  } else if (res.detected && res.label && (res.status === 'recognized' || res.confidence >= 0.55)) {
+                    recentPredictionsRef.current.push({ sign: res.label, conf: res.confidence });
                     if (recentPredictionsRef.current.length > 5) {
                       recentPredictionsRef.current.shift();
                     }
+                    applyDominantPrediction();
+                  } else if (res.detected) {
+                    recentPredictionsRef.current = [];
+                    setState(s => ({
+                      ...s,
+                      isDetecting: true,
+                      handCount,
+                      bufferedFrames: res.validFrames ?? bufLen,
+                      detectionPhase: 'low_confidence',
+                      landmarks: primaryHand,
+                      detectedSign: null,
+                      confidence: res.confidence,
+                      statusText: res.message || 'Low confidence gesture — hold steady.',
+                    }));
                   }
                 })
                 .catch(() => {})
@@ -177,56 +340,45 @@ export function useMediaPipeHands(
                 });
             }
 
-            if (recognition.sign) {
-              recentPredictionsRef.current.push({ sign: recognition.sign, conf: recognition.confidence });
-              if (recentPredictionsRef.current.length > 5) {
-                recentPredictionsRef.current.shift();
-              }
-            }
-
-            if (recentPredictionsRef.current.length > 0) {
-              // Count frequencies in buffer to suppress jitter and select true sign
-              const counts: Record<string, number> = {};
-              let highestConf = 0;
-              recentPredictionsRef.current.forEach(item => {
-                counts[item.sign] = (counts[item.sign] || 0) + 1;
-                if (item.conf > highestConf) highestConf = item.conf;
-              });
-
-              let dominantSign = recentPredictionsRef.current[recentPredictionsRef.current.length - 1].sign;
-              let maxCount = 0;
-              for (const [sign, count] of Object.entries(counts)) {
-                if (count > maxCount) {
-                  maxCount = count;
-                  dominantSign = sign;
+            // Offline-only fallback when backend is unreachable (never mixes with backend predictions)
+            if (backendReachableRef.current === false) {
+              const recognition = recognizeHandGesture(validHands);
+              if (recognition.sign) {
+                recentPredictionsRef.current.push({ sign: recognition.sign, conf: recognition.confidence });
+                if (recentPredictionsRef.current.length > 5) {
+                  recentPredictionsRef.current.shift();
                 }
+                applyDominantPrediction();
+              } else {
+                setState(s => ({
+                  ...s,
+                  isDetecting: true,
+                  handCount,
+                  bufferedFrames: bufLen,
+                  detectionPhase: bufLen < 5 ? 'buffering' : 'low_confidence',
+                  landmarks: primaryHand,
+                  statusText: bufLen < 5 ? `Buffering hand frames (${bufLen}/5)...` : (handCount > 1 ? 'Analyzing both hands posture...' : 'Analyzing hand posture...'),
+                  isModelLoaded: true,
+                }));
               }
-
-              lastStableSignRef.current = dominantSign;
-
+            } else if (recentPredictionsRef.current.length === 0) {
               setState(s => ({
                 ...s,
                 isDetecting: true,
                 handCount,
+                bufferedFrames: bufLen,
+                detectionPhase: bufLen < 5 ? 'buffering' : s.detectionPhase === 'low_confidence' ? 'low_confidence' : 'buffering',
                 landmarks: primaryHand,
-                detectedSign: dominantSign,
-                confidence: highestConf || recognition.confidence || 0.95,
-                statusText: `${handCount > 1 ? 'Both hands detected: ' : ''}Recognized ${dominantSign} (${Math.round((highestConf || recognition.confidence || 0.95) * 100)}%)`,
-                isModelLoaded: true,
-              }));
-            } else {
-              setState(s => ({
-                ...s,
-                isDetecting: true,
-                handCount,
-                landmarks: primaryHand,
-                statusText: handCount > 1 ? 'Analyzing both hands posture...' : 'Analyzing hand posture...',
-                isModelLoaded: true,
+                statusText: bufLen < 5 ? `Buffering hand frames (${bufLen}/5)...` : (handCount > 1 ? 'Analyzing both hands posture...' : 'Analyzing hand posture...'),
               }));
             }
           } else {
             // No hands in frame
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            emptyStreakRef.current += 1;
+            if (emptyStreakRef.current >= 5) {
+              temporalBufferRef.current = [];
+            }
             recentPredictionsRef.current = [];
             lastStableSignRef.current = null;
 
@@ -234,6 +386,8 @@ export function useMediaPipeHands(
               ...s,
               isDetecting: false,
               handCount: 0,
+              bufferedFrames: temporalBufferRef.current.length,
+              detectionPhase: 'no_detection',
               landmarks: null,
               detectedSign: null,
               confidence: 0,
@@ -247,7 +401,7 @@ export function useMediaPipeHands(
         setState(s => ({ ...s, isReady: true, isModelLoaded: true }));
       } catch (err: any) {
         console.error('MediaPipe initialization error:', err);
-        setState(s => ({ ...s, error: err.message || 'MediaPipe load failed' }));
+        setState(s => ({ ...s, detectionPhase: 'error', error: err.message || 'MediaPipe load failed' }));
       }
     }
 
@@ -266,6 +420,9 @@ export function useMediaPipeHands(
   // 2. Stream Camera Frames to MediaPipe Hands
   useEffect(() => {
     if (!isActive) {
+      temporalBufferRef.current = [];
+      emptyStreakRef.current = 0;
+      recentPredictionsRef.current = [];
       if (cameraInstanceRef.current) {
         try {
           cameraInstanceRef.current.stop();
@@ -340,5 +497,8 @@ export function useMediaPipeHands(
     };
   }, [isActive, state.isReady]);
 
-  return state;
+  return {
+    ...state,
+    resetSession,
+  };
 }

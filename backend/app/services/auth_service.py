@@ -4,6 +4,7 @@ SIGNX - Auth Service
 Authentication business logic.
 """
 
+import asyncio
 import logging
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -23,10 +24,12 @@ async def register_user(db: AsyncSession, user_in: UserCreate):
     if result.scalars().first():
         raise ValueError("An account with this email already exists")
 
+    hashed_password = await asyncio.to_thread(get_password_hash, user_in.password)
+
     # Create user with hashed password
     db_user = User(
         email=user_in.email,
-        hashed_password=get_password_hash(user_in.password),
+        hashed_password=hashed_password,
         full_name=user_in.full_name,
         preferred_language=user_in.preferred_language or "en",
     )
@@ -43,7 +46,11 @@ async def authenticate_user(db: AsyncSession, user_in: UserLogin):
     result = await db.execute(select(User).where(User.email == user_in.email))
     user = result.scalars().first()
 
-    if not user or not verify_password(user_in.password, user.hashed_password):
+    if not user:
+        return None
+
+    password_ok = await asyncio.to_thread(verify_password, user_in.password, user.hashed_password)
+    if not password_ok:
         return None
 
     access_token = create_access_token(subject=user.id)

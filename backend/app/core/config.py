@@ -25,9 +25,11 @@ class Settings(BaseSettings):
 
     # ML Model
     MODEL_PATH: str = "model/weights/signx_model.h5"
+    SIGNX_TEMPORAL_MODEL_DIR: str = "model/signx_temporal"
+    DEFAULT_CONFIDENCE_THRESHOLD: float = 0.60
 
     # CORS
-    CORS_ORIGINS: Union[str, List[str]] = "http://localhost:5173"
+    CORS_ORIGINS: Union[str, List[str]] = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5179,http://127.0.0.1:5179"
 
     # Application
     APP_NAME: str = "SIGNX"

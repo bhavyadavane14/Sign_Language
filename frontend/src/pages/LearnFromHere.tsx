@@ -1,10 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   ChevronLeft, Play, Pause, RotateCcw, Volume2, VolumeX, 
-  Sparkles, Video, ArrowRight, Clock, 
+  Sparkles, Video, ArrowRight, Clock, AlertCircle,
   Award, BookOpen, Layers
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
+import api from '../services/api';
 
 export interface GestureTimestamp {
   sign: string;
@@ -19,24 +20,66 @@ export interface GestureTimestamp {
 export interface VideoGuide {
   id: string;
   number: number;
+  filename: string;
   badge: string;
   title: string;
   subtitle: string;
   duration: string;
   videoSrc: string;
+  legacyPublicSrc?: string;
   themeColor: 'coral' | 'forest' | 'amber' | 'blue' | 'purple';
   gestures: GestureTimestamp[];
 }
 
-const VIDEO_GUIDES: VideoGuide[] = [
+function resolveApiVideoSrc(streamPath: string): string {
+  const base = api.defaults.baseURL || '';
+  if (!base) return streamPath;
+  return `${base.replace(/\/$/, '')}${streamPath}`;
+}
+
+const EXTRA_UNVERIFIED_VIDES: VideoGuide[] = [
+    { num: 5, dur: '56s' },
+    { num: 6, dur: '57s' },
+    { num: 7, dur: '44s' },
+    { num: 8, dur: '53s' },
+    { num: 9, dur: '54s' },
+    { num: 10, dur: '27s' },
+    { num: 11, dur: '47s' },
+    { num: 12, dur: '37s' },
+    { num: 13, dur: '38s' },
+    { num: 14, dur: '1m 01s' },
+    { num: 15, dur: '59s' },
+    { num: 16, dur: '56s' },
+  ].map(({ num, dur }): VideoGuide => {
+    const pad = String(num).padStart(2, '0');
+    const vid = `V${pad}`;
+    const fname = `video_${pad}.mp4`;
+    const colors: Array<'coral' | 'forest' | 'amber' | 'blue' | 'purple'> = ['coral', 'forest', 'blue', 'amber', 'purple'];
+    return {
+      id: vid,
+      number: num,
+      filename: fname,
+      badge: `Guide ${num} • ${fname}`,
+      title: `ISL Video ${pad} (${fname})`,
+      subtitle: `Source video ${fname} by @silentsigns111 (sign labels pending human verification).`,
+      duration: dur,
+      videoSrc: resolveApiVideoSrc(`/api/learning/videos/${vid}/stream`),
+      themeColor: colors[(num - 1) % colors.length],
+      gestures: [],
+    };
+  });
+
+const INITIAL_VIDEO_GUIDES: VideoGuide[] = ([
   {
-    id: 'conversational',
+    id: 'V01',
     number: 1,
+    filename: 'video_01.mp4',
     badge: 'Guide 1 • Conversational',
     title: 'Conversational Indian Sign Language',
     subtitle: '8 Core everyday greeting, introduction, and conversational gestures.',
     duration: '37s',
-    videoSrc: '/videos/conversational_isl_guide.mp4',
+    videoSrc: resolveApiVideoSrc('/api/learning/videos/V01/stream'),
+    legacyPublicSrc: '/videos/conversational_isl_guide.mp4',
     themeColor: 'coral',
     gestures: [
       {
@@ -114,13 +157,15 @@ const VIDEO_GUIDES: VideoGuide[] = [
     ]
   },
   {
-    id: 'alphabets_ad',
-    number: 2,
-    badge: 'Guide 2 • Alphabets & Words',
+    id: 'V03',
+    number: 3,
+    filename: 'video_03.mp4',
+    badge: 'Guide 3 • Alphabets & Words',
     title: 'Alphabets A to D & Core Words',
-    subtitle: 'Foundation alphabet letters and expressive word gestures trained in the model.',
+    subtitle: 'Foundation alphabet letters and expressive word gestures.',
     duration: '49s',
-    videoSrc: '/videos/alphabets_vocabulary_guide.mp4',
+    videoSrc: resolveApiVideoSrc('/api/learning/videos/V03/stream'),
+    legacyPublicSrc: '/videos/alphabets_vocabulary_guide.mp4',
     themeColor: 'forest',
     gestures: [
       {
@@ -198,13 +243,15 @@ const VIDEO_GUIDES: VideoGuide[] = [
     ]
   },
   {
-    id: 'basic_words',
-    number: 3,
-    badge: 'Guide 3 • Essential Actions',
+    id: 'V02',
+    number: 2,
+    filename: 'video_02.mp4',
+    badge: 'Guide 2 • Essential Actions',
     title: 'Essential Words & Daily Actions',
     subtitle: 'Crucial life signs for help, hydration, companionship, and emotional strength.',
     duration: '50s',
-    videoSrc: '/videos/basic_words_guide.mp4',
+    videoSrc: resolveApiVideoSrc('/api/learning/videos/V02/stream'),
+    legacyPublicSrc: '/videos/basic_words_guide.mp4',
     themeColor: 'blue',
     gestures: [
       {
@@ -264,13 +311,15 @@ const VIDEO_GUIDES: VideoGuide[] = [
     ]
   },
   {
-    id: 'letters_dh',
+    id: 'V04',
     number: 4,
+    filename: 'video_04.mp4',
     badge: 'Guide 4 • Alphabets D to H',
     title: 'Alphabets D to H & Animals / Feelings',
     subtitle: 'Hand shapes for D, E, F, G, H combined with dinner, elephant, fox, gift, and happy.',
-    duration: '75s',
-    videoSrc: '/videos/letters_d_to_h_guide.mp4',
+    duration: '1m 15s',
+    videoSrc: resolveApiVideoSrc('/api/learning/videos/V04/stream'),
+    legacyPublicSrc: '/videos/letters_d_to_h_guide.mp4',
     themeColor: 'amber',
     gestures: [
       {
@@ -366,13 +415,15 @@ const VIDEO_GUIDES: VideoGuide[] = [
     ]
   },
   {
-    id: 'letters_mp',
-    number: 5,
-    badge: 'Guide 5 • Alphabets M to P',
+    id: 'V17',
+    number: 17,
+    filename: 'video_17.mp4',
+    badge: 'Guide 17 • Alphabets M to P',
     title: 'Alphabets M to P & Life Signs',
     subtitle: 'Hand shapes for M, N, O, P combined with mango, nose, orange, pen, and you matter.',
-    duration: '79s',
-    videoSrc: '/videos/letters_m_to_p_guide.mp4',
+    duration: '1m 19s',
+    videoSrc: resolveApiVideoSrc('/api/learning/videos/V17/stream'),
+    legacyPublicSrc: '/videos/letters_m_to_p_guide.mp4',
     themeColor: 'purple',
     gestures: [
       {
@@ -466,29 +517,117 @@ const VIDEO_GUIDES: VideoGuide[] = [
         hands: 'Two Hands',
       },
     ]
-  }
-];
+  },
+] as VideoGuide[]).concat(EXTRA_UNVERIFIED_VIDES).sort((a, b) => a.number - b.number);
 
 export default function LearnFromHere() {
   const navigate = useNavigate();
 
-  // Selected guide tab
+  // All 17 source videos from @silentsigns111 (hydrated from backend /api/learning/videos when available)
+  const [videoGuides, setVideoGuides] = useState<VideoGuide[]>(INITIAL_VIDEO_GUIDES);
   const [selectedGuideIndex, setSelectedGuideIndex] = useState<number>(0);
-  const currentGuide = VIDEO_GUIDES[selectedGuideIndex];
+  const currentGuide = videoGuides[selectedGuideIndex] || videoGuides[0];
 
   // Video state
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [activeSign, setActiveSign] = useState<string>(currentGuide.gestures[0]?.sign || '');
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const [isVideoLoading, setIsVideoLoading] = useState<boolean>(true);
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string>(currentGuide.videoSrc);
+
+  useEffect(() => {
+    let active = true;
+    api.get('/api/learning/videos', { timeout: 4000 })
+      .then((res) => {
+        if (!active || !res?.data?.videos || !Array.isArray(res.data.videos)) return;
+        const apiVideos: any[] = res.data.videos;
+        const byId = new Map(INITIAL_VIDEO_GUIDES.map((g) => [g.id, g]));
+        const merged: VideoGuide[] = apiVideos.map((item) => {
+          const existing = byId.get(item.id);
+          const streamUrl = resolveApiVideoSrc(item.stream_url || `/api/learning/videos/${item.id}/stream`);
+          if (existing) {
+            return {
+              ...existing,
+              filename: item.filename || existing.filename,
+              duration: item.duration || existing.duration,
+              videoSrc: streamUrl,
+            };
+          }
+          const colors: Array<'coral' | 'forest' | 'amber' | 'blue' | 'purple'> = ['coral', 'forest', 'blue', 'amber', 'purple'];
+          return {
+            id: item.id,
+            number: Number(item.number) || 0,
+            filename: item.filename,
+            badge: item.badge || `Guide ${item.number} • ${item.filename}`,
+            title: item.title || `ISL Video (${item.filename})`,
+            subtitle: item.subtitle || `Source video ${item.filename} by @silentsigns111`,
+            duration: item.duration || '--',
+            videoSrc: streamUrl,
+            legacyPublicSrc: item.legacy_public_src || undefined,
+            themeColor: colors[((Number(item.number) || 1) - 1) % colors.length],
+            gestures: [],
+          };
+        }).sort((a, b) => a.number - b.number);
+        if (merged.length > 0) {
+          setVideoGuides(merged);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    setActiveVideoSrc(currentGuide.videoSrc);
+    setVideoError(null);
+    setIsVideoLoading(true);
+  }, [currentGuide.id, currentGuide.videoSrc]);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.load();
+    }
+  }, [activeVideoSrc]);
 
   // When switching guides, update active sign
   const handleSelectGuide = (idx: number) => {
-    setSelectedGuideIndex(idx);
-    setActiveSign(VIDEO_GUIDES[idx].gestures[0]?.sign || '');
-    setIsPlaying(false);
+    if (idx === selectedGuideIndex) {
+      return;
+    }
     if (videoRef.current) {
-      videoRef.current.currentTime = VIDEO_GUIDES[idx].gestures[0]?.timestamp || 0;
+      videoRef.current.pause();
+    }
+    setSelectedGuideIndex(idx);
+    const nextGuide = videoGuides[idx];
+    setActiveSign(nextGuide?.gestures[0]?.sign || '');
+    setIsPlaying(false);
+    setVideoError(null);
+    setIsVideoLoading(true);
+    if (nextGuide) {
+      setActiveVideoSrc(nextGuide.videoSrc);
+    }
+  };
+
+  const handleVideoError = () => {
+    if (currentGuide.legacyPublicSrc && activeVideoSrc !== currentGuide.legacyPublicSrc) {
+      setActiveVideoSrc(currentGuide.legacyPublicSrc);
+      setVideoError(null);
+      setIsVideoLoading(true);
+      return;
+    }
+    setIsPlaying(false);
+    setIsVideoLoading(false);
+    setVideoError(`Unable to load ${currentGuide.filename}. Please ensure the backend server is running and try again.`);
+  };
+
+  const handleRetryVideo = () => {
+    setVideoError(null);
+    setIsVideoLoading(true);
+    setActiveVideoSrc(currentGuide.videoSrc);
+    if (videoRef.current) {
+      videoRef.current.load();
     }
   };
 
@@ -538,11 +677,11 @@ export default function LearnFromHere() {
               <h1 className="text-lg sm:text-xl font-extrabold text-charcoal-900 font-display flex items-center gap-2">
                 Learn From Here
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-coral-100 text-coral-600 border border-coral-200">
-                  5 Video Guides
+                  {videoGuides.length} Video Guides
                 </span>
               </h1>
               <p className="text-xs text-charcoal-500 hidden sm:block">
-                Exact ground-truth video guides used to train the SignX AI recognition model (40 signs)
+                Complete @silentsigns111 dataset videos integrated into the SignX Learning section
               </p>
             </div>
           </div>
@@ -565,14 +704,14 @@ export default function LearnFromHere() {
           <div className="max-w-2xl space-y-2 relative z-10">
             <div className="flex items-center gap-2 text-coral-600 text-xs font-bold uppercase tracking-wider font-display">
               <Sparkles className="w-4 h-4 text-coral-500" />
-              Official Model Dataset Reference • 5 Video Curricula
+              Official Model Dataset Reference • {videoGuides.length} Video Curricula
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-charcoal-900 font-display leading-tight">
-              Learn the Exact Signs Recognized by SignX AI
+              Learn Indian Sign Language From Dataset Videos
             </h2>
             <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-              These 5 videos form the ground-truth training source for our 40-gesture Indian Sign Language recognition engine. 
-              Select a video curriculum below, click any sign to jump directly to its exact moment, and practice in real time.
+              These {videoGuides.length} videos from @silentsigns111 form the active dataset corpus for SignX. 
+              Select any video below to watch and practice; verified timestamps are shown where human-confirmed.
             </p>
           </div>
           <div className="absolute -right-6 -bottom-8 opacity-10 pointer-events-none text-charcoal-900">
@@ -588,12 +727,12 @@ export default function LearnFromHere() {
               Choose Training Video Guide
             </span>
             <span className="text-xs text-charcoal-400 font-medium">
-              Video {selectedGuideIndex + 1} of {VIDEO_GUIDES.length}
+              Video {selectedGuideIndex + 1} of {videoGuides.length}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            {VIDEO_GUIDES.map((guide, idx) => {
+            {videoGuides.map((guide, idx) => {
               const isSelected = selectedGuideIndex === idx;
               return (
                 <button
@@ -622,7 +761,7 @@ export default function LearnFromHere() {
                       {guide.title}
                     </h4>
                     <p className="text-[10px] text-charcoal-500 mt-0.5 font-medium">
-                      {guide.gestures.length} Gestures
+                      {guide.gestures.length > 0 ? `${guide.gestures.length} Gestures` : guide.filename}
                     </p>
                   </div>
                 </button>
@@ -652,7 +791,7 @@ export default function LearnFromHere() {
                 <Clock className="w-3.5 h-3.5 text-coral-500" /> {currentGuide.duration} Duration
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-forest-50 text-forest-700 border border-forest-200">
-                {currentGuide.gestures.length} Signs
+                {currentGuide.gestures.length > 0 ? `${currentGuide.gestures.length} Signs` : 'Source Video'}
               </span>
             </div>
           </div>
@@ -662,15 +801,42 @@ export default function LearnFromHere() {
             <div className="lg:col-span-6 flex flex-col items-center">
               <div className="relative w-full max-w-sm rounded-2xl overflow-hidden bg-charcoal-950 border border-cream-300 shadow-md aspect-[9/16] sm:aspect-[3/4] flex items-center justify-center">
                 <video
-                  key={currentGuide.videoSrc}
                   ref={videoRef}
-                  src={currentGuide.videoSrc}
+                  src={activeVideoSrc}
                   playsInline
+                  preload="metadata"
                   muted={isMuted}
+                  onLoadStart={() => setIsVideoLoading(true)}
+                  onLoadedData={() => {
+                    setIsVideoLoading(false);
+                    setVideoError(null);
+                  }}
+                  onCanPlay={() => setIsVideoLoading(false)}
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
+                  onError={handleVideoError}
                   className="w-full h-full object-contain"
                 />
+
+                {isVideoLoading && !videoError && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-charcoal-950/60 text-white text-xs font-semibold pointer-events-none">
+                    Loading {currentGuide.filename}...
+                  </div>
+                )}
+
+                {videoError && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-charcoal-950/90 text-white space-y-3">
+                    <AlertCircle className="w-8 h-8 text-coral-400" />
+                    <p className="text-xs text-cream-200">{videoError}</p>
+                    <button
+                      type="button"
+                      onClick={handleRetryVideo}
+                      className="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-semibold transition-colors"
+                    >
+                      Retry Video
+                    </button>
+                  </div>
+                )}
 
                 {/* Video Overlay Controls */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 rounded-xl bg-charcoal-900/80 backdrop-blur-md border border-white/10 text-white">
@@ -711,7 +877,9 @@ export default function LearnFromHere() {
                 </div>
               </div>
               <p className="text-[11px] text-charcoal-400 mt-2 text-center">
-                Click any sign below to jump to that timestamp in the video
+                {currentGuide.gestures.length > 0
+                  ? 'Click any sign below to jump to that timestamp in the video'
+                  : `Playing ${currentGuide.filename} (@silentsigns111)`}
               </p>
             </div>
 
@@ -719,45 +887,62 @@ export default function LearnFromHere() {
             <div className="lg:col-span-6 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-charcoal-600 font-display">
-                  Interactive Timestamps ({currentGuide.gestures.length})
+                  {currentGuide.gestures.length > 0
+                    ? `Interactive Timestamps (${currentGuide.gestures.length})`
+                    : 'Video Metadata & Verification Status'}
                 </span>
-                <span className="text-xs text-charcoal-400">Click to seek</span>
+                <span className="text-xs text-charcoal-400">
+                  {currentGuide.gestures.length > 0 ? 'Click to seek' : currentGuide.filename}
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
-                {currentGuide.gestures.map((item) => {
-                  const isSelected = activeSign === item.sign;
-                  return (
-                    <button
-                      key={item.sign + item.timestamp}
-                      onClick={() => seekVideo(item.timestamp, item.sign)}
-                      className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between group ${
-                        isSelected
-                          ? 'bg-coral-50 border-coral-400 shadow-sm ring-1 ring-coral-300'
-                          : 'bg-cream-50/60 border-cream-300 hover:bg-white hover:border-coral-200'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className={`text-xs font-black font-display tracking-wide ${isSelected ? 'text-coral-700' : 'text-charcoal-900 group-hover:text-coral-600'}`}>
-                          {item.sign}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-white border border-cream-300 text-charcoal-600">
-                          {Math.floor(item.timestamp / 60)}:{Math.floor(item.timestamp % 60).toString().padStart(2, '0')}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-charcoal-500 line-clamp-2 leading-tight">
-                        {item.description}
-                      </p>
-                      <div className="mt-2 flex items-center justify-between text-[10px] font-semibold text-charcoal-400">
-                        <span>{item.hands}</span>
-                        <span className="text-coral-600 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
-                          Jump to sign →
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              {currentGuide.gestures.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+                  {currentGuide.gestures.map((item) => {
+                    const isSelected = activeSign === item.sign;
+                    return (
+                      <button
+                        key={item.sign + item.timestamp}
+                        onClick={() => seekVideo(item.timestamp, item.sign)}
+                        className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between group ${
+                          isSelected
+                            ? 'bg-coral-50 border-coral-400 shadow-sm ring-1 ring-coral-300'
+                            : 'bg-cream-50/60 border-cream-300 hover:bg-white hover:border-coral-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <span className={`text-xs font-black font-display tracking-wide ${isSelected ? 'text-coral-700' : 'text-charcoal-900 group-hover:text-coral-600'}`}>
+                            {item.sign}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-white border border-cream-300 text-charcoal-600">
+                            {Math.floor(item.timestamp / 60)}:{Math.floor(item.timestamp % 60).toString().padStart(2, '0')}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-charcoal-500 line-clamp-2 leading-tight">
+                          {item.description}
+                        </p>
+                        <div className="mt-2 flex items-center justify-between text-[10px] font-semibold text-charcoal-400">
+                          <span>{item.hands}</span>
+                          <span className="text-coral-600 opacity-0 group-hover:opacity-100 transition-opacity font-bold">
+                            Jump to sign →
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-cream-50/60 border border-cream-300 text-xs space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-charcoal-900">
+                    <BookOpen className="w-4 h-4 text-coral-500" />
+                    <span>Pending Human Verification</span>
+                  </div>
+                  <p className="text-[11px] text-charcoal-600 leading-relaxed">
+                    Video <strong>{currentGuide.filename}</strong> ({currentGuide.duration}, creator @silentsigns111) is available for full playback.
+                    Verified sign timestamps and ISL meanings are intentionally omitted until human-confirmed — raw OCR captions are not shown as verified sign labels.
+                  </p>
+                </div>
+              )}
 
               {/* Active Sign Deep Dive Tip */}
               {activeSign && (() => {
