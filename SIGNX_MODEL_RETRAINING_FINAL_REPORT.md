@@ -94,9 +94,9 @@ Because `approved_count == 0` blocks real-data supervised training, **zero train
 - **Active Fallback Checkpoint:** `backend/model/trained_model/sign_language_rf_model.joblib`
 - **Target Temporal Production Path (Awaiting Real Training After Approvals):** `backend/model/signx_temporal/` (`signx_temporal_model.pt`)
 - **UI Preservation:** Zero changes made to UI layout, colors, typography, buttons, logo, animations, or navigation.
-- **Git Status:** Changes committed cleanly on local `main` (without `.env`, secrets, `node_modules`, `.venv`, `__pycache__`, or >300 MB regenerable review PNG caches). Outbound push from this host depends on `github.com:443` network reachability.
+- **Git Status:** Committed cleanly on `main` and **pushed to `https://github.com/bhavyadavane14/Sign_Language.git`** (tracking `origin/main` cleanly from `e6e1384` through `5909a14`; `.env`, secrets, `node_modules`, `.venv`, `__pycache__`, and >300 MB regenerable review PNG caches remain excluded).
 - **Blockers & Required Manual Next Steps:**
   1. Complete human visual review and explicitly mark `Approval status = Approved` with verified ISL labels in `SignX-AI-Lab/dataset/processed/human_review_v2/approved_annotations_template.csv` / `human_annotation_review.xlsx`.
   2. Collect recordings from `>= 2–3` additional distinct signers across `>= 3` videos per target class so 3-way video/signer splits can be evaluated reliably.
   3. Re-run `prepare_approved_dataset.py` -> execute `SignX_Production_Training.ipynb` on Colab T4 GPU -> export real `signx_temporal_model.pt` + metrics into `backend/model/signx_temporal/`.
-  4. Push local `main` commits to GitHub once internet access to `github.com:443` is available, then perform a physical webcam smoke test in Chrome.
+  4. Perform a physical live webcam smoke test in Chrome with real camera hardware permission.
