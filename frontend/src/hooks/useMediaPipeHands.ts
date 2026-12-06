@@ -110,6 +110,11 @@ export function useMediaPipeHands(
         backendReachableRef.current = true;
         const loaded = res.data.model_status === 'loaded';
         const temporalReady = Boolean(res.data.temporal_model_ready);
+        if (!temporalReady) {
+          console.warn(
+            `SignX model notice: temporal_model_ready=false (${res.data.deployment_mode || 'development_legacy_fallback'}).`
+          );
+        }
         setState(s => ({
           ...s,
           isModelLoaded: loaded,

@@ -130,18 +130,23 @@ def augment_training_sequence(
     coord_jitter_std: float = 0.005,
     scale_range: tuple[float, float] = (0.95, 1.05),
     shift_std: float = 0.015,
+    rotation_max_deg: float = 6.0,
+    frame_drop_prob: float = 0.05,
 ) -> np.ndarray:
     """Apply label-preserving augmentation ONLY to a single training sequence.
 
-    Never applies horizontal mirroring (which swaps left/right sign handedness).
-    Preserves exact 0.0 values on padded frames and absent hands.
+    Includes temporal speed jitter, mild frame dropping (for clips >= 10 frames),
+    small 2D wrist-centered camera tilt/rotation, isotropic scale, small translation,
+    and Gaussian coordinate noise. Never applies horizontal mirroring (which swaps
+    left/right sign handedness). Preserves exact 0.0 values on padded frames and
+    absent hands, and pins wrist-relative origin landmarks [10:13] and [73:76] to 0.0.
     """
     aug = seq.copy()
     valid_mask = aug[:, 136] > 0.5
     if not valid_mask.any():
         return aug
 
-    # 1. Mild temporal speed jitter among valid frames only
+    # 1. Mild temporal speed jitter + occasional single-frame drop on long valid clips
     valid_idx = np.where(valid_mask)[0]
     if len(valid_idx) >= 6:
         n_v = len(valid_idx)
@@ -149,22 +154,38 @@ def augment_training_sequence(
         warp = np.clip(np.round(np.sort(warp)).astype(int), 0, n_v - 1)
         aug[valid_idx] = aug[valid_idx[warp]]
 
-    # 2. Small isotropic scale on palm-normalized pose + tiny wrist translation + jitter
-    scale = float(rng.uniform(*scale_range))
-    dx, dy = rng.normal(0.0, shift_std, size=2).astype(np.float32)
+    if len(valid_idx) >= 10 and frame_drop_prob > 0.0:
+        keep = rng.random(len(valid_idx)) >= frame_drop_prob
+        # Ensure at least 6 valid frames remain and start/end stay anchored
+        keep[0] = True
+        keep[-1] = True
+        kept_idx = valid_idx[keep]
+        if 6 <= len(kept_idx) < len(valid_idx):
+            packed = aug[kept_idx]
+            aug[valid_idx] = 0.0
+            aug[: len(packed)] = packed
 
+    # Refresh masks after any frame packing
     l_mask = (aug[:, 136] > 0.5) & (aug[:, 137] > 0.5)
     r_mask = (aug[:, 136] > 0.5) & (aug[:, 138] > 0.5)
     b_mask = (aug[:, 136] > 0.5) & (aug[:, 139] > 0.5)
+
+    # 2. Small isotropic scale + small 2D camera-plane rotation + tiny wrist translation + jitter
+    scale = float(rng.uniform(*scale_range))
+    dx, dy = rng.normal(0.0, shift_std, size=2).astype(np.float32)
+    theta = np.deg2rad(float(rng.uniform(-rotation_max_deg, rotation_max_deg)))
+    c_rot, s_rot = np.float32(np.cos(theta)), np.float32(np.sin(theta))
+    rot_2d = np.array([[c_rot, -s_rot], [s_rot, c_rot]], dtype=np.float32)
 
     if l_mask.any():
         aug[l_mask, 0] += dx
         aug[l_mask, 1] += dy
         aug[l_mask, 0:3] += rng.normal(0.0, coord_jitter_std, size=(l_mask.sum(), 3)).astype(np.float32)
-        # Keep left wrist-relative origin [10:13] exact 0.0; augment only landmarks 1..20 [13:73]
+        l_rel = aug[l_mask, 13:73].reshape(-1, 20, 3) * scale
+        l_rel[:, :, :2] = l_rel[:, :, :2] @ rot_2d.T
         aug[l_mask, 10:13] = 0.0
         aug[l_mask, 13:73] = (
-            aug[l_mask, 13:73] * scale
+            l_rel.reshape(-1, 60)
             + rng.normal(0.0, coord_jitter_std, size=(l_mask.sum(), 60)).astype(np.float32)
         )
 
@@ -172,10 +193,11 @@ def augment_training_sequence(
         aug[r_mask, 3] += dx
         aug[r_mask, 4] += dy
         aug[r_mask, 3:6] += rng.normal(0.0, coord_jitter_std, size=(r_mask.sum(), 3)).astype(np.float32)
-        # Keep right wrist-relative origin [73:76] exact 0.0; augment only landmarks 1..20 [76:136]
+        r_rel = aug[r_mask, 76:136].reshape(-1, 20, 3) * scale
+        r_rel[:, :, :2] = r_rel[:, :, :2] @ rot_2d.T
         aug[r_mask, 73:76] = 0.0
         aug[r_mask, 76:136] = (
-            aug[r_mask, 76:136] * scale
+            r_rel.reshape(-1, 60)
             + rng.normal(0.0, coord_jitter_std, size=(r_mask.sum(), 60)).astype(np.float32)
         )
 
