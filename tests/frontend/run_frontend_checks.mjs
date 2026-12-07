@@ -391,6 +391,25 @@ test('recognizeHandGesture is scale-invariant, avoids false labels, and handles 
     'YOU'
   );
   assert.equal(recognizeHandGesture([makeHand({ thumbMode: 'up' })]).sign, 'GOOD');
+  assert.equal(
+    recognizeHandGesture([
+      makeHand({ ext: { index: true, middle: true }, spread: 0.25, thumbMode: 'tucked' }),
+    ]).sign,
+    'V'
+  );
+  assert.equal(
+    recognizeHandGesture([makeHand({ ext: { pinky: true }, thumbMode: 'out' })]).sign,
+    'Y'
+  );
+  assert.equal(
+    recognizeHandGesture([makeHand({ wrist: [0.22, 0.36], scale: 0.12, thumbMode: 'side' })]).sign,
+    'APPLE'
+  );
+  const ttsSrc = readSrc('services/ttsService.ts');
+  assert.ok(!ttsSrc.includes("English: 'A (Apple)'"));
+  assert.ok(!ttsSrc.includes("English: 'A for Apple.'"));
+  assert.ok(ttsSrc.includes("'V':"));
+  assert.ok(ttsSrc.includes("'Y':"));
 
   // Two-hand HELP & STRONG
   const flatHorizHand = makeHand({

@@ -497,9 +497,27 @@ export function recognizeHandGesture(
     return { sign: null, confidence: 0 };
   }
 
-  // [GOOD]: Closed fist + thumb extended high above index knuckle
+  // [Y]: Thumb out + Pinky raised upright, Index/Middle/Ring folded (check before GOOD)
+  const pinkyRaised =
+    h.isPinkyExtended ||
+    ((p[17].y - p[20].y) > 0.40 * ps && dist(p[20], p[0]) > dist(p[18], p[0]) * 1.06);
+  const thumbOutForY =
+    h.isThumbExtendedOut ||
+    (dist(p[4], p[5]) / ps > 0.42 && dist(p[4], p[17]) / ps > 0.85);
+  if (
+    !h.isIndexExtended &&
+    !h.isMiddleExtended &&
+    !h.isRingExtended &&
+    pinkyRaised &&
+    thumbOutForY
+  ) {
+    return { sign: 'Y', confidence: 0.96 };
+  }
+
+  // [GOOD]: Closed fist + thumb extended high above index knuckle (pinky folded)
   if (
     h.extendedCount === 0 &&
+    !pinkyRaised &&
     h.isThumbPointingUp &&
     (p[5].y - p[4].y) > 0.32 * ps
   ) {
@@ -512,7 +530,8 @@ export function recognizeHandGesture(
     h.isMiddleExtended &&
     h.isRingExtended &&
     !h.isPinkyExtended &&
-    p[8].y < p[0].y - 0.55 * ps
+    p[8].y < p[0].y - 0.55 * ps &&
+    p[16].y < p[0].y - 0.50 * ps
   ) {
     return { sign: 'WATER', confidence: 0.96 };
   }
@@ -583,6 +602,19 @@ export function recognizeHandGesture(
     return { sign: 'H', confidence: 0.95 };
   }
 
+  // [V]: Index & Middle extended upright in a V; Ring & Pinky folded
+  if (
+    h.isIndexExtended &&
+    h.isMiddleExtended &&
+    !h.isRingExtended &&
+    !h.isPinkyExtended &&
+    (p[0].y - p[8].y) > 0.55 * ps &&
+    (p[0].y - p[12].y) > 0.55 * ps &&
+    h.dIndexMiddleNorm >= 0.24
+  ) {
+    return { sign: 'V', confidence: 0.96 };
+  }
+
   // [HELLO] vs [B]: Four fingers cleanly extended upright
   if (h.extendedCount === 4 && (p[0].y - p[8].y) > 0.60 * ps) {
     const thumbInsidePalm =
@@ -600,8 +632,12 @@ export function recognizeHandGesture(
     }
   }
 
-  // [A] / [E] / [O] / [C]: Fist & curved single-hand shapes (zero straight fingers)
+  // [APPLE] / [A] / [E] / [O] / [C]: Fist & curved single-hand shapes (zero straight fingers)
   if (h.extendedCount === 0 && (p[5].y - p[4].y) <= 0.32 * ps) {
+    // [APPLE]: Closed fist held in upper cheek/face region
+    if (p[0].y < 0.46 && p[9].y < 0.38 && dist(p[8], p[0]) < dist(p[5], p[0]) * 1.12) {
+      return { sign: 'APPLE', confidence: 0.95 };
+    }
     const thumbSideNorm = Math.min(dist(p[4], p[5]), dist(p[4], p[6])) / ps;
     // [A]: Tight closed fist with thumb resting upright outside index side (fingers folded down)
     if (

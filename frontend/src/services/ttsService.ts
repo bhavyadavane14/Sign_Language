@@ -187,28 +187,28 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'భాష'
   },
   'A': {
-    English: 'A (Apple)',
-    Hindi: 'ए (एप्पल)',
-    Marathi: 'ए (सफरचंद)',
-    Bengali: 'এ (আপেল)',
-    Tamil: 'ஏ (ஆப்பிள்)',
-    Telugu: 'ఎ (ఆపిల్)'
+    English: 'A',
+    Hindi: 'ए',
+    Marathi: 'ए',
+    Bengali: 'এ',
+    Tamil: 'ஏ',
+    Telugu: 'ఎ'
   },
   'B': {
-    English: 'B (Ball)',
-    Hindi: 'बी (बॉल)',
-    Marathi: 'बी (चेंडू)',
-    Bengali: 'বি (বল)',
-    Tamil: 'பி (பந்து)',
-    Telugu: 'బి (బంతి)'
+    English: 'B',
+    Hindi: 'बी',
+    Marathi: 'बी',
+    Bengali: 'বি',
+    Tamil: 'பி',
+    Telugu: 'బి'
   },
   'C': {
-    English: 'C (Cat)',
-    Hindi: 'सी (कैट)',
-    Marathi: 'सी (मांजर)',
-    Bengali: 'সি (বিড়াল)',
-    Tamil: 'சி (பூனை)',
-    Telugu: 'సి (పిల్లి)'
+    English: 'C',
+    Hindi: 'सी',
+    Marathi: 'सी',
+    Bengali: 'সি',
+    Tamil: 'சி',
+    Telugu: 'సి'
   },
   'APPLE': {
     English: 'Apple',
@@ -227,12 +227,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'బంతి'
   },
   'D': {
-    English: 'D (Dog)',
-    Hindi: 'डी (डॉग)',
-    Marathi: 'डी (कुत्रा)',
-    Bengali: 'ডি (কুকুর)',
-    Tamil: 'டி (நாய்)',
-    Telugu: 'డి (కుక్క)'
+    English: 'D',
+    Hindi: 'डी',
+    Marathi: 'डी',
+    Bengali: 'ডি',
+    Tamil: 'டி',
+    Telugu: 'డి'
   },
   'YOU': {
     English: 'You',
@@ -275,12 +275,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'రాత్రి భోజనం'
   },
   'E': {
-    English: 'E (Elephant)',
-    Hindi: 'ई (हाथी)',
-    Marathi: 'ई (हत्ती)',
-    Bengali: 'ই (হাতি)',
-    Tamil: 'ஈ (யானை)',
-    Telugu: 'ఈ (ఏనుగు)'
+    English: 'E',
+    Hindi: 'ई',
+    Marathi: 'ई',
+    Bengali: 'ই',
+    Tamil: 'ஈ',
+    Telugu: 'ఈ'
   },
   'ELEPHANT': {
     English: 'Elephant',
@@ -291,12 +291,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'ఏనుగు'
   },
   'F': {
-    English: 'F (Fox)',
-    Hindi: 'एफ़ (लोमड़ी)',
-    Marathi: 'एफ़ (कोल्हा)',
-    Bengali: 'এফ (শেয়াল)',
-    Tamil: 'எஃப் (நரி)',
-    Telugu: 'ఎఫ్ (నక్క)'
+    English: 'F',
+    Hindi: 'एफ़',
+    Marathi: 'एफ़',
+    Bengali: 'এফ',
+    Tamil: 'எஃப்',
+    Telugu: 'ఎఫ్'
   },
   'FOX': {
     English: 'Fox',
@@ -307,12 +307,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'నక్క'
   },
   'G': {
-    English: 'G (Gift)',
-    Hindi: 'जी (उपहार)',
-    Marathi: 'जी (भेटवस्तू)',
-    Bengali: 'জি (উপহার)',
-    Tamil: 'ஜி (பரிசு)',
-    Telugu: 'జి (బహుమతి)'
+    English: 'G',
+    Hindi: 'जी',
+    Marathi: 'जी',
+    Bengali: 'জি',
+    Tamil: 'ஜி',
+    Telugu: 'జి'
   },
   'GIFT': {
     English: 'Gift',
@@ -323,12 +323,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'బహుమతి'
   },
   'H': {
-    English: 'H (Happy)',
-    Hindi: 'एच (खुश)',
-    Marathi: 'एच (आनंदी)',
-    Bengali: 'এইচ (খুশি)',
-    Tamil: 'ஹெச் (மகிழ்ச்சி)',
-    Telugu: 'హెచ్ (సంతోషం)'
+    English: 'H',
+    Hindi: 'एच',
+    Marathi: 'एच',
+    Bengali: 'এইচ',
+    Tamil: 'ஹெச்',
+    Telugu: 'హెచ్'
   },
   'HAPPY': {
     English: 'Happy',
@@ -339,12 +339,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'సంతోషం'
   },
   'M': {
-    English: 'M (Mango)',
-    Hindi: 'एम (आम)',
-    Marathi: 'एम (आंबा)',
-    Bengali: 'এম (আম)',
-    Tamil: 'எம் (மாம்பழம்)',
-    Telugu: 'ఎమ్ (మామిడి)'
+    English: 'M',
+    Hindi: 'एम',
+    Marathi: 'एम',
+    Bengali: 'এম',
+    Tamil: 'எம்',
+    Telugu: 'ఎమ్'
   },
   'MANGO': {
     English: 'Mango',
@@ -355,12 +355,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'మామిడి'
   },
   'N': {
-    English: 'N (Nose)',
-    Hindi: 'एन (नाक)',
-    Marathi: 'एन (नाक)',
-    Bengali: 'এন (নাক)',
-    Tamil: 'என் (மூக்கு)',
-    Telugu: 'ఎన్ (ముక్కు)'
+    English: 'N',
+    Hindi: 'एन',
+    Marathi: 'एन',
+    Bengali: 'এন',
+    Tamil: 'என்',
+    Telugu: 'ఎన్'
   },
   'NOSE': {
     English: 'Nose',
@@ -371,12 +371,12 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'ముక్కు'
   },
   'O': {
-    English: 'O (Orange)',
-    Hindi: 'ओ (संतरा)',
-    Marathi: 'ओ (संत्रे)',
-    Bengali: 'ও (কমলালেবু)',
-    Tamil: 'ஓ (ஆரஞ்சு)',
-    Telugu: 'ఓ (నారింజ)'
+    English: 'O',
+    Hindi: 'ओ',
+    Marathi: 'ओ',
+    Bengali: 'ও',
+    Tamil: 'ஓ',
+    Telugu: 'ఓ'
   },
   'ORANGE': {
     English: 'Orange',
@@ -387,12 +387,28 @@ const SIGN_TRANSLATIONS: Record<string, Record<SupportedLanguage, string>> = {
     Telugu: 'నారింజ'
   },
   'P': {
-    English: 'P (Pen)',
-    Hindi: 'पी (कलम)',
-    Marathi: 'पी (पेन/लेखणी)',
-    Bengali: 'পি (কলম)',
-    Tamil: 'பி (பேனா)',
-    Telugu: 'పి (కలం)'
+    English: 'P',
+    Hindi: 'पी',
+    Marathi: 'पी',
+    Bengali: 'পি',
+    Tamil: 'பி',
+    Telugu: 'పి'
+  },
+  'V': {
+    English: 'V',
+    Hindi: 'व्ही',
+    Marathi: 'व्ही',
+    Bengali: 'ভি',
+    Tamil: 'வி',
+    Telugu: 'వి'
+  },
+  'Y': {
+    English: 'Y',
+    Hindi: 'वाय',
+    Marathi: 'वाय',
+    Bengali: 'ওয়াই',
+    Tamil: 'ஒய்',
+    Telugu: 'వై'
   },
   'PEN': {
     English: 'Pen',
@@ -484,42 +500,8 @@ export function synthesizeSentence(tokens: string[], targetLanguage: SupportedLa
     };
   }
 
-  // [B] Alphabets (from Clip 2)
-  if (cleanTokens.length === 1 || tokenSet.size === 1) {
-    if (tokenSet.has('A')) {
-      const map: Record<SupportedLanguage, string> = {
-        English: 'A for Apple.',
-        Hindi: 'ए फॉर एप्पल (सेब)।',
-        Marathi: 'ए फॉर एप्पल (सफरचंद).',
-        Bengali: 'এ ফর অ্যাপেল।',
-        Tamil: 'ஏ ஃபார் ஆப்பிள்.',
-        Telugu: 'ఎ ఫర్ ఆపిల్.'
-      };
-      return { englishText: 'A for Apple.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
-    }
-    if (tokenSet.has('B')) {
-      const map: Record<SupportedLanguage, string> = {
-        English: 'B for Ball.',
-        Hindi: 'बी फॉर बॉल (गेंद)।',
-        Marathi: 'बी फॉर बॉल (चेंडू).',
-        Bengali: 'বি ফর বল।',
-        Tamil: 'பி ஃபார் பால்.',
-        Telugu: 'బి ఫర్ బంతి.'
-      };
-      return { englishText: 'B for Ball.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
-    }
-    if (tokenSet.has('C')) {
-      const map: Record<SupportedLanguage, string> = {
-        English: 'C for Cat.',
-        Hindi: 'सी फॉर कैट (बिल्ली)।',
-        Marathi: 'सी फॉर मांजर.',
-        Bengali: 'সি ফর বিড়াল।',
-        Tamil: 'சி ஃபார் பூனை.',
-        Telugu: 'సి ఫర్ పిల్లి.'
-      };
-      return { englishText: 'C for Cat.', translatedText: map[targetLanguage] || map.English, tokens: cleanTokens };
-    }
-  }
+  // [B] Individual letters stay distinct from words (A != "A for Apple")
+  // Handled by word-by-word fallback translation below so each token translates independently.
 
   // [C] "I AM LEARNING SIGN LANGUAGE"
   const hasLearningSeq = tokenSet.has('LEARNING') && (tokenSet.has('LANGUAGE') || tokenSet.has('SIGN'));
