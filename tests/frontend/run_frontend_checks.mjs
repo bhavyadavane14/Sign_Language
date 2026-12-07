@@ -336,6 +336,19 @@ test('recognizeHandGesture is scale-invariant, avoids false labels, and handles 
     ]).sign,
     'HELLO'
   );
+  // Foreshortened/narrower finger spread with thumb clearly extended sideways must still be HELLO, never B
+  assert.equal(
+    recognizeHandGesture([
+      makeHand({
+        wrist: [0.5, 0.70],
+        scale: 0.13,
+        ext: { index: true, middle: true, ring: true, pinky: true },
+        spread: 0.11,
+        thumbMode: 'out',
+      }),
+    ]).sign,
+    'HELLO'
+  );
 
   const bMid = makeHand({
     wrist: [0.5, 0.70],

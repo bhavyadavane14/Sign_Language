@@ -115,10 +115,12 @@ function analyzeHand(hand: HandLandmark[]): HandAnalysis {
 
   const thumbCos = jointCosine(hand[1], hand[2], hand[4]);
   const thumbToIndexMcpNorm = dist(hand[4], hand[5]) / palmScale;
+  const thumbToMiddleMcpNorm = dist(hand[4], hand[9]) / palmScale;
   const thumbToPinkyMcpNorm = dist(hand[4], hand[17]) / palmScale;
   const isThumbExtendedOut =
-    thumbToIndexMcpNorm > 0.56 &&
-    thumbToPinkyMcpNorm > 0.92 &&
+    thumbToIndexMcpNorm > 0.38 &&
+    thumbToMiddleMcpNorm > 0.56 &&
+    thumbToPinkyMcpNorm > 0.88 &&
     thumbCos > 0.40;
 
   const isThumbPointingUp =
@@ -583,14 +585,17 @@ export function recognizeHandGesture(
 
   // [HELLO] vs [B]: Four fingers cleanly extended upright
   if (h.extendedCount === 4 && (p[0].y - p[8].y) > 0.60 * ps) {
+    const thumbInsidePalm =
+      h.isThumbTuckedAcrossPalm ||
+      (!h.isThumbExtendedOut && dist(p[4], p[17]) / ps < 0.84);
     const tightlyTogether =
       h.dIndexMiddleNorm < 0.34 &&
       h.dMiddleRingNorm < 0.34 &&
       h.dRingPinkyNorm < 0.38;
-    if (tightlyTogether && (h.isThumbTuckedAcrossPalm || !h.isThumbExtendedOut)) {
+    if (tightlyTogether && thumbInsidePalm) {
       return { sign: 'B', confidence: 0.96 };
     }
-    if (h.meanFingerSpreadNorm >= 0.32 || h.isThumbExtendedOut) {
+    if (h.meanFingerSpreadNorm >= 0.30 || h.isThumbExtendedOut || h.dRingPinkyNorm >= 0.38) {
       return { sign: 'HELLO', confidence: 0.97 };
     }
   }
