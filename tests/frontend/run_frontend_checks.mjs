@@ -426,6 +426,19 @@ test('recognizeHandGesture is scale-invariant, avoids false labels, and handles 
   const fistRight = makeHand({ wrist: [0.65, 0.62], scale: 0.13, thumbMode: 'tucked' });
   assert.equal(recognizeHandGesture([fistLeft, fistRight]).sign, 'STRONG');
 
+  // Two-hand WAIT, FAMILY, FRIEND, and two-hand WATER (never falsely detected as 1-hand HELLO)
+  const waitL = makeHand({ wrist: [0.30, 0.66], scale: 0.12, ext: { index: true, middle: true, ring: true, pinky: true }, spread: 0.24, thumbMode: 'out' });
+  const waitR = makeHand({ wrist: [0.72, 0.66], scale: 0.12, ext: { index: true, middle: true, ring: true, pinky: true }, spread: 0.24, thumbMode: 'out' });
+  assert.equal(recognizeHandGesture([waitL, waitR]).sign, 'WAIT');
+
+  const famL = makeHand({ wrist: [0.34, 0.58], scale: 0.11, ext: { middle: true, ring: true, pinky: true }, spread: 0.25, thumbMode: 'pinch' });
+  const famR = makeHand({ wrist: [0.68, 0.58], scale: 0.11, ext: { middle: true, ring: true, pinky: true }, spread: 0.25, thumbMode: 'pinch' });
+  assert.equal(recognizeHandGesture([famL, famR]).sign, 'FAMILY');
+
+  const waterCupL = makeHand({ wrist: [0.38, 0.58], scale: 0.12, ext: { index: true, middle: true, ring: true }, spread: 0.20, thumbMode: 'tucked' });
+  const waterCupR = makeHand({ wrist: [0.62, 0.58], scale: 0.12, ext: { index: true, middle: true, ring: true, pinky: true }, spread: 0.16, thumbMode: 'tucked' });
+  assert.equal(recognizeHandGesture([waterCupL, waterCupR]).sign, 'WATER');
+
   // Neutral / resting / inverted hands return null instead of guessing wrong signs
   assert.equal(recognizeHandGesture([makeHand({ restingLow: true, thumbMode: 'side' })]).sign, null);
   assert.equal(recognizeHandGesture([makeHand({ invert: true, thumbMode: 'tucked' })]).sign, null);
@@ -482,4 +495,32 @@ test('Hamburger menu includes Speech-to-Sign Human Avatar page grounded in 17-vi
   assert.ok(appSrc.includes('/sign-avatar'));
   assert.ok(avatarPageSrc.includes('avatarSignLibrary.json'));
   assert.ok(avatarPageSrc.includes('SpeechRecognition'));
+});
+
+test('Auth enforces session-only persistence, clean logout, and honest Google OAuth error handling', () => {
+  const authCtx = readSrc('context/AuthContext.tsx');
+  const fbSrc = readSrc('config/firebase.ts');
+  const apiSrc = readSrc('services/api.ts');
+  const loginSrc = readSrc('pages/Login.tsx');
+
+  assert.ok(fbSrc.includes('browserSessionPersistence'));
+  assert.ok(fbSrc.includes('setPersistence'));
+  assert.ok(authCtx.includes("sessionStorage.getItem('token')"));
+  assert.ok(authCtx.includes('signOut(auth)'));
+  assert.ok(apiSrc.includes("sessionStorage.getItem('token')"));
+  assert.ok(!loginSrc.includes('google.user@signx.in'));
+  assert.ok(loginSrc.includes('auth/unauthorized-domain'));
+});
+
+test('Android APK launcher icons match favicon and omit legacy robot vector XML', () => {
+  const resRoot = path.resolve(__dirname, '../../frontend/android/app/src/main/res');
+  assert.ok(fs.existsSync(path.resolve(__dirname, '../../frontend/public/signx_logo.png')));
+  assert.equal(fs.existsSync(path.join(resRoot, 'drawable-v24/ic_launcher_foreground.xml')), false);
+  for (const density of ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']) {
+    for (const file of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
+      const fpath = path.join(resRoot, `mipmap-${density}`, file);
+      assert.ok(fs.existsSync(fpath), `Missing APK icon: ${fpath}`);
+      assert.ok(fs.statSync(fpath).size > 1500, `Unexpectedly small APK icon: ${fpath}`);
+    }
+  }
 });

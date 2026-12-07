@@ -2,6 +2,8 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { 
   getAuth, 
   GoogleAuthProvider, 
+  browserSessionPersistence,
+  setPersistence,
   signInWithPopup, 
   signInWithRedirect,
   getRedirectResult,
@@ -25,6 +27,7 @@ const firebaseConfig = {
 // Initialize Firebase App instance safely
 export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+void setPersistence(auth, browserSessionPersistence).catch(() => {});
 export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
 

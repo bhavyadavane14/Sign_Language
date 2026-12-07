@@ -112,7 +112,9 @@ def test_default_model_loading_preserves_rf_fallback() -> None:
     assert len(adapter.get_classes()) == 40
     info = adapter.get_model_info()
     assert info["model_status"] == "loaded"
-    assert "94.65%" in info["accuracy"]
+    metrics_path = BACKEND_DIR / "model" / "trained_model" / "evaluation_metrics.json"
+    expected_pct = f"{json.loads(metrics_path.read_text(encoding='utf-8'))['accuracy'] * 100:.2f}%"
+    assert expected_pct in info["accuracy"]
 
 
 def test_temporal_bundle_loading_lstm_and_gru(tmp_path: Path) -> None:

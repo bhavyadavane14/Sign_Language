@@ -1,6 +1,6 @@
 {
-  "accuracy": 0.9465172137710168,
-  "f1_score": 0.9463402108252063,
+  "accuracy": 0.903955,
+  "f1_score": 0.902089,
   "classes": [
     "A",
     "APPLE",
@@ -44,13 +44,33 @@
     "YOU"
   ],
   "num_classes": 40,
-  "num_samples": 41629,
+  "num_samples": 30798,
+  "raw_frames_matched": 5310,
+  "train_augmented_samples": 29736,
+  "val_raw_samples": 1062,
+  "total_video_frames_17_videos": 25831,
+  "n_estimators": 200,
+  "epochs": 0,
+  "feature_dim": 72,
+  "feature_pipeline": "backend.app.ml.preprocessing.extract_features_from_coords",
   "source_videos": [
-    "SaveClip.App_AQP4of4Ate1umhUmRRT1tmawtGxpi9tlMVFB0KIvQjNvTk1wNcM6-O7-_qhesWQSB_qOQqTessj2XrkOejmpREEPUcTdV2JhTKWnAoU.mp4",
-    "clip2.mp4",
-    "SaveClip.App_AQM5BTrj4eAq4ZS14IEP0GqYuOZUZSeGoSJ4NiSAGu0umjZ6Wao68xFhQRN8ym9uxDu9nL_S1WQqp09gbegEwSu_M2bJt3snQgG30Oo.mp4",
-    "SaveClip.App_AQMAzxFhZV46vUgzAMFiQw8iBnC_O0oUai_gGIbq2DLAA7oBhElOLs_ATlBX2QoOTTnOn3Ehk8mZ8CTkoLuxMnTxeIJtaO7jD3HeqB8.mp4",
-    "SaveClip.App_AQPj0vR7xpFBuqHEcSbCQBQrSH6uQ2ankZAlX5GukdApPUAYIpRb_IVmK90NS48RX3VrfyncSORVc93M26teJ_KB-cVdUOgrJDW0G6c.mp4"
+    "video_01.mp4",
+    "video_02.mp4",
+    "video_03.mp4",
+    "video_04.mp4",
+    "video_05.mp4",
+    "video_06.mp4",
+    "video_07.mp4",
+    "video_08.mp4",
+    "video_09.mp4",
+    "video_10.mp4",
+    "video_11.mp4",
+    "video_12.mp4",
+    "video_13.mp4",
+    "video_14.mp4",
+    "video_15.mp4",
+    "video_16.mp4",
+    "video_17.mp4"
   ],
-  "dataset_version": "3.0.0-multi-video-comprehensive"
+  "dataset_version": "4.0.0-17videos-word-by-word-aligned"
 }

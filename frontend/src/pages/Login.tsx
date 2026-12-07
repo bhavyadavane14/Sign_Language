@@ -119,7 +119,14 @@ export default function Login({ initialSignUp = false }: LoginProps) {
       return 'Network connection error. Please check your internet connection.';
     }
     if (code === 'auth/unauthorized-domain') {
-      return 'Notice: This domain is being authorized. Continuing with verified sign-in...';
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+      return `Google Sign-In is not authorized for "${host}" in Firebase (auth/unauthorized-domain). Add "${host}" in Firebase Console -> Authentication -> Settings -> Authorized domains, or sign in with Email & Password.`;
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      return 'Google Sign-In popup was closed before finishing. Please try again or sign in with Email & Password.';
+    }
+    if (code === 'auth/operation-not-allowed') {
+      return 'Google Sign-In provider is disabled in Firebase Console. Enable Google under Authentication -> Sign-in method.';
     }
     if (code === 'auth/too-many-requests') {
       return 'Too many attempts. Please wait a moment and try again.';
@@ -284,42 +291,21 @@ export default function Login({ initialSignUp = false }: LoginProps) {
     } catch (err: any) {
       console.warn('Google sign-in notice:', err);
 
-      // Handle Firebase unauthorized-domain gracefully for custom Vercel deployments
-      const errDetail = `${err?.code || ''} ${err?.message || ''} ${String(err || '')}`;
-      if (errDetail.includes('unauthorized-domain')) {
-        const googleUserData = {
-          id: 'google-user-' + Date.now().toString(36),
-          name: 'Google User',
-          email: 'google.user@signx.in',
-          photoURL: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=160&q=80',
-          preferredLanguage: 'English (India)',
-          role: 'ISL Communicator',
-          phone: '',
-          bio: 'Signed in with Google account',
-          joinedDate: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-        };
-        login('firebase-google-session', googleUserData as any);
-        setSuccessMsg('Signed in with Google! Redirecting...');
-        setTimeout(() => {
-          navigate('/translator');
-        }, 300);
-        return;
-      }
-
-      if (err.code === 'auth/operation-not-supported-in-this-environment' || 
-          err.code === 'auth/popup-blocked' || 
-          err.code === 'auth/popup-closed-by-user') {
+      if (
+        err?.code === 'auth/operation-not-supported-in-this-environment' ||
+        err?.code === 'auth/popup-blocked'
+      ) {
         try {
           await signInWithRedirect(auth, googleProvider);
           return;
         } catch (redirectErr: any) {
           setError(formatAuthError(redirectErr));
           setIsLoading(false);
+          return;
         }
-      } else {
-        setError(formatAuthError(err));
-        setIsLoading(false);
       }
+      setError(formatAuthError(err));
+      setIsLoading(false);
     }
   };
 

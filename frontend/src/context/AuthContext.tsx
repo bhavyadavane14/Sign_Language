@@ -1,5 +1,6 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState } from 'react';
 import { User } from '../types/auth';
+import { auth, signOut } from '../config/firebase';
 
 interface AuthContextType {
   user: User | null;
@@ -12,33 +13,50 @@ interface AuthContextType {
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+function readSessionToken(): string | null {
+  try {
+    // Clear legacy persistent tokens so reopening a closed page starts logged out
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    return sessionStorage.getItem('token');
+  } catch {
+    return null;
+  }
+}
 
-  useEffect(() => {
-    const savedToken = localStorage.getItem('token');
-    const savedUser = localStorage.getItem('user');
-    if (savedToken && savedUser) {
-      try {
-        setToken(savedToken);
-        setUser(JSON.parse(savedUser));
-      } catch (_) {}
-    }
-  }, []);
+function readSessionUser(): User | null {
+  try {
+    const raw = sessionStorage.getItem('user');
+    return raw ? (JSON.parse(raw) as User) : null;
+  } catch {
+    return null;
+  }
+}
+
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [token, setToken] = useState<string | null>(() => readSessionToken());
+  const [user, setUser] = useState<User | null>(() => readSessionUser());
 
   const login = (newToken: string, newUser: User) => {
     setToken(newToken);
     setUser(newUser);
-    localStorage.setItem('token', newToken);
-    localStorage.setItem('user', JSON.stringify(newUser));
+    try {
+      sessionStorage.setItem('token', newToken);
+      sessionStorage.setItem('user', JSON.stringify(newUser));
+    } catch {
+      // ignore storage errors
+    }
   };
 
   const updateUser = (updated: Partial<User>) => {
     setUser(prev => {
       if (!prev) return null;
       const merged = { ...prev, ...updated };
-      localStorage.setItem('user', JSON.stringify(merged));
+      try {
+        sessionStorage.setItem('user', JSON.stringify(merged));
+      } catch {
+        // ignore storage errors
+      }
       return merged;
     });
   };
@@ -46,8 +64,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     setToken(null);
     setUser(null);
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+    try {
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('user');
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+    } catch {
+      // ignore storage errors
+    }
+    void signOut(auth).catch(() => {});
   };
 
   return (
