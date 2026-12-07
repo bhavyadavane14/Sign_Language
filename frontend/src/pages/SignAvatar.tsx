@@ -100,7 +100,9 @@ export default function SignAvatar() {
   const [isListening, setIsListening] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isLooping, setIsLooping] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [loopNonce, setLoopNonce] = useState(0);
   const [speed, setSpeed] = useState<number>(1.0);
 
   const recognitionRef = useRef<any>(null);
@@ -134,14 +136,19 @@ export default function SignAvatar() {
       if (prev + 1 < wordQueue.length) {
         return prev + 1;
       }
+      if (isLooping) {
+        setLoopNonce((n) => n + 1);
+        return 0;
+      }
       setIsPlaying(false);
       return prev;
     });
-  }, [wordQueue.length]);
+  }, [wordQueue.length, isLooping]);
 
   const handleReplay = () => {
     if (wordQueue.length === 0) return;
     setActiveIndex(0);
+    setLoopNonce((n) => n + 1);
     setIsPlaying(true);
   };
 
@@ -261,6 +268,7 @@ export default function SignAvatar() {
               isPlaying={isPlaying}
               playbackSpeed={speed}
               sourceBadge={badgeLabel}
+              replayKey={`${activeIndex}-${loopNonce}`}
               onWordComplete={handleWordComplete}
             />
 
@@ -285,6 +293,18 @@ export default function SignAvatar() {
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Replay</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsLooping((v) => !v)}
+                  className={`px-3 py-2 rounded-xl border text-xs font-bold transition-colors ${
+                    isLooping
+                      ? 'bg-forest-700 text-white border-forest-800'
+                      : 'bg-cream-100 text-charcoal-700 border-cream-300 hover:bg-cream-200'
+                  }`}
+                >
+                  {isLooping ? 'Loop: ON' : 'Loop: OFF'}
                 </button>
               </div>
 

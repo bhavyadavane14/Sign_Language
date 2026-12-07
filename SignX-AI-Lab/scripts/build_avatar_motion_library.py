@@ -38,18 +38,45 @@ DEFAULT_OUT_JSON = REPO_ROOT / "frontend" / "src" / "data" / "avatarSignLibrary.
 TARGET_KEYFRAMES = 10
 
 
+PREFERRED_TEACHING_WINDOWS: dict[str, tuple[str, float, float]] = {
+    "A": ("V03", 9.0, 10.5),
+    "B": ("V03", 17.5, 19.2),
+    "C": ("V03", 26.5, 27.8),
+    "D": ("V03", 31.5, 32.5),
+    "I": ("V06", 4.0, 6.4),
+    "O": ("V17", 39.5, 44.0),
+    "U": ("V09", 6.0, 8.0),
+    "V": ("V09", 15.2, 17.3),
+    "W": ("V09", 27.3, 30.8),
+    "Y": ("V11", 16.2, 19.2),
+}
+
+
 def _pick_best_segment(group: pd.DataFrame) -> pd.Series:
     """Select the cleanest segment for a word across all 17 videos."""
+    word = str(group["word"].iloc[0]).upper()
+    if word in PREFERRED_TEACHING_WINDOWS:
+        p_vid, p_s, p_e = PREFERRED_TEACHING_WINDOWS[word]
+        pref = group[
+            (group["video_id"] == p_vid)
+            & (group["start_sec"] >= p_s - 0.8)
+            & (group["start_sec"] <= p_e + 0.8)
+        ]
+        if not pref.empty:
+            return pref.sort_values("hand_valid_frames", ascending=False).iloc[0]
+
     ranked = group.copy()
     ranked["is_isolated"] = (ranked["tokens_in_source_phrase"] == 1).astype(int)
     # Prefer dedicated alphabet/word demos over conversational filler (e.g. "A" in V03 over V07)
     is_short_filler = (ranked["video_id"].isin(["V07", "V12"])) & (ranked["word"].isin(["A", "I", "ON", "A-R"]))
+    is_name_spell = ranked["source_phrase_raw"].astype(str).str.contains("A-", na=False)
     ranked["score"] = (
         ranked["is_isolated"] * 100.0
         + ranked["hand_valid_frames"].clip(upper=90)
         + ranked["two_hand_frames"].clip(upper=40) * 0.25
         + ranked["duration_sec"].clip(upper=4.0) * 5.0
         - is_short_filler.astype(float) * 80.0
+        - is_name_spell.astype(float) * 90.0
     )
     return ranked.sort_values(["score", "hand_valid_frames"], ascending=False).iloc[0]
 

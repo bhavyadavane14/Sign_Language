@@ -22,6 +22,7 @@ export interface HumanSignAvatarProps {
   isPlaying: boolean;
   playbackSpeed?: number;
   sourceBadge?: string | null;
+  replayKey?: string | number;
   onWordComplete?: () => void;
 }
 
@@ -101,19 +102,60 @@ function drawRoundedLimb(
 ) {
   const dx = x2 - x1;
   const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
+  const len = Math.hypot(dx, dy);
+  if (len < 0.5) {
+    ctx.beginPath();
+    ctx.arc(x1, y1, Math.max(w1, w2) * 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    return;
+  }
   const nx = -dy / len;
   const ny = dx / len;
 
+  // Non-intersecting tapered quad + smooth circular endcaps (zero bow-tie sweep reversal)
+  ctx.fillStyle = fill;
   ctx.beginPath();
   ctx.moveTo(x1 + nx * (w1 * 0.5), y1 + ny * (w1 * 0.5));
   ctx.lineTo(x2 + nx * (w2 * 0.5), y2 + ny * (w2 * 0.5));
-  ctx.arc(x2, y2, w2 * 0.5, Math.atan2(ny, nx), Math.atan2(-ny, -nx));
+  ctx.lineTo(x2 - nx * (w2 * 0.5), y2 - ny * (w2 * 0.5));
   ctx.lineTo(x1 - nx * (w1 * 0.5), y1 - ny * (w1 * 0.5));
-  ctx.arc(x1, y1, w1 * 0.5, Math.atan2(-ny, -nx), Math.atan2(ny, nx));
   ctx.closePath();
-  ctx.fillStyle = fill;
   ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x1, y1, w1 * 0.5, 0, Math.PI * 2);
+  ctx.arc(x2, y2, w2 * 0.5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawFingerCapsule(
+  ctx: CanvasRenderingContext2D,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  width: number,
+  skinFill: string,
+  outlineColor: string
+) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.strokeStyle = outlineColor;
+  ctx.lineWidth = width + 1.8;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.strokeStyle = skinFill;
+  ctx.lineWidth = width;
+  ctx.stroke();
+  ctx.restore();
 }
 
 function drawArticulatedHand(
@@ -131,8 +173,10 @@ function drawArticulatedHand(
     z: rz || 0,
   }));
 
-  // Draw palm polygon [0, 1, 2, 5, 9, 13, 17]
+  // Draw soft shaded palm silhouette [0, 1, 2, 5, 9, 13, 17]
   const palmOrder = [0, 1, 2, 5, 9, 13, 17];
+  ctx.save();
+  ctx.lineJoin = 'round';
   ctx.beginPath();
   palmOrder.forEach((idx, i) => {
     const pt = pts[idx];
@@ -143,20 +187,21 @@ function drawArticulatedHand(
   ctx.fillStyle = skinBase;
   ctx.fill();
   ctx.strokeStyle = skinShade;
-  ctx.lineWidth = 1.4;
+  ctx.lineWidth = 2.0;
   ctx.stroke();
+  ctx.restore();
 
   // Finger chains ordered back-to-front by average depth
   const fingers: Array<{ joints: number[]; baseWidth: number }> = [
-    { joints: [0, 1, 2, 3, 4], baseWidth: 9.5 },
-    { joints: [5, 6, 7, 8], baseWidth: 8.5 },
-    { joints: [9, 10, 11, 12], baseWidth: 8.8 },
-    { joints: [13, 14, 15, 16], baseWidth: 8.0 },
-    { joints: [17, 18, 19, 20], baseWidth: 7.0 },
+    { joints: [1, 2, 3, 4], baseWidth: 6.4 },
+    { joints: [5, 6, 7, 8], baseWidth: 5.5 },
+    { joints: [9, 10, 11, 12], baseWidth: 5.7 },
+    { joints: [13, 14, 15, 16], baseWidth: 5.2 },
+    { joints: [17, 18, 19, 20], baseWidth: 4.6 },
   ].sort((fa, fb) => {
     const za = fa.joints.reduce((s, idx) => s + pts[idx].z, 0) / fa.joints.length;
     const zb = fb.joints.reduce((s, idx) => s + pts[idx].z, 0) / fb.joints.length;
-    return zb - za; // further positive z first
+    return zb - za;
   });
 
   const scaleFactor = Math.max(unitScale / 135, 0.72);
@@ -164,11 +209,8 @@ function drawArticulatedHand(
     for (let s = 0; s < finger.joints.length - 1; s++) {
       const p1 = pts[finger.joints[s]];
       const p2 = pts[finger.joints[s + 1]];
-      const wStart = finger.baseWidth * scaleFactor * (1 - s * 0.12);
-      const wEnd = finger.baseWidth * scaleFactor * (1 - (s + 1) * 0.13);
-      // Soft skin shadow border + clean skin fill for natural human fingers
-      drawRoundedLimb(ctx, p1.x, p1.y, p2.x, p2.y, wStart + 1.4, wEnd + 1.4, 'rgba(165, 108, 78, 0.35)');
-      drawRoundedLimb(ctx, p1.x, p1.y, p2.x, p2.y, wStart, wEnd, skinBase);
+      const segW = finger.baseWidth * scaleFactor * (1 - s * 0.14);
+      drawFingerCapsule(ctx, p1.x, p1.y, p2.x, p2.y, segW, skinBase, 'rgba(165, 108, 78, 0.48)');
     }
   }
 }
@@ -179,6 +221,7 @@ export default function HumanSignAvatar({
   isPlaying,
   playbackSpeed = 1,
   sourceBadge,
+  replayKey,
   onWordComplete,
 }: HumanSignAvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -198,14 +241,14 @@ export default function HumanSignAvatar({
     completedWordKey: null,
   });
 
-  const propsRef = useRef({ activeWord, keyframes, isPlaying, playbackSpeed, sourceBadge, onWordComplete });
-  propsRef.current = { activeWord, keyframes, isPlaying, playbackSpeed, sourceBadge, onWordComplete };
+  const propsRef = useRef({ activeWord, keyframes, isPlaying, playbackSpeed, sourceBadge, replayKey, onWordComplete });
+  propsRef.current = { activeWord, keyframes, isPlaying, playbackSpeed, sourceBadge, replayKey, onWordComplete };
 
-  // Reset segment progress cleanly when activeWord/keyframes change
+  // Reset segment progress cleanly when activeWord/keyframes/replayKey change (preserving currentPose blend!)
   useEffect(() => {
     animStateRef.current.progress = 0;
     animStateRef.current.completedWordKey = null;
-  }, [activeWord, keyframes]);
+  }, [activeWord, keyframes, replayKey]);
 
   useEffect(() => {
     let rafId = 0;
@@ -255,7 +298,7 @@ export default function HumanSignAvatar({
         st.progress += dt / segDuration;
         if (st.progress >= 1.0) {
           st.progress = 1.0;
-          const key = `${word || ''}_${kfs.length}`;
+          const key = `${word || ''}_${kfs.length}_${propsRef.current.replayKey ?? ''}`;
           if (st.completedWordKey !== key) {
             st.completedWordKey = key;
             doneCb?.();
