@@ -1,0 +1,399 @@
+segment_id,video_id,filename,word,token_position,tokens_in_source_phrase,source_phrase_raw,source_track_id,start_sec,end_sec,duration_sec,hand_valid_frames,two_hand_frames,verification_status
+V01_HELLO_0080,V01,video_01.mp4,HELLO,1,1,v01_intro_sign,-1,0.8,3.8,3.0,50,0,word_split_candidate_unverified
+V01_THANK_0400,V01,video_01.mp4,THANK,1,6,Thank you and nice t0 meet YOU,6,4.0,4.267,0.267,0,0,word_split_candidate_unverified
+V01_YOU_0427,V01,video_01.mp4,YOU,2,6,Thank you and nice t0 meet YOU,6,4.267,4.633,0.366,0,0,word_split_candidate_unverified
+V01_AND_0463,V01,video_01.mp4,AND,3,6,Thank you and nice t0 meet YOU,6,4.633,4.967,0.334,0,0,word_split_candidate_unverified
+V01_NICE_0497,V01,video_01.mp4,NICE,4,6,Thank you and nice t0 meet YOU,6,4.967,5.467,0.5,11,0,word_split_candidate_unverified
+V01_THANK_0500,V01,video_01.mp4,THANK,1,2,Thank you,7,5.0,8.933,3.933,114,1,word_split_candidate_unverified
+V01_MEET_0547,V01,video_01.mp4,MEET,5,6,Thank you and nice t0 meet YOU,6,5.467,5.833,0.366,10,0,word_split_candidate_unverified
+V01_YOU_0583,V01,video_01.mp4,YOU,6,6,Thank you and nice t0 meet YOU,6,5.833,6.1,0.267,9,0,word_split_candidate_unverified
+V01_YOU_0893,V01,video_01.mp4,YOU,2,2,Thank you,7,8.933,11.5,2.567,54,0,word_split_candidate_unverified
+V01_NICE_1200,V01,video_01.mp4,NICE,1,1,Nice,8,12.0,14.0,2.0,55,11,word_split_candidate_unverified
+V01_NICE_1550,V01,video_01.mp4,NICE,1,4,Nice toh meet you,10,15.5,16.333,0.833,25,6,word_split_candidate_unverified
+V01_TO_1633,V01,video_01.mp4,TO,2,4,Nice toh meet you,10,16.333,17.133,0.8,24,24,word_split_candidate_unverified
+V01_MEET_1713,V01,video_01.mp4,MEET,3,4,Nice toh meet you,10,17.133,17.8,0.667,21,21,word_split_candidate_unverified
+V01_YOU_1780,V01,video_01.mp4,YOU,4,4,Nice toh meet you,10,17.8,18.5,0.7,22,21,word_split_candidate_unverified
+V01_I_2000,V01,video_01.mp4,I,1,2,Iam,11,20.0,20.633,0.633,17,0,word_split_candidate_unverified
+V01_AM_2063,V01,video_01.mp4,AM,2,2,Iam,11,20.633,21.0,0.367,12,0,word_split_candidate_unverified
+V01_I_2150,V01,video_01.mp4,I,1,3,Iam learning,12,21.5,22.267,0.767,23,3,word_split_candidate_unverified
+V01_AM_2227,V01,video_01.mp4,AM,2,3,Iam learning,12,22.267,23.233,0.966,27,0,word_split_candidate_unverified
+V01_LEARNING_2323,V01,video_01.mp4,LEARNING,3,3,Iam learning,12,23.233,24.5,1.267,39,1,word_split_candidate_unverified
+V01_SIGN_2550,V01,video_01.mp4,SIGN,1,1,Sign,13,25.5,27.5,2.0,59,42,word_split_candidate_unverified
+V01_LANGUAGE_2800,V01,video_01.mp4,LANGUAGE,1,1,language,14,28.0,28.5,0.5,16,14,word_split_candidate_unverified
+V01_I_2900,V01,video_01.mp4,I,1,5,Iamlearning sigh language,15,29.0,29.6,0.6,19,0,word_split_candidate_unverified
+V01_AM_2960,V01,video_01.mp4,AM,2,5,Iamlearning sigh language,15,29.6,30.4,0.8,25,1,word_split_candidate_unverified
+V01_LEARNING_3040,V01,video_01.mp4,LEARNING,3,5,Iamlearning sigh language,15,30.4,31.467,1.067,33,13,word_split_candidate_unverified
+V01_SIGN_3147,V01,video_01.mp4,SIGN,4,5,Iamlearning sigh language,15,31.467,32.4,0.933,28,28,word_split_candidate_unverified
+V01_LANGUAGE_3240,V01,video_01.mp4,LANGUAGE,5,5,Iamlearning sigh language,15,32.4,33.0,0.6,19,19,word_split_candidate_unverified
+V02_S_0350,V02,video_02.mp4,S,1,1,Let's,6,3.5,4.0,0.5,13,0,word_split_candidate_unverified
+V02_WAIT_0850,V02,video_02.mp4,WAIT,1,1,Wait,10,8.5,13.5,5.0,148,142,word_split_candidate_unverified
+V02_HELP_1400,V02,video_02.mp4,HELP,1,1,HELP,11,14.0,19.5,5.5,166,75,word_split_candidate_unverified
+V02_WATER_2050,V02,video_02.mp4,WATER,1,1,Water,15,20.5,26.5,6.0,181,5,word_split_candidate_unverified
+V02_FRIEND_2700,V02,video_02.mp4,FRIEND,1,1,Friend,18,27.0,33.5,6.5,196,165,word_split_candidate_unverified
+V02_FAMILY_3450,V02,video_02.mp4,FAMILY,1,1,Family,20,34.5,42.0,7.5,226,221,word_split_candidate_unverified
+V02_STRONG_4250,V02,video_02.mp4,STRONG,1,1,Strong,21,42.5,46.0,3.5,106,106,word_split_candidate_unverified
+V03_MY_0100,V03,video_03.mp4,MY,1,1,My,2,1.0,1.35,0.35,11,2,word_split_candidate_unverified
+V03_IS_0150,V03,video_03.mp4,IS,1,1,Is,3,1.5,2.0,0.5,16,0,word_split_candidate_unverified
+V03_A_0250,V03,video_03.mp4,A,1,1,A-,4,2.5,3.0,0.5,16,0,word_split_candidate_unverified
+V03_I_0550,V03,video_03.mp4,I,1,1,I-,7,5.5,6.0,0.5,16,0,word_split_candidate_unverified
+V03_T_0650,V03,video_03.mp4,T,1,1,T,8,6.5,7.0,0.5,16,0,word_split_candidate_unverified
+V03_A_0750,V03,video_03.mp4,A,1,6,ARPITA,9,7.5,7.767,0.267,9,0,word_split_candidate_unverified
+V03_R_0777,V03,video_03.mp4,R,2,6,ARPITA,9,7.767,8.167,0.4,12,0,word_split_candidate_unverified
+V03_P_0817,V03,video_03.mp4,P,3,6,ARPITA,9,8.167,8.633,0.466,13,0,word_split_candidate_unverified
+V03_I_0863,V03,video_03.mp4,I,4,6,ARPITA,9,8.633,8.833,0.2,6,0,word_split_candidate_unverified
+V03_T_0883,V03,video_03.mp4,T,5,6,ARPITA,9,8.833,9.333,0.5,15,0,word_split_candidate_unverified
+V03_A_0933,V03,video_03.mp4,A,6,6,ARPITA,9,9.333,9.6,0.267,9,0,word_split_candidate_unverified
+V03_A_0950,V03,video_03.mp4,A,1,1,A,12,9.5,10.0,0.5,16,0,word_split_candidate_unverified
+V03_FOR_1050,V03,video_03.mp4,FOR,1,1,FOR,13,10.5,11.0,0.5,16,0,word_split_candidate_unverified
+V03_APPLE_1150,V03,video_03.mp4,APPLE,1,1,APPLE,14,11.5,12.5,1.0,31,0,word_split_candidate_unverified
+V03_A_1400,V03,video_03.mp4,A,1,3,A FOR APPLE,15,14.0,14.867,0.867,27,0,word_split_candidate_unverified
+V03_FOR_1487,V03,video_03.mp4,FOR,2,3,A FOR APPLE,15,14.867,16.267,1.4,42,0,word_split_candidate_unverified
+V03_APPLE_1627,V03,video_03.mp4,APPLE,3,3,A FOR APPLE,15,16.267,17.0,0.733,22,0,word_split_candidate_unverified
+V03_B_1750,V03,video_03.mp4,B,1,1,B,16,17.5,19.0,1.5,46,0,word_split_candidate_unverified
+V03_FOR_1950,V03,video_03.mp4,FOR,1,1,FOR,17,19.5,20.5,1.0,29,0,word_split_candidate_unverified
+V03_BALL_2100,V03,video_03.mp4,BALL,1,1,BALL,18,21.0,21.5,0.5,16,16,word_split_candidate_unverified
+V03_B_2250,V03,video_03.mp4,B,1,3,B FOR BALL,19,22.5,23.433,0.933,28,0,word_split_candidate_unverified
+V03_FOR_2343,V03,video_03.mp4,FOR,2,3,B FOR BALL,19,23.433,24.267,0.834,26,0,word_split_candidate_unverified
+V03_BALL_2427,V03,video_03.mp4,BALL,3,3,B FOR BALL,19,24.267,25.5,1.233,37,25,word_split_candidate_unverified
+V03_C_2650,V03,video_03.mp4,C,1,1,C,20,26.5,27.5,1.0,31,0,word_split_candidate_unverified
+V03_FOR_2800,V03,video_03.mp4,FOR,1,1,FOR,21,28.0,28.5,0.5,16,0,word_split_candidate_unverified
+V03_CAT_2900,V03,video_03.mp4,CAT,1,1,CAT,22,29.0,31.0,2.0,61,0,word_split_candidate_unverified
+V03_D_3150,V03,video_03.mp4,D,1,1,D,23,31.5,32.0,0.5,16,0,word_split_candidate_unverified
+V03_FOR_3450,V03,video_03.mp4,FOR,1,1,FOR,24,34.5,36.0,1.5,43,1,word_split_candidate_unverified
+V03_DOG_3650,V03,video_03.mp4,DOG,1,1,DOG,25,36.5,37.5,1.0,31,0,word_split_candidate_unverified
+V03_YOU_4150,V03,video_03.mp4,YOU,1,2,YOU ARE,27,41.5,41.933,0.433,11,0,word_split_candidate_unverified
+V03_ARE_4193,V03,video_03.mp4,ARE,2,2,YOU ARE,27,41.933,42.2,0.267,2,0,word_split_candidate_unverified
+V03_BEAUTIFUL_4200,V03,video_03.mp4,BEAUTIFUL,1,1,BEAUTIFUL,28,42.0,43.0,1.0,26,0,word_split_candidate_unverified
+V03_YOU_4350,V03,video_03.mp4,YOU,1,3,YOU ARE BEAUTIFUL,29,43.5,44.333,0.833,23,7,word_split_candidate_unverified
+V03_ARE_4433,V03,video_03.mp4,ARE,2,3,YOU ARE BEAUTIFUL,29,44.333,45.4,1.067,21,0,word_split_candidate_unverified
+V03_BEAUTIFUL_4540,V03,video_03.mp4,BEAUTIFUL,3,3,YOU ARE BEAUTIFUL,29,45.4,46.0,0.6,19,0,word_split_candidate_unverified
+V03_BYE_4700,V03,video_03.mp4,BYE,1,1,BYE,31,47.0,47.35,0.35,10,1,word_split_candidate_unverified
+V04_A_0300,V04,video_04.mp4,A,1,2,A-R,4,3.0,3.267,0.267,9,0,word_split_candidate_unverified
+V04_R_0327,V04,video_04.mp4,R,2,2,A-R,4,3.267,3.7,0.433,13,0,word_split_candidate_unverified
+V04_A_0400,V04,video_04.mp4,A,1,3,A-R-P,5,4.0,4.3,0.3,10,0,word_split_candidate_unverified
+V04_R_0430,V04,video_04.mp4,R,2,3,A-R-P,5,4.3,4.633,0.333,10,0,word_split_candidate_unverified
+V04_P_0463,V04,video_04.mp4,P,3,3,A-R-P,5,4.633,5.05,0.417,13,0,word_split_candidate_unverified
+V04_A_0550,V04,video_04.mp4,A,1,6,ARPITA,8,5.5,5.9,0.4,13,0,word_split_candidate_unverified
+V04_R_0590,V04,video_04.mp4,R,2,6,ARPITA,8,5.9,6.133,0.233,7,0,word_split_candidate_unverified
+V04_P_0613,V04,video_04.mp4,P,3,6,ARPITA,8,6.133,6.567,0.434,14,0,word_split_candidate_unverified
+V04_I_0657,V04,video_04.mp4,I,4,6,ARPITA,8,6.567,6.967,0.4,12,0,word_split_candidate_unverified
+V04_T_0697,V04,video_04.mp4,T,5,6,ARPITA,8,6.967,7.2,0.233,7,0,word_split_candidate_unverified
+V04_A_0720,V04,video_04.mp4,A,6,6,ARPITA,8,7.2,7.6,0.4,13,0,word_split_candidate_unverified
+V04_D_1400,V04,video_04.mp4,D,1,2,DFor,12,14.0,14.633,0.633,19,1,word_split_candidate_unverified
+V04_FOR_1463,V04,video_04.mp4,FOR,2,2,DFor,12,14.633,15.0,0.367,12,0,word_split_candidate_unverified
+V04_DINNER_1550,V04,video_04.mp4,DINNER,1,1,Dinner,13,15.5,17.5,2.0,61,14,word_split_candidate_unverified
+V04_D_1800,V04,video_04.mp4,D,1,3,D for Dinner,14,18.0,19.067,1.067,33,0,word_split_candidate_unverified
+V04_FOR_1907,V04,video_04.mp4,FOR,2,3,D for Dinner,14,19.067,19.967,0.9,27,1,word_split_candidate_unverified
+V04_DINNER_1997,V04,video_04.mp4,DINNER,3,3,D for Dinner,14,19.967,21.0,1.033,31,3,word_split_candidate_unverified
+V04_E_2600,V04,video_04.mp4,E,1,2,E for,20,26.0,26.933,0.933,28,0,word_split_candidate_unverified
+V04_FOR_2693,V04,video_04.mp4,FOR,2,2,E for,20,26.933,27.5,0.567,18,0,word_split_candidate_unverified
+V04_E_2800,V04,video_04.mp4,E,1,3,Efor Elephant,21,28.0,30.067,2.067,63,0,word_split_candidate_unverified
+V04_FOR_3007,V04,video_04.mp4,FOR,2,3,Efor Elephant,21,30.067,31.367,1.3,39,0,word_split_candidate_unverified
+V04_ELEPHANT_3137,V04,video_04.mp4,ELEPHANT,3,3,Efor Elephant,21,31.367,33.5,2.133,61,4,word_split_candidate_unverified
+V04_F_3750,V04,video_04.mp4,F,1,2,Ffor,27,37.5,37.933,0.433,13,0,word_split_candidate_unverified
+V04_FOR_3793,V04,video_04.mp4,FOR,2,2,Ffor,27,37.933,38.2,0.267,9,0,word_split_candidate_unverified
+V04_FOX_3800,V04,video_04.mp4,FOX,1,1,Fox,28,38.0,42.0,4.0,121,0,word_split_candidate_unverified
+V04_G_5500,V04,video_04.mp4,G,1,2,Gfor,36,55.0,55.733,0.733,22,0,word_split_candidate_unverified
+V04_FOR_5573,V04,video_04.mp4,FOR,2,2,Gfor,36,55.733,56.5,0.767,24,0,word_split_candidate_unverified
+V04_GIFT_5700,V04,video_04.mp4,GIFT,1,1,Gift,37,57.0,58.0,1.0,31,26,word_split_candidate_unverified
+V04_H_5900,V04,video_04.mp4,H,1,1,Let' s Make H,38,59.0,64.0,5.0,151,60,word_split_candidate_unverified
+V04_H_6000,V04,video_04.mp4,H,1,1,v04_letter_h,-1,60.0,64.0,4.0,121,60,word_split_candidate_unverified
+V04_H_6450,V04,video_04.mp4,H,1,2,Hfor,40,64.5,65.333,0.833,25,0,word_split_candidate_unverified
+V04_HAPPY_6500,V04,video_04.mp4,HAPPY,1,1,Happy Coy,41,65.0,67.0,2.0,61,3,word_split_candidate_unverified
+V04_FOR_6533,V04,video_04.mp4,FOR,2,2,Hfor,40,65.333,66.5,1.167,36,0,word_split_candidate_unverified
+V04_YOU_7050,V04,video_04.mp4,YOU,1,3,Youare Awesome,47,70.5,70.933,0.433,13,2,word_split_candidate_unverified
+V04_ARE_7093,V04,video_04.mp4,ARE,2,3,Youare Awesome,47,70.933,71.233,0.3,9,5,word_split_candidate_unverified
+V04_AWESOME_7123,V04,video_04.mp4,AWESOME,3,3,Youare Awesome,47,71.233,71.55,0.317,10,10,word_split_candidate_unverified
+V05_I_0768,V05,video_05.mp4,I,1,3,ILOVE U For ur CRUSH,10,7.68,8.28,0.6,16,0,word_split_candidate_unverified
+V05_LOVE_0828,V05,video_05.mp4,LOVE,2,3,ILOVE U For ur CRUSH,10,8.28,9.12,0.84,22,0,word_split_candidate_unverified
+V05_YOU_0912,V05,video_05.mp4,YOU,3,3,ILOVE U For ur CRUSH,10,9.12,10.0,0.88,23,0,word_split_candidate_unverified
+V05_L_1730,V05,video_05.mp4,L,1,1,v05_spell_love_l,-1,17.3,20.6,3.3,83,0,word_split_candidate_unverified
+V05_O_2100,V05,video_05.mp4,O,1,1,v05_spell_love_o,-1,21.0,25.8,4.8,121,0,word_split_candidate_unverified
+V05_V_2200,V05,video_05.mp4,V,1,1,v05_spell_love_v,-1,22.0,26.0,4.0,101,0,word_split_candidate_unverified
+V05_E_2640,V05,video_05.mp4,E,1,1,E,16,26.4,29.76,3.36,85,0,word_split_candidate_unverified
+V05_Y_3200,V05,video_05.mp4,Y,1,1,Y,19,32.0,35.0,3.0,76,0,word_split_candidate_unverified
+V05_U_3936,V05,video_05.mp4,U,1,1,U,22,39.36,44.0,4.64,117,0,word_split_candidate_unverified
+V05_LOVE_4560,V05,video_05.mp4,LOVE,1,1,Love,24,45.6,49.0,3.4,86,0,word_split_candidate_unverified
+V05_U_4944,V05,video_05.mp4,U,1,1,U,26,49.44,52.8,3.36,85,0,word_split_candidate_unverified
+V06_I_0420,V06,video_06.mp4,I,1,1,v06_letter_i,-1,4.2,6.2,2.0,61,0,word_split_candidate_unverified
+V06_FOR_0600,V06,video_06.mp4,FOR,1,1,for,7,6.0,6.5,0.5,16,0,word_split_candidate_unverified
+V06_I_0700,V06,video_06.mp4,I,1,3,for ICE,8,7.0,7.4,0.4,13,13,word_split_candidate_unverified
+V06_FOR_0740,V06,video_06.mp4,FOR,2,3,for ICE,8,7.4,7.633,0.233,7,7,word_split_candidate_unverified
+V06_ICE_0763,V06,video_06.mp4,ICE,3,3,for ICE,8,7.633,8.05,0.417,13,2,word_split_candidate_unverified
+V06_FOR_0900,V06,video_06.mp4,FOR,1,1,for,10,9.0,9.5,0.5,16,2,word_split_candidate_unverified
+V06_I_1000,V06,video_06.mp4,I,1,3,for ICE,11,10.0,10.633,0.633,19,19,word_split_candidate_unverified
+V06_FOR_1063,V06,video_06.mp4,FOR,2,3,for ICE,11,10.633,10.967,0.334,11,11,word_split_candidate_unverified
+V06_ICE_1097,V06,video_06.mp4,ICE,3,3,for ICE,11,10.967,11.5,0.533,16,9,word_split_candidate_unverified
+V06_J_1250,V06,video_06.mp4,J,1,1,v06_letter_j,-1,12.5,15.2,2.7,82,0,word_split_candidate_unverified
+V06_J_1400,V06,video_06.mp4,J,1,2,J for,12,14.0,14.433,0.433,13,0,word_split_candidate_unverified
+V06_FOR_1443,V06,video_06.mp4,FOR,2,2,J for,12,14.433,14.7,0.267,9,0,word_split_candidate_unverified
+V06_J_1500,V06,video_06.mp4,J,1,3,J for JUICE,13,15.0,15.7,0.7,22,0,word_split_candidate_unverified
+V06_FOR_1570,V06,video_06.mp4,FOR,2,3,J for JUICE,13,15.7,16.5,0.8,25,0,word_split_candidate_unverified
+V06_JUICE_1650,V06,video_06.mp4,JUICE,3,3,J for JUICE,13,16.5,17.0,0.5,16,0,word_split_candidate_unverified
+V06_J_1900,V06,video_06.mp4,J,1,2,J for,14,19.0,19.433,0.433,13,0,word_split_candidate_unverified
+V06_FOR_1943,V06,video_06.mp4,FOR,2,2,J for,14,19.433,19.7,0.267,9,0,word_split_candidate_unverified
+V06_J_2000,V06,video_06.mp4,J,1,3,J for JUICE,15,20.0,20.433,0.433,13,0,word_split_candidate_unverified
+V06_FOR_2043,V06,video_06.mp4,FOR,2,3,J for JUICE,15,20.433,20.633,0.2,6,0,word_split_candidate_unverified
+V06_JUICE_2063,V06,video_06.mp4,JUICE,3,3,J for JUICE,15,20.633,21.05,0.417,13,0,word_split_candidate_unverified
+V06_K_2200,V06,video_06.mp4,K,1,1,K,16,22.0,28.5,6.5,196,35,word_split_candidate_unverified
+V06_K_2900,V06,video_06.mp4,K,1,2,K for,17,29.0,29.333,0.333,10,0,word_split_candidate_unverified
+V06_FOR_2933,V06,video_06.mp4,FOR,2,2,K for,17,29.333,29.7,0.367,12,0,word_split_candidate_unverified
+V06_K_3000,V06,video_06.mp4,K,1,3,K for KING,18,30.0,30.4,0.4,13,0,word_split_candidate_unverified
+V06_FOR_3040,V06,video_06.mp4,FOR,2,3,K for KING,18,30.4,30.967,0.567,14,0,word_split_candidate_unverified
+V06_KING_3097,V06,video_06.mp4,KING,3,3,K for KING,18,30.967,31.5,0.533,2,0,word_split_candidate_unverified
+V06_K_3200,V06,video_06.mp4,K,1,1,K,19,32.0,34.0,2.0,61,0,word_split_candidate_unverified
+V06_K_3450,V06,video_06.mp4,K,1,2,K for,20,34.5,34.933,0.433,13,0,word_split_candidate_unverified
+V06_FOR_3493,V06,video_06.mp4,FOR,2,2,K for,20,34.933,35.2,0.267,9,0,word_split_candidate_unverified
+V06_K_3550,V06,video_06.mp4,K,1,3,K for KING,21,35.5,35.767,0.267,9,0,word_split_candidate_unverified
+V06_FOR_3577,V06,video_06.mp4,FOR,2,3,K for KING,21,35.767,36.267,0.5,12,0,word_split_candidate_unverified
+V06_KING_3627,V06,video_06.mp4,KING,3,3,K for KING,21,36.267,36.55,0.283,0,0,word_split_candidate_unverified
+V06_L_3800,V06,video_06.mp4,L,1,1,L,22,38.0,40.0,2.0,61,0,word_split_candidate_unverified
+V06_L_4050,V06,video_06.mp4,L,1,2,L for,23,40.5,40.9,0.4,13,0,word_split_candidate_unverified
+V06_FOR_4090,V06,video_06.mp4,FOR,2,2,L for,23,40.9,41.2,0.3,10,0,word_split_candidate_unverified
+V06_FOR_4150,V06,video_06.mp4,FOR,1,2,for LEMON,24,41.5,42.1,0.6,19,0,word_split_candidate_unverified
+V06_LEMON_4210,V06,video_06.mp4,LEMON,2,2,for LEMON,24,42.1,42.5,0.4,13,0,word_split_candidate_unverified
+V06_L_4450,V06,video_06.mp4,L,1,2,L for,25,44.5,44.867,0.367,12,0,word_split_candidate_unverified
+V06_FOR_4487,V06,video_06.mp4,FOR,2,2,L for,25,44.867,45.2,0.333,10,0,word_split_candidate_unverified
+V06_L_4500,V06,video_06.mp4,L,1,3,L for LEMON,26,45.0,45.433,0.433,13,0,word_split_candidate_unverified
+V06_FOR_4543,V06,video_06.mp4,FOR,2,3,L for LEMON,26,45.433,46.1,0.667,21,0,word_split_candidate_unverified
+V06_LEMON_4610,V06,video_06.mp4,LEMON,3,3,L for LEMON,26,46.1,46.5,0.4,13,0,word_split_candidate_unverified
+V06_BELIEVE_5000,V06,video_06.mp4,BELIEVE,1,1,BELIEVE,29,50.0,52.0,2.0,52,11,word_split_candidate_unverified
+V07_CAN_1100,V07,video_07.mp4,CAN,1,1,CAN,29,11.0,13.0,2.0,61,61,word_split_candidate_unverified
+V07_CAN_1450,V07,video_07.mp4,CAN,1,1,CAN,30,14.5,15.5,1.0,31,31,word_split_candidate_unverified
+V07_WE_1600,V07,video_07.mp4,WE,1,1,WE,32,16.0,20.0,4.0,121,0,word_split_candidate_unverified
+V07_GO_2050,V07,video_07.mp4,GO,1,1,GO,35,20.5,24.5,4.0,121,121,word_split_candidate_unverified
+V07_ON_2500,V07,video_07.mp4,ON,1,1,ON,40,25.0,28.0,3.0,80,20,word_split_candidate_unverified
+V07_A_2950,V07,video_07.mp4,A,1,1,A,42,29.5,32.0,2.5,76,0,word_split_candidate_unverified
+V07_DATE_3250,V07,video_07.mp4,DATE,1,1,Date,45,32.5,32.85,0.35,11,6,word_split_candidate_unverified
+V08_Q_0550,V08,video_08.mp4,Q,1,1,Q,4,5.5,9.0,3.5,106,0,word_split_candidate_unverified
+V08_Q_0950,V08,video_08.mp4,Q,1,2,Q FOR,5,9.5,9.767,0.267,9,0,word_split_candidate_unverified
+V08_FOR_0977,V08,video_08.mp4,FOR,2,2,Q FOR,5,9.767,10.2,0.433,13,0,word_split_candidate_unverified
+V08_Q_1000,V08,video_08.mp4,Q,1,3,Q FOR| QUEEN,6,10.0,10.267,0.267,9,0,word_split_candidate_unverified
+V08_FOR_1027,V08,video_08.mp4,FOR,2,3,Q FOR| QUEEN,6,10.267,10.733,0.466,11,0,word_split_candidate_unverified
+V08_QUEEN_1073,V08,video_08.mp4,QUEEN,3,3,Q FOR| QUEEN,6,10.733,11.05,0.317,0,0,word_split_candidate_unverified
+V08_R_1200,V08,video_08.mp4,R,1,1,R,7,12.0,18.0,6.0,181,0,word_split_candidate_unverified
+V08_R_1850,V08,video_08.mp4,R,1,2,R FOR,8,18.5,18.767,0.267,9,0,word_split_candidate_unverified
+V08_FOR_1877,V08,video_08.mp4,FOR,2,2,R FOR,8,18.767,19.2,0.433,13,1,word_split_candidate_unverified
+V08_R_1950,V08,video_08.mp4,R,1,3,R FOR RAIN,9,19.5,19.767,0.267,9,9,word_split_candidate_unverified
+V08_FOR_1977,V08,video_08.mp4,FOR,2,3,R FOR RAIN,9,19.767,20.2,0.433,13,8,word_split_candidate_unverified
+V08_RAIN_2020,V08,video_08.mp4,RAIN,3,3,R FOR RAIN,9,20.2,20.55,0.35,11,9,word_split_candidate_unverified
+V08_S_2150,V08,video_08.mp4,S,1,1,v08_letter_s,-1,21.5,26.0,4.5,136,0,word_split_candidate_unverified
+V08_S_2650,V08,video_08.mp4,S,1,2,5 FOR,11,26.5,27.1,0.6,19,0,word_split_candidate_unverified
+V08_FOR_2710,V08,video_08.mp4,FOR,2,2,5 FOR,11,27.1,27.5,0.4,13,0,word_split_candidate_unverified
+V08_S_2800,V08,video_08.mp4,S,1,3,5 FOR SUN,12,28.0,29.667,1.667,51,0,word_split_candidate_unverified
+V08_FOR_2967,V08,video_08.mp4,FOR,2,3,5 FOR SUN,12,29.667,30.667,1.0,30,0,word_split_candidate_unverified
+V08_SUN_3067,V08,video_08.mp4,SUN,3,3,5 FOR SUN,12,30.667,32.5,1.833,55,0,word_split_candidate_unverified
+V08_T_3300,V08,video_08.mp4,T,1,1,T,13,33.0,37.0,4.0,121,0,word_split_candidate_unverified
+V08_T_3750,V08,video_08.mp4,T,1,2,T FOR,14,37.5,37.867,0.367,12,0,word_split_candidate_unverified
+V08_FOR_3787,V08,video_08.mp4,FOR,2,2,T FOR,14,37.867,38.2,0.333,10,0,word_split_candidate_unverified
+V08_T_3850,V08,video_08.mp4,T,1,4,T FOR THANK YOU,15,38.5,38.967,0.467,15,0,word_split_candidate_unverified
+V08_FOR_3897,V08,video_08.mp4,FOR,2,4,T FOR THANK YOU,15,38.967,39.2,0.233,7,0,word_split_candidate_unverified
+V08_THANK_3920,V08,video_08.mp4,THANK,3,4,T FOR THANK YOU,15,39.2,39.6,0.4,13,0,word_split_candidate_unverified
+V08_YOU_3960,V08,video_08.mp4,YOU,4,4,T FOR THANK YOU,15,39.6,40.0,0.4,13,0,word_split_candidate_unverified
+V08_NEVER_4300,V08,video_08.mp4,NEVER,1,1,NEVER,18,43.0,44.0,1.0,26,4,word_split_candidate_unverified
+V08_NEVER_4450,V08,video_08.mp4,NEVER,1,3,NEVER GIVE UP,19,44.5,45.467,0.967,30,24,word_split_candidate_unverified
+V08_GIVE_4547,V08,video_08.mp4,GIVE,2,3,NEVER GIVE UP,19,45.467,46.8,1.333,28,11,word_split_candidate_unverified
+V08_UP_4680,V08,video_08.mp4,UP,3,3,NEVER GIVE UP,19,46.8,48.5,1.7,44,38,word_split_candidate_unverified
+V09_U_0600,V09,video_09.mp4,U,1,1,U,6,6.0,7.5,1.5,46,0,word_split_candidate_unverified
+V09_U_0800,V09,video_09.mp4,U,1,2,U For,8,8.0,8.267,0.267,9,0,word_split_candidate_unverified
+V09_FOR_0827,V09,video_09.mp4,FOR,2,2,U For,8,8.267,8.7,0.433,13,0,word_split_candidate_unverified
+V09_U_0850,V09,video_09.mp4,U,1,2,QMAJAAQ U For,9,8.5,8.767,0.267,9,0,word_split_candidate_unverified
+V09_FOR_0877,V09,video_09.mp4,FOR,2,2,QMAJAAQ U For,9,8.767,9.2,0.433,13,9,word_split_candidate_unverified
+V09_U_0900,V09,video_09.mp4,U,1,3,U For UMBRELLA,10,9.0,9.267,0.267,9,9,word_split_candidate_unverified
+V09_FOR_0927,V09,video_09.mp4,FOR,2,3,U For UMBRELLA,10,9.267,9.633,0.366,10,8,word_split_candidate_unverified
+V09_UMBRELLA_0963,V09,video_09.mp4,UMBRELLA,3,3,U For UMBRELLA,10,9.633,10.05,0.417,13,5,word_split_candidate_unverified
+V09_U_1050,V09,video_09.mp4,U,1,1,U,12,10.5,11.5,1.0,31,0,word_split_candidate_unverified
+V09_U_1200,V09,video_09.mp4,U,1,2,QMAJAAQ U For,13,12.0,12.4,0.4,13,0,word_split_candidate_unverified
+V09_FOR_1240,V09,video_09.mp4,FOR,2,2,QMAJAAQ U For,13,12.4,12.7,0.3,10,0,word_split_candidate_unverified
+V09_U_1250,V09,video_09.mp4,U,1,3,U For UMBRELLA,15,12.5,13.0,0.5,16,1,word_split_candidate_unverified
+V09_FOR_1300,V09,video_09.mp4,FOR,2,3,U For UMBRELLA,15,13.0,13.633,0.633,19,0,word_split_candidate_unverified
+V09_UMBRELLA_1363,V09,video_09.mp4,UMBRELLA,3,3,U For UMBRELLA,15,13.633,14.0,0.367,12,0,word_split_candidate_unverified
+V09_V_1550,V09,video_09.mp4,V,1,1,V,18,15.5,17.0,1.5,46,0,word_split_candidate_unverified
+V09_V_1750,V09,video_09.mp4,V,1,2,V For,20,17.5,17.9,0.4,10,1,word_split_candidate_unverified
+V09_FOR_1790,V09,video_09.mp4,FOR,2,2,V For,20,17.9,18.2,0.3,0,0,word_split_candidate_unverified
+V09_V_1800,V09,video_09.mp4,V,1,2,QMAJAAQ V For,21,18.0,18.267,0.267,0,0,word_split_candidate_unverified
+V09_FOR_1827,V09,video_09.mp4,FOR,2,2,QMAJAAQ V For,21,18.267,18.7,0.433,2,0,word_split_candidate_unverified
+V09_V_1900,V09,video_09.mp4,V,1,3,V For VICTORY,22,19.0,19.267,0.267,9,0,word_split_candidate_unverified
+V09_FOR_1927,V09,video_09.mp4,FOR,2,3,V For VICTORY,22,19.267,19.633,0.366,10,3,word_split_candidate_unverified
+V09_V_1950,V09,video_09.mp4,V,1,3,V For VICTORY,23,19.5,19.8,0.3,10,0,word_split_candidate_unverified
+V09_VICTORY_1963,V09,video_09.mp4,VICTORY,3,3,V For VICTORY,22,19.633,20.05,0.417,13,0,word_split_candidate_unverified
+V09_FOR_1980,V09,video_09.mp4,FOR,2,3,V For VICTORY,23,19.8,20.2,0.4,13,0,word_split_candidate_unverified
+V09_VICTORY_2020,V09,video_09.mp4,VICTORY,3,3,V For VICTORY,23,20.2,20.55,0.35,11,0,word_split_candidate_unverified
+V09_V_2100,V09,video_09.mp4,V,1,1,V,24,21.0,22.0,1.0,31,0,word_split_candidate_unverified
+V09_V_2250,V09,video_09.mp4,V,1,2,V For,26,22.5,22.833,0.333,8,0,word_split_candidate_unverified
+V09_FOR_2283,V09,video_09.mp4,FOR,2,2,V For,26,22.833,23.2,0.367,7,1,word_split_candidate_unverified
+V09_V_2300,V09,video_09.mp4,V,1,2,QMAJAAQ ' V For,27,23.0,23.433,0.433,13,4,word_split_candidate_unverified
+V09_FOR_2343,V09,video_09.mp4,FOR,2,2,QMAJAAQ ' V For,27,23.433,23.7,0.267,9,5,word_split_candidate_unverified
+V09_V_2350,V09,video_09.mp4,V,1,3,V For VICTORY,28,23.5,24.2,0.7,22,7,word_split_candidate_unverified
+V09_FOR_2420,V09,video_09.mp4,FOR,2,3,V For VICTORY,28,24.2,25.0,0.8,25,14,word_split_candidate_unverified
+V09_VICTORY_2500,V09,video_09.mp4,VICTORY,3,3,V For VICTORY,28,25.0,25.5,0.5,16,5,word_split_candidate_unverified
+V09_W_2750,V09,video_09.mp4,W,1,1,W,30,27.5,30.5,3.0,91,0,word_split_candidate_unverified
+V09_W_3100,V09,video_09.mp4,W,1,2,W For,31,31.0,31.267,0.267,9,0,word_split_candidate_unverified
+V09_FOR_3127,V09,video_09.mp4,FOR,2,2,W For,31,31.267,31.7,0.433,13,0,word_split_candidate_unverified
+V09_W_3150,V09,video_09.mp4,W,1,2,QMAJAAQ W For,32,31.5,31.767,0.267,9,0,word_split_candidate_unverified
+V09_FOR_3177,V09,video_09.mp4,FOR,2,2,QMAJAAQ W For,32,31.767,32.2,0.433,13,0,word_split_candidate_unverified
+V09_W_3200,V09,video_09.mp4,W,1,3,W For WATER,34,32.0,32.933,0.933,28,0,word_split_candidate_unverified
+V09_FOR_3293,V09,video_09.mp4,FOR,2,3,W For WATER,34,32.933,33.5,0.567,18,0,word_split_candidate_unverified
+V09_WATER_3350,V09,video_09.mp4,WATER,3,3,W For WATER,34,33.5,34.5,1.0,31,0,word_split_candidate_unverified
+V09_W_3500,V09,video_09.mp4,W,1,1,W,37,35.0,36.0,1.0,31,0,word_split_candidate_unverified
+V09_W_3650,V09,video_09.mp4,W,1,2,W For,38,36.5,36.867,0.367,12,0,word_split_candidate_unverified
+V09_FOR_3687,V09,video_09.mp4,FOR,2,2,W For,38,36.867,37.2,0.333,10,0,word_split_candidate_unverified
+V09_W_3750,V09,video_09.mp4,W,1,3,W For WATER,39,37.5,38.1,0.6,19,1,word_split_candidate_unverified
+V09_FOR_3810,V09,video_09.mp4,FOR,2,3,W For WATER,39,38.1,38.633,0.533,16,0,word_split_candidate_unverified
+V09_WATER_3863,V09,video_09.mp4,WATER,3,3,W For WATER,39,38.633,39.0,0.367,12,0,word_split_candidate_unverified
+V09_AM_4150,V09,video_09.mp4,AM,1,1,AM,43,41.5,42.0,0.5,16,0,word_split_candidate_unverified
+V09_PROUD_4300,V09,video_09.mp4,PROUD,1,1,PROUD,46,43.0,43.5,0.5,16,0,word_split_candidate_unverified
+V09_I_4450,V09,video_09.mp4,I,1,5,am Proud of you,48,44.5,44.967,0.467,15,0,word_split_candidate_unverified
+V09_AM_4497,V09,video_09.mp4,AM,2,5,am Proud of you,48,44.967,45.367,0.4,12,0,word_split_candidate_unverified
+V09_PROUD_4537,V09,video_09.mp4,PROUD,3,5,am Proud of you,48,45.367,46.133,0.766,22,0,word_split_candidate_unverified
+V09_OF_4613,V09,video_09.mp4,OF,4,5,am Proud of you,48,46.133,46.533,0.4,12,0,word_split_candidate_unverified
+V09_YOU_4653,V09,video_09.mp4,YOU,5,5,am Proud of you,48,46.533,47.0,0.467,15,0,word_split_candidate_unverified
+V10_I_1300,V10,video_10.mp4,I,1,3,Iam SORRY,12,13.0,13.667,0.667,21,0,word_split_candidate_unverified
+V10_AM_1367,V10,video_10.mp4,AM,2,3,Iam SORRY,12,13.667,14.667,1.0,30,0,word_split_candidate_unverified
+V10_SORRY_1467,V10,video_10.mp4,SORRY,3,3,Iam SORRY,12,14.667,15.5,0.833,25,0,word_split_candidate_unverified
+V10_I_1850,V10,video_10.mp4,I,1,3,Iam SORRY,13,18.5,19.767,1.267,39,0,word_split_candidate_unverified
+V10_AM_1977,V10,video_10.mp4,AM,2,3,Iam SORRY,13,19.767,20.767,1.0,30,0,word_split_candidate_unverified
+V10_SORRY_2077,V10,video_10.mp4,SORRY,3,3,Iam SORRY,13,20.767,21.5,0.733,22,0,word_split_candidate_unverified
+V11_X_0350,V11,video_11.mp4,X,1,1,X,4,3.5,7.5,4.0,121,0,word_split_candidate_unverified
+V11_X_0800,V11,video_11.mp4,X,1,2,X FOR,5,8.0,8.267,0.267,9,0,word_split_candidate_unverified
+V11_FOR_0827,V11,video_11.mp4,FOR,2,2,X FOR,5,8.267,8.7,0.433,13,0,word_split_candidate_unverified
+V11_X_0850,V11,video_11.mp4,X,1,3,X FOR X-RAY,6,8.5,10.767,2.267,69,0,word_split_candidate_unverified
+V11_FOR_1077,V11,video_11.mp4,FOR,2,3,X FOR X-RAY,6,10.767,11.733,0.966,28,0,word_split_candidate_unverified
+V11_X-RAY_1173,V11,video_11.mp4,X-RAY,3,3,X FOR X-RAY,6,11.733,14.0,2.267,59,0,word_split_candidate_unverified
+V11_Y_1650,V11,video_11.mp4,Y,1,1,Y,8,16.5,19.0,2.5,76,0,word_split_candidate_unverified
+V11_Y_1950,V11,video_11.mp4,Y,1,2,Y FOR,9,19.5,19.767,0.267,9,0,word_split_candidate_unverified
+V11_FOR_1977,V11,video_11.mp4,FOR,2,2,Y FOR,9,19.767,20.2,0.433,13,0,word_split_candidate_unverified
+V11_YOU_2050,V11,video_11.mp4,YOU,1,1,YOU,10,20.5,25.0,4.5,136,0,word_split_candidate_unverified
+V11_Y_2050,V11,video_11.mp4,Y,1,3,Y For Ycu,11,20.5,22.4,1.9,58,0,word_split_candidate_unverified
+V11_FOR_2240,V11,video_11.mp4,FOR,2,3,Y For Ycu,11,22.4,23.333,0.933,28,0,word_split_candidate_unverified
+V11_YOU_2333,V11,video_11.mp4,YOU,3,3,Y For Ycu,11,23.333,25.0,1.667,51,0,word_split_candidate_unverified
+V11_Z_2800,V11,video_11.mp4,Z,1,1,v11_letter_z,-1,28.0,33.8,5.8,171,42,word_split_candidate_unverified
+V11_Z_2900,V11,video_11.mp4,Z,1,2,z For,15,29.0,29.267,0.267,9,0,word_split_candidate_unverified
+V11_FOR_2927,V11,video_11.mp4,FOR,2,2,z For,15,29.267,29.7,0.433,13,0,word_split_candidate_unverified
+V11_FOR_3000,V11,video_11.mp4,FOR,1,2,7 For ZERO,16,30.0,31.067,1.067,33,14,word_split_candidate_unverified
+V11_ZERO_3107,V11,video_11.mp4,ZERO,2,2,7 For ZERO,16,31.067,32.5,1.433,43,20,word_split_candidate_unverified
+V11_Z_3300,V11,video_11.mp4,Z,1,3,Z For ZERO EOL SEBO,17,33.0,33.267,0.267,9,3,word_split_candidate_unverified
+V11_FOR_3327,V11,video_11.mp4,FOR,2,3,Z For ZERO EOL SEBO,17,33.267,33.7,0.433,10,1,word_split_candidate_unverified
+V11_ZERO_3370,V11,video_11.mp4,ZERO,3,3,Z For ZERO EOL SEBO,17,33.7,34.05,0.35,9,0,word_split_candidate_unverified
+V11_Z_3400,V11,video_11.mp4,Z,1,3,z For ZERO,18,34.0,34.533,0.533,16,0,word_split_candidate_unverified
+V11_FOR_3453,V11,video_11.mp4,FOR,2,3,z For ZERO,18,34.533,35.5,0.967,30,11,word_split_candidate_unverified
+V11_ZERO_3550,V11,video_11.mp4,ZERO,3,3,z For ZERO,18,35.5,36.0,0.5,16,6,word_split_candidate_unverified
+V11_GOOD_4000,V11,video_11.mp4,GOOD,1,2,GOOD JOB,22,40.0,40.633,0.633,19,19,word_split_candidate_unverified
+V11_JOB_4063,V11,video_11.mp4,JOB,2,2,GOOD JOB,22,40.633,41.0,0.367,12,10,word_split_candidate_unverified
+V11_FOR_4150,V11,video_11.mp4,FOR,1,1,thenks for wat cbing,23,41.5,41.85,0.35,11,0,word_split_candidate_unverified
+V12_YOU_0500,V12,video_12.mp4,YOU,1,1,You,7,5.0,5.35,0.35,11,3,word_split_candidate_unverified
+V12_YOU_0550,V12,video_12.mp4,YOU,1,1,You how,8,5.5,6.0,0.5,16,13,word_split_candidate_unverified
+V12_NAME_0700,V12,video_12.mp4,NAME,1,1,Your Name,10,7.0,7.35,0.35,0,0,word_split_candidate_unverified
+V12_MY_0750,V12,video_12.mp4,MY,1,1,My,11,7.5,8.0,0.5,15,0,word_split_candidate_unverified
+V12_NAME_0900,V12,video_12.mp4,NAME,1,1,Name,13,9.0,10.0,1.0,31,29,word_split_candidate_unverified
+V12_IS_1050,V12,video_12.mp4,IS,1,1,Is,14,10.5,11.0,0.5,16,0,word_split_candidate_unverified
+V12_MY_1150,V12,video_12.mp4,MY,1,3,My Name Is,16,11.5,13.167,1.667,51,0,word_split_candidate_unverified
+V12_NAME_1317,V12,video_12.mp4,NAME,2,3,My Name Is,16,13.167,14.667,1.5,45,27,word_split_candidate_unverified
+V12_IS_1467,V12,video_12.mp4,IS,3,3,My Name Is,16,14.667,16.0,1.333,40,0,word_split_candidate_unverified
+V12_A_1650,V12,video_12.mp4,A,1,1,A,17,16.5,17.0,0.5,16,0,word_split_candidate_unverified
+V12_A_1750,V12,video_12.mp4,A,1,2,A-R,18,17.5,19.133,1.633,49,0,word_split_candidate_unverified
+V12_R_1913,V12,video_12.mp4,R,2,2,A-R,18,19.133,20.5,1.367,42,0,word_split_candidate_unverified
+V12_MY_2350,V12,video_12.mp4,MY,1,1,My,22,23.5,23.85,0.35,10,0,word_split_candidate_unverified
+V12_MY_2400,V12,video_12.mp4,MY,1,3,My Name Is,23,24.0,24.433,0.433,13,6,word_split_candidate_unverified
+V12_NAME_2443,V12,video_12.mp4,NAME,2,3,My Name Is,23,24.433,24.767,0.334,11,0,word_split_candidate_unverified
+V12_IS_2477,V12,video_12.mp4,IS,3,3,My Name Is,23,24.767,25.05,0.283,8,0,word_split_candidate_unverified
+V12_A_2650,V12,video_12.mp4,A,1,3,ARP,25,26.5,27.733,1.233,37,0,word_split_candidate_unverified
+V12_R_2773,V12,video_12.mp4,R,2,3,ARP,25,27.733,29.767,2.034,62,0,word_split_candidate_unverified
+V12_P_2977,V12,video_12.mp4,P,3,3,ARP,25,29.767,31.0,1.233,37,0,word_split_candidate_unverified
+V13_TODAY_1150,V13,video_13.mp4,TODAY,1,1,Today,10,11.5,14.5,3.0,91,91,word_split_candidate_unverified
+V13_TODAY_1600,V13,video_13.mp4,TODAY,1,1,Today,12,16.0,19.5,3.5,106,59,word_split_candidate_unverified
+V13_TOMORROW_2000,V13,video_13.mp4,TOMORROW,1,1,Tomorrow,13,20.0,25.5,5.5,166,0,word_split_candidate_unverified
+V13_YESTERDAY_2700,V13,video_13.mp4,YESTERDAY,1,1,Yesterday,15,27.0,32.0,5.0,151,1,word_split_candidate_unverified
+V13_THANKS_3350,V13,video_13.mp4,THANKS,1,1,Thanks,17,33.5,33.85,0.35,10,0,word_split_candidate_unverified
+V14_YOU_0400,V14,video_14.mp4,YOU,1,1,YOU,7,4.0,4.35,0.35,11,0,word_split_candidate_unverified
+V14_DAYS_0450,V14,video_14.mp4,DAYS,1,1,DAYS,8,4.5,7.0,2.5,65,51,word_split_candidate_unverified
+V14_MONDAY_0950,V14,video_14.mp4,MONDAY,1,1,MONDAY,10,9.5,18.0,8.5,256,0,word_split_candidate_unverified
+V14_TUESDAY_1850,V14,video_14.mp4,TUESDAY,1,1,TUESDAY,15,18.5,26.5,8.0,241,0,word_split_candidate_unverified
+V14_WEDNESDAY_2700,V14,video_14.mp4,WEDNESDAY,1,1,WEDNESDAY,19,27.0,33.0,6.0,181,0,word_split_candidate_unverified
+V14_THURSDAY_3350,V14,video_14.mp4,THURSDAY,1,1,THURSDAY,22,33.5,39.5,6.0,181,0,word_split_candidate_unverified
+V14_FRIDAY_4000,V14,video_14.mp4,FRIDAY,1,1,FRIDAY,26,40.0,46.0,6.0,181,0,word_split_candidate_unverified
+V14_SATURDAY_4650,V14,video_14.mp4,SATURDAY,1,1,SATURDAY,31,46.5,52.0,5.5,166,0,word_split_candidate_unverified
+V14_SUNDAY_5250,V14,video_14.mp4,SUNDAY,1,1,SUNDAY,38,52.5,55.5,3.0,91,91,word_split_candidate_unverified
+V15_TODAY_0300,V15,video_15.mp4,TODAY,1,1,Today,6,3.0,3.35,0.35,6,4,word_split_candidate_unverified
+V15_0_1050,V15,video_15.mp4,0,1,1,0,18,10.5,13.5,3.0,91,0,word_split_candidate_unverified
+V15_1_1400,V15,video_15.mp4,1,1,1,1,25,14.0,15.5,1.5,46,6,word_split_candidate_unverified
+V15_2_1600,V15,video_15.mp4,2,1,1,2,30,16.0,17.5,1.5,46,0,word_split_candidate_unverified
+V15_3_1800,V15,video_15.mp4,3,1,1,3,34,18.0,21.0,3.0,91,0,word_split_candidate_unverified
+V15_4_2150,V15,video_15.mp4,4,1,1,4,41,21.5,23.5,2.0,61,0,word_split_candidate_unverified
+V15_5_2400,V15,video_15.mp4,5,1,1,5,45,24.0,26.0,2.0,61,2,word_split_candidate_unverified
+V15_6_2650,V15,video_15.mp4,6,1,1,6,49,26.5,29.5,3.0,91,76,word_split_candidate_unverified
+V15_7_3000,V15,video_15.mp4,7,1,1,7,56,30.0,33.5,3.5,106,22,word_split_candidate_unverified
+V15_8_3400,V15,video_15.mp4,8,1,1,8,64,34.0,37.5,3.5,106,3,word_split_candidate_unverified
+V15_9_3800,V15,video_15.mp4,9,1,1,9,72,38.0,39.5,1.5,46,1,word_split_candidate_unverified
+V15_10_4000,V15,video_15.mp4,10,1,1,10,77,40.0,42.0,2.0,61,0,word_split_candidate_unverified
+V15_0_4250,V15,video_15.mp4,0,1,1,0,84,42.5,43.5,1.0,31,0,word_split_candidate_unverified
+V15_1_4400,V15,video_15.mp4,1,1,1,1,89,44.0,44.5,0.5,16,0,word_split_candidate_unverified
+V15_3_4600,V15,video_15.mp4,3,1,1,3,93,46.0,46.5,0.5,16,0,word_split_candidate_unverified
+V15_4_4700,V15,video_15.mp4,4,1,1,4,96,47.0,47.5,0.5,16,0,word_split_candidate_unverified
+V15_5_4800,V15,video_15.mp4,5,1,1,5,98,48.0,48.5,0.5,16,14,word_split_candidate_unverified
+V15_6_4900,V15,video_15.mp4,6,1,1,6,100,49.0,49.5,0.5,16,12,word_split_candidate_unverified
+V15_8_5150,V15,video_15.mp4,8,1,1,8,106,51.5,52.0,0.5,16,0,word_split_candidate_unverified
+V15_10_5350,V15,video_15.mp4,10,1,1,10,112,53.5,54.0,0.5,16,8,word_split_candidate_unverified
+V16_TODAY_0300,V16,video_16.mp4,TODAY,1,1,Today,8,3.0,4.0,1.0,23,0,word_split_candidate_unverified
+V16_HAPPY_1152,V16,video_16.mp4,HAPPY,1,1,Happy,18,11.52,20.16,8.64,217,217,word_split_candidate_unverified
+V16_SAD_2100,V16,video_16.mp4,SAD,1,1,Sad,28,21.0,27.0,6.0,151,150,word_split_candidate_unverified
+V16_SAD_2112,V16,video_16.mp4,SAD,1,1,MANAd Sad,29,21.12,22.08,0.96,25,24,word_split_candidate_unverified
+V16_SAD_2496,V16,video_16.mp4,SAD,1,1,ANA Sad,33,24.96,25.31,0.35,9,9,word_split_candidate_unverified
+V16_ANGRY_2736,V16,video_16.mp4,ANGRY,1,1,Angry,34,27.36,34.08,6.72,169,167,word_split_candidate_unverified
+V16_ANGRY_2800,V16,video_16.mp4,ANGRY,1,1,AJA Angry,36,28.0,28.35,0.35,9,9,word_split_candidate_unverified
+V16_ANGRY_3500,V16,video_16.mp4,ANGRY,1,1,IANAO Angry,40,35.0,35.35,0.35,9,9,word_split_candidate_unverified
+V16_ANGRY_3600,V16,video_16.mp4,ANGRY,1,1,Angry,41,36.0,36.35,0.35,9,8,word_split_candidate_unverified
+V16_SHOCKED_3648,V16,video_16.mp4,SHOCKED,1,1,Shocked,42,36.48,39.36,2.88,73,54,word_split_candidate_unverified
+V16_SHOCKED_4080,V16,video_16.mp4,SHOCKED,1,1,Shocked,45,40.8,45.12,4.32,109,77,word_split_candidate_unverified
+V16_SCARED_4560,V16,video_16.mp4,SCARED,1,1,Scared,49,45.6,50.88,5.28,133,123,word_split_candidate_unverified
+V17_M_0400,V17,video_17.mp4,M,1,1,M,7,4.0,14.5,10.5,316,107,word_split_candidate_unverified
+V17_M_1500,V17,video_17.mp4,M,1,2,M For,14,15.0,15.433,0.433,13,0,word_split_candidate_unverified
+V17_FOR_1543,V17,video_17.mp4,FOR,2,2,M For,14,15.433,15.7,0.267,8,0,word_split_candidate_unverified
+V17_M_1600,V17,video_17.mp4,M,1,3,M For MANGO,16,16.0,16.267,0.267,9,0,word_split_candidate_unverified
+V17_FOR_1627,V17,video_17.mp4,FOR,2,3,M For MANGO,16,16.267,16.7,0.433,13,0,word_split_candidate_unverified
+V17_MANGO_1670,V17,video_17.mp4,MANGO,3,3,M For MANGO,16,16.7,17.05,0.35,11,0,word_split_candidate_unverified
+V17_M_1750,V17,video_17.mp4,M,1,1,M,19,17.5,20.0,2.5,76,0,word_split_candidate_unverified
+V17_M_2050,V17,video_17.mp4,M,1,2,M For,23,20.5,20.9,0.4,13,0,word_split_candidate_unverified
+V17_FOR_2090,V17,video_17.mp4,FOR,2,2,M For,23,20.9,21.2,0.3,10,0,word_split_candidate_unverified
+V17_M_2150,V17,video_17.mp4,M,1,3,M For MANGO,24,21.5,21.8,0.3,10,0,word_split_candidate_unverified
+V17_FOR_2180,V17,video_17.mp4,FOR,2,3,M For MANGO,24,21.8,22.233,0.433,13,0,word_split_candidate_unverified
+V17_MANGO_2223,V17,video_17.mp4,MANGO,3,3,M For MANGO,24,22.233,22.55,0.317,10,0,word_split_candidate_unverified
+V17_N_2350,V17,video_17.mp4,N,1,1,N,28,23.5,28.0,4.5,136,0,word_split_candidate_unverified
+V17_N_2850,V17,video_17.mp4,N,1,2,N For,30,28.5,29.067,0.567,18,0,word_split_candidate_unverified
+V17_FOR_2907,V17,video_17.mp4,FOR,2,2,N For,30,29.067,30.0,0.933,26,2,word_split_candidate_unverified
+V17_FOR_3050,V17,video_17.mp4,FOR,1,2,For NOSE,33,30.5,30.933,0.433,13,0,word_split_candidate_unverified
+V17_NOSE_3093,V17,video_17.mp4,NOSE,2,2,For NOSE,33,30.933,31.2,0.267,9,0,word_split_candidate_unverified
+V17_N_3300,V17,video_17.mp4,N,1,1,N,35,33.0,35.0,2.0,61,0,word_split_candidate_unverified
+V17_N_3550,V17,video_17.mp4,N,1,2,N For,38,35.5,35.767,0.267,9,0,word_split_candidate_unverified
+V17_FOR_3577,V17,video_17.mp4,FOR,2,2,N For,38,35.767,36.2,0.433,13,1,word_split_candidate_unverified
+V17_N_3600,V17,video_17.mp4,N,1,3,N For NOSE,39,36.0,36.433,0.433,13,0,word_split_candidate_unverified
+V17_FOR_3643,V17,video_17.mp4,FOR,2,3,N For NOSE,39,36.433,36.767,0.334,11,0,word_split_candidate_unverified
+V17_NOSE_3677,V17,video_17.mp4,NOSE,3,3,N For NOSE,39,36.767,37.05,0.283,8,0,word_split_candidate_unverified
+V17_O_4050,V17,video_17.mp4,O,1,2,0 For,41,40.5,40.833,0.333,10,0,word_split_candidate_unverified
+V17_FOR_4083,V17,video_17.mp4,FOR,2,2,0 For,41,40.833,41.2,0.367,12,0,word_split_candidate_unverified
+V17_O_4150,V17,video_17.mp4,O,1,3,O For ORANGE,42,41.5,41.867,0.367,12,0,word_split_candidate_unverified
+V17_FOR_4187,V17,video_17.mp4,FOR,2,3,O For ORANGE,42,41.867,42.6,0.733,22,0,word_split_candidate_unverified
+V17_ORANGE_4260,V17,video_17.mp4,ORANGE,3,3,O For ORANGE,42,42.6,43.0,0.4,13,0,word_split_candidate_unverified
+V17_O_4500,V17,video_17.mp4,O,1,2,0 For,45,45.0,45.267,0.267,9,0,word_split_candidate_unverified
+V17_FOR_4527,V17,video_17.mp4,FOR,2,2,0 For,45,45.267,45.7,0.433,13,0,word_split_candidate_unverified
+V17_O_4600,V17,video_17.mp4,O,1,3,0 For ORANGE,46,46.0,46.333,0.333,10,0,word_split_candidate_unverified
+V17_FOR_4633,V17,video_17.mp4,FOR,2,3,0 For ORANGE,46,46.333,46.767,0.434,14,0,word_split_candidate_unverified
+V17_ORANGE_4677,V17,video_17.mp4,ORANGE,3,3,0 For ORANGE,46,46.767,47.05,0.283,8,0,word_split_candidate_unverified
+V17_P_4750,V17,video_17.mp4,P,1,1,P,47,47.5,55.0,7.5,226,0,word_split_candidate_unverified
+V17_P_5550,V17,video_17.mp4,P,1,2,P For,51,55.5,55.867,0.367,12,0,word_split_candidate_unverified
+V17_FOR_5587,V17,video_17.mp4,FOR,2,2,P For,51,55.867,56.2,0.333,10,1,word_split_candidate_unverified
+V17_P_5600,V17,video_17.mp4,P,1,3,P For PEN,52,56.0,56.433,0.433,13,7,word_split_candidate_unverified
+V17_FOR_5643,V17,video_17.mp4,FOR,2,3,P For PEN,52,56.433,57.067,0.634,20,8,word_split_candidate_unverified
+V17_PEN_5707,V17,video_17.mp4,PEN,3,3,P For PEN,52,57.067,57.5,0.433,13,12,word_split_candidate_unverified
+V17_P_5800,V17,video_17.mp4,P,1,1,P,55,58.0,64.5,6.5,196,2,word_split_candidate_unverified
+V17_P_6500,V17,video_17.mp4,P,1,2,P For,58,65.0,65.3,0.3,10,0,word_split_candidate_unverified
+V17_FOR_6530,V17,video_17.mp4,FOR,2,2,P For,58,65.3,65.7,0.4,13,0,word_split_candidate_unverified
+V17_P_6600,V17,video_17.mp4,P,1,3,P For PEN,62,66.0,66.367,0.367,12,0,word_split_candidate_unverified
+V17_FOR_6637,V17,video_17.mp4,FOR,2,3,P For PEN,62,66.367,66.733,0.366,10,2,word_split_candidate_unverified
+V17_PEN_6673,V17,video_17.mp4,PEN,3,3,P For PEN,62,66.733,67.05,0.317,10,3,word_split_candidate_unverified
+V17_YOU_7000,V17,video_17.mp4,YOU,1,1,You,70,70.0,70.35,0.35,11,0,word_split_candidate_unverified
+V17_YOU_7050,V17,video_17.mp4,YOU,1,2,You Matter,72,70.5,71.133,0.633,19,3,word_split_candidate_unverified
+V17_MATTER_7113,V17,video_17.mp4,MATTER,2,2,You Matter,72,71.133,72.0,0.867,27,27,word_split_candidate_unverified
+V17_YOU_7250,V17,video_17.mp4,YOU,1,1,You,76,72.5,73.5,1.0,31,1,word_split_candidate_unverified
+V17_YOU_7400,V17,video_17.mp4,YOU,1,2,You MATTER,81,74.0,74.267,0.267,9,9,word_split_candidate_unverified
+V17_MATTER_7427,V17,video_17.mp4,MATTER,2,2,You MATTER,81,74.267,74.7,0.433,13,10,word_split_candidate_unverified

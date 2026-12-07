@@ -51,8 +51,8 @@ def _get_detector():
                 base_options=mp_python.BaseOptions(model_asset_path=TASK_MODEL_PATH),
                 running_mode=vision.RunningMode.IMAGE,
                 num_hands=1,
-                min_hand_detection_confidence=0.65,
-                min_hand_presence_confidence=0.65,
+                min_hand_detection_confidence=0.72,
+                min_hand_presence_confidence=0.72,
             )
             detector = vision.HandLandmarker.create_from_options(options)
             _detector_type = "tasks"
@@ -67,7 +67,7 @@ def _get_detector():
             hands = mp.solutions.hands.Hands(
                 static_image_mode=True,
                 max_num_hands=1,
-                min_detection_confidence=0.65,
+                min_detection_confidence=0.72,
             )
             _detector_type = "solutions"
             _detector_instance = hands
@@ -96,8 +96,8 @@ def _get_two_hand_detector():
                 base_options=mp_python.BaseOptions(model_asset_path=TASK_MODEL_PATH),
                 running_mode=vision.RunningMode.IMAGE,
                 num_hands=2,
-                min_hand_detection_confidence=0.65,
-                min_hand_presence_confidence=0.65,
+                min_hand_detection_confidence=0.72,
+                min_hand_presence_confidence=0.72,
             )
             detector = vision.HandLandmarker.create_from_options(options)
             _two_hand_detector_type = "tasks"
@@ -112,7 +112,7 @@ def _get_two_hand_detector():
             hands = mp.solutions.hands.Hands(
                 static_image_mode=True,
                 max_num_hands=2,
-                min_detection_confidence=0.65,
+                min_detection_confidence=0.72,
             )
             _two_hand_detector_type = "solutions"
             _two_hand_detector_instance = hands
@@ -147,17 +147,20 @@ def decode_base64_image(image_b64: str) -> Optional[np.ndarray]:
 def is_valid_hand_landmarks(
     coords_21x3: np.ndarray,
     score: Optional[float] = None,
-    min_score: float = 0.65,
+    min_score: float = 0.72,
 ) -> bool:
     """
     Validate extracted 21x3 hand landmarks against empirical anatomy & frame bounds
-    so clothing folds, neck/collar shadows, and background edges are rejected.
+    so clothing folds, shirts, bottles, neck/collar shadows, and background edges are rejected.
     """
     if score is not None and (not math.isfinite(score) or score < min_score):
         return False
 
     pts = np.asarray(coords_21x3, dtype=np.float32)
     if pts.shape != (21, 3) or not np.all(np.isfinite(pts)):
+        return False
+
+    if float(np.max(np.abs(pts[:, 2]))) > 0.90:
         return False
 
     xs = pts[:, 0]
@@ -170,21 +173,40 @@ def is_valid_hand_landmarks(
     bbox_h = float(ys.max() - ys.min())
     bbox_min = min(bbox_w, bbox_h)
     bbox_max = max(bbox_w, bbox_h)
-    if bbox_max < 0.04 or bbox_max > 0.78 or bbox_min < 0.015:
+    if bbox_max < 0.04 or bbox_max > 0.78 or bbox_min < 0.020:
         return False
-    if bbox_max / max(bbox_min, 1e-5) > 6.5:
+    if bbox_max / max(bbox_min, 1e-5) > 5.8:
         return False
 
     palm_3d = float(np.linalg.norm(pts[9] - pts[0]))
-    if not math.isfinite(palm_3d) or palm_3d < 0.022 or palm_3d > 0.50:
+    if not math.isfinite(palm_3d) or palm_3d < 0.024 or palm_3d > 0.50:
+        return False
+
+    # Reject collapsed vertical bottle/cup edges or stretched shirt creases
+    palm_width = float(np.linalg.norm(pts[5] - pts[17]))
+    knuckle_ridge = float(
+        np.linalg.norm(pts[5] - pts[9])
+        + np.linalg.norm(pts[9] - pts[13])
+        + np.linalg.norm(pts[13] - pts[17])
+    )
+    if palm_width < palm_3d * 0.30 or palm_width > palm_3d * 1.55:
+        return False
+    if knuckle_ridge < palm_3d * 0.38 or knuckle_ridge > palm_3d * 1.80:
         return False
 
     chains = ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12), (13, 14, 15, 16), (17, 18, 19, 20))
-    total_chain = sum(
-        float(np.linalg.norm(pts[b] - pts[a]) + np.linalg.norm(pts[c] - pts[b]) + np.linalg.norm(pts[d] - pts[c]))
-        for a, b, c, d in chains
-    )
-    if (total_chain / 5.0) < palm_3d * 0.35:
+    total_chain = 0.0
+    valid_chains = 0
+    for a, b, c, d in chains:
+        clen = float(
+            np.linalg.norm(pts[b] - pts[a])
+            + np.linalg.norm(pts[c] - pts[b])
+            + np.linalg.norm(pts[d] - pts[c])
+        )
+        total_chain += clen
+        if palm_3d * 0.40 <= clen <= palm_3d * 2.65:
+            valid_chains += 1
+    if (total_chain / 5.0) < palm_3d * 0.40 or valid_chains < 3:
         return False
 
     return True
@@ -369,6 +391,20 @@ def extract_two_hands_from_image(
 
         if left_pts is None and right_pts is None:
             return None
+
+        # Prevent simultaneous phantom co-detection (e.g., shirt/bottle beside real hand)
+        if left_pts is not None and right_pts is not None:
+            l_palm = max(float(np.linalg.norm(left_pts[9] - left_pts[0])), 1e-4)
+            r_palm = max(float(np.linalg.norm(right_pts[9] - right_pts[0])), 1e-4)
+            ratio = l_palm / r_palm
+            center_dist = float(np.linalg.norm(left_pts[9] - right_pts[9]))
+            if ratio < 0.50 or ratio > 2.0 or center_dist < min(l_palm, r_palm) * 0.42:
+                # Keep the larger/more coherent foreground hand only
+                if l_palm >= r_palm:
+                    right_pts = None
+                else:
+                    left_pts = None
+
         return left_pts, right_pts
     except Exception as e:
         logger.error(f"Two-hand landmark extraction error: {e}")

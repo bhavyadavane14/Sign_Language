@@ -185,7 +185,7 @@ export function isValidDetectedHand(
     return false;
   }
 
-  if (typeof handednessScore === 'number' && (!Number.isFinite(handednessScore) || handednessScore < 0.68)) {
+  if (typeof handednessScore === 'number' && (!Number.isFinite(handednessScore) || handednessScore < 0.78)) {
     return false;
   }
 
@@ -201,7 +201,7 @@ export function isValidDetectedHand(
       return false;
     }
     const z = Number.isFinite(pt.z) ? pt.z : 0;
-    if (Math.abs(z) > 1.5) return false;
+    if (Math.abs(z) > 0.85) return false;
     if (pt.x >= -0.05 && pt.x <= 1.05 && pt.y >= -0.05 && pt.y <= 1.05) {
       inFrameCount += 1;
     }
@@ -220,11 +220,11 @@ export function isValidDetectedHand(
   const bboxH = maxY - minY;
   const bboxMin = Math.min(bboxW, bboxH);
   const bboxMax = Math.max(bboxW, bboxH);
-  if (bboxMax < 0.045 || bboxMax > 0.75 || bboxMin < 0.018) {
+  if (bboxMax < 0.045 || bboxMax > 0.75 || bboxMin < 0.022) {
     return false;
   }
   const aspect = bboxMax / Math.max(bboxMin, 1e-5);
-  if (aspect > 6.5) {
+  if (aspect > 5.8) {
     return false;
   }
 
@@ -234,7 +234,25 @@ export function isValidDetectedHand(
     return false;
   }
 
-  // Anatomical finger bone chains: prevent degenerate points clustered in one spot
+  // Palm width & knuckle ridge coherence: rejects vertical bottles, cups, poles, and thin shirt folds
+  const palmWidth = dist(hand[5], hand[17]);
+  const knuckleRidge = dist(hand[5], hand[9]) + dist(hand[9], hand[13]) + dist(hand[13], hand[17]);
+  if (palmWidth < palmScale * 0.34 || palmWidth > palmScale * 1.45) {
+    return false;
+  }
+  if (knuckleRidge < palmScale * 0.42 || knuckleRidge > palmScale * 1.65) {
+    return false;
+  }
+
+  // Wrist-to-knuckle distance consistency across all four finger MCPs
+  for (const mcpIdx of [5, 9, 13, 17]) {
+    const dMcp = dist(hand[0], hand[mcpIdx]);
+    if (dMcp < palmScale * 0.50 || dMcp > palmScale * 1.48) {
+      return false;
+    }
+  }
+
+  // Anatomical finger bone chains: prevent degenerate points, bottle edges, or clothing blobs
   const chains: [number, number, number, number][] = [
     [1, 2, 3, 4],
     [5, 6, 7, 8],
@@ -243,15 +261,94 @@ export function isValidDetectedHand(
     [17, 18, 19, 20],
   ];
   let totalFingerLen = 0;
+  let validChains = 0;
   for (const [a, b, c, d] of chains) {
-    totalFingerLen += dist(hand[a], hand[b]) + dist(hand[b], hand[c]) + dist(hand[c], hand[d]);
+    const len = dist(hand[a], hand[b]) + dist(hand[b], hand[c]) + dist(hand[c], hand[d]);
+    totalFingerLen += len;
+    if (len >= palmScale * 0.42 && len <= palmScale * 2.60) {
+      validChains += 1;
+    }
   }
   const meanFingerLen = totalFingerLen / chains.length;
-  if (meanFingerLen < palmScale * 0.35) {
+  if (meanFingerLen < palmScale * 0.42 || validChains < 3) {
     return false;
   }
 
   return true;
+}
+
+export interface PlausibleHandEntry {
+  landmarks: HandLandmark[];
+  handedness?: string;
+  score?: number;
+}
+
+/**
+ * Multi-hand co-detection filter: prevents simultaneous false detections on
+ * shirts, collars, bottles, cups, or background textures while a real hand signs.
+ */
+export function filterPlausibleHands(
+  rawHands: HandLandmark[][],
+  rawHandedness: Array<{ label?: string; score?: number }> = []
+): PlausibleHandEntry[] {
+  if (!Array.isArray(rawHands) || rawHands.length === 0) return [];
+
+  const candidates: Array<PlausibleHandEntry & { palmScale: number }> = [];
+  for (let i = 0; i < rawHands.length; i++) {
+    const hand = rawHands[i];
+    const meta = rawHandedness[i];
+    const score = typeof meta?.score === 'number' ? meta.score : undefined;
+    if (!isValidDetectedHand(hand, score)) continue;
+    candidates.push({
+      landmarks: hand,
+      handedness: meta?.label || undefined,
+      score,
+      palmScale: dist(hand[0], hand[9]),
+    });
+  }
+
+  if (candidates.length <= 1) {
+    return candidates.map(({ landmarks, handedness, score }) => ({ landmarks, handedness, score }));
+  }
+
+  // Keep highest-confidence real hand as primary anchor
+  candidates.sort((a, b) => (b.score ?? 0.9) - (a.score ?? 0.9));
+  const primary = candidates[0];
+  const accepted: PlausibleHandEntry[] = [
+    { landmarks: primary.landmarks, handedness: primary.handedness, score: primary.score },
+  ];
+
+  for (let i = 1; i < candidates.length; i++) {
+    const sec = candidates[i];
+    if (typeof sec.score === 'number' && sec.score < 0.84) {
+      continue;
+    }
+    const scaleRatio = sec.palmScale / Math.max(primary.palmScale, 1e-4);
+    if (scaleRatio < 0.55 || scaleRatio > 1.82) {
+      continue;
+    }
+    // Reject duplicate lock on same hand/sleeve or overlapping background object
+    const centerDist = dist(sec.landmarks[9], primary.landmarks[9]);
+    if (centerDist < primary.palmScale * 0.45) {
+      continue;
+    }
+    // Reject identical-handedness phantom secondary lock (e.g., bottle/shirt next to right hand)
+    if (
+      primary.handedness &&
+      sec.handedness &&
+      primary.handedness === sec.handedness &&
+      (primary.score ?? 1) - (sec.score ?? 1) > 0.08
+    ) {
+      continue;
+    }
+    // Reject stationary torso/collar phantom below bottom border
+    if (sec.landmarks[0].y > 0.86 && sec.landmarks[12].y > sec.landmarks[0].y - 0.15 * sec.palmScale) {
+      continue;
+    }
+    accepted.push({ landmarks: sec.landmarks, handedness: sec.handedness, score: sec.score });
+  }
+
+  return accepted;
 }
 
 /**

@@ -5,6 +5,7 @@ import { AppProvider } from './context/AppContext';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Translator from './pages/Translator';
+import SignAvatar from './pages/SignAvatar';
 import ISLLearning from './pages/ISLLearning';
 import LearnFromHere from './pages/LearnFromHere';
 import Profile from './pages/Profile';
@@ -72,6 +73,9 @@ export default function App() {
               {/* Screen 4 & Screen 5: Home / Live ISL Detection & Translation Output */}
               <Route path="/translator" element={<Translator />} />
               <Route path="/dashboard" element={<Translator />} />
+
+              {/* Speech to Sign Human Avatar (17-video motion library) */}
+              <Route path="/sign-avatar" element={<SignAvatar />} />
 
               {/* Learn From Here: Model Training Videos */}
               <Route path="/learn-from-here" element={<LearnFromHere />} />

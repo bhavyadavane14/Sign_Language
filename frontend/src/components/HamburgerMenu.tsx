@@ -23,6 +23,12 @@ export default function HamburgerMenu({ isOpen, onClose, onOpenAssistant }: Hamb
 
   const navLinks = [
     { label: 'Home', icon: Home, path: '/translator' },
+    { 
+      label: 'Sign Avatar', 
+      icon: Sparkles, 
+      path: '/sign-avatar',
+      badge: 'Speech → Sign'
+    },
     { label: 'Profile', icon: User, path: '/profile' },
     { 
       label: 'Learn From Here', 

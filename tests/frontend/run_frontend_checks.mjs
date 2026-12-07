@@ -160,7 +160,9 @@ test('Hand detection enforces full model complexity, confidence gates, and anato
   const hookSrc = readSrc('hooks/useMediaPipeHands.ts');
   const recSrc = readSrc('services/handGestureRecognizer.ts');
   assert.ok(recSrc.includes('isValidDetectedHand'));
-  assert.ok(recSrc.includes('handednessScore < 0.68'));
+  assert.ok(recSrc.includes('filterPlausibleHands'));
+  assert.ok(recSrc.includes('handednessScore < 0.78'));
+  assert.ok(hookSrc.includes('filterPlausibleHands'));
   assert.ok(hookSrc.includes('modelComplexity: 1'));
   assert.ok(hookSrc.includes('minDetectionConfidence: 0.72'));
   assert.ok(hookSrc.includes('minTrackingConfidence: 0.68'));
@@ -395,4 +397,57 @@ test('recognizeHandGesture is scale-invariant, avoids false labels, and handles 
   // Neutral / resting / inverted hands return null instead of guessing wrong signs
   assert.equal(recognizeHandGesture([makeHand({ restingLow: true, thumbMode: 'side' })]).sign, null);
   assert.equal(recognizeHandGesture([makeHand({ invert: true, thumbMode: 'tucked' })]).sign, null);
+});
+
+test('Anti-shirt & anti-bottle filter blocks simultaneous object detections alongside a real hand', () => {
+  const { isValidDetectedHand, filterPlausibleHands } = loadGestureRecognizerModule();
+
+  const realHello = makeHand({
+    wrist: [0.55, 0.66],
+    scale: 0.15,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    spread: 0.24,
+    thumbMode: 'out',
+  });
+
+  // Thin vertical cylinder/bottle contour: palm width collapsed < 0.25 * palmScale
+  const bottlePhantom = makeHand({
+    wrist: [0.22, 0.72],
+    scale: 0.16,
+    ext: { index: true, middle: true, ring: true, pinky: true },
+    spread: 0.02,
+    thumbMode: 'tucked',
+  });
+  for (const i of [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
+    bottlePhantom[i].x = 0.22 + (bottlePhantom[i].x - 0.22) * 0.12;
+  }
+  assert.equal(isValidDetectedHand(bottlePhantom, 0.92), false);
+
+  // Low-confidence shirt fold beside a valid hand
+  const shirtFold = makeHand({ wrist: [0.25, 0.89], scale: 0.12, thumbMode: 'side' });
+  assert.equal(isValidDetectedHand(shirtFold, 0.73), false);
+
+  // Even if a secondary phantom has plausible single-hand shape, co-detection filter blocks weak/stationary/mismatched phantom
+  const secondaryShirtPhantom = makeHand({ wrist: [0.25, 0.90], scale: 0.12, thumbMode: 'side' });
+  const filtered = filterPlausibleHands(
+    [realHello, secondaryShirtPhantom],
+    [
+      { label: 'Right', score: 0.96 },
+      { label: 'Right', score: 0.80 },
+    ]
+  );
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].handedness, 'Right');
+});
+
+test('Hamburger menu includes Speech-to-Sign Human Avatar page grounded in 17-video library', () => {
+  const menuSrc = readSrc('components/HamburgerMenu.tsx');
+  const appSrc = readSrc('App.tsx');
+  const avatarPageSrc = readSrc('pages/SignAvatar.tsx');
+  assert.ok(menuSrc.includes('/sign-avatar'));
+  assert.ok(menuSrc.includes('Sign Avatar'));
+  assert.ok(appSrc.includes('SignAvatar'));
+  assert.ok(appSrc.includes('/sign-avatar'));
+  assert.ok(avatarPageSrc.includes('avatarSignLibrary.json'));
+  assert.ok(avatarPageSrc.includes('SpeechRecognition'));
 });

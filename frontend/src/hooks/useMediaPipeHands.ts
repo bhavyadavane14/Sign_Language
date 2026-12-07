@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { 
   HandLandmark, 
   drawSignXReticle, 
-  isValidDetectedHand,
+  filterPlausibleHands,
   recognizeHandGesture 
 } from '../services/handGestureRecognizer';
 import { translatorService } from '../services/translatorService';
@@ -213,21 +213,10 @@ export function useMediaPipeHands(
             canvas.height = h;
           }
 
-          // Strict multi-stage validation: handedness confidence + anatomical geometry
-          const rawHands = results.multiHandLandmarks || [];
-          const rawHandedness = results.multiHandedness || [];
-          const validEntries: Array<{ landmarks: HandLandmark[]; handedness?: string }> = [];
-          for (let idx = 0; idx < rawHands.length; idx++) {
-            const handPts = rawHands[idx] as HandLandmark[];
-            const handedMeta = rawHandedness[idx];
-            const score = typeof handedMeta?.score === 'number' ? handedMeta.score : undefined;
-            if (isValidDetectedHand(handPts, score)) {
-              validEntries.push({
-                landmarks: handPts,
-                handedness: handedMeta?.label || undefined,
-              });
-            }
-          }
+          // Strict multi-stage validation: handedness confidence, anatomy & anti-shirt/bottle co-detection guard
+          const rawHands = (results.multiHandLandmarks || []) as HandLandmark[][];
+          const rawHandedness = (results.multiHandedness || []) as Array<{ label?: string; score?: number }>;
+          const validEntries = filterPlausibleHands(rawHands, rawHandedness);
 
           // Consecutive entry confirmation prevents 1-frame clothing/background blips
           if (validEntries.length > 0) {

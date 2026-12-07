@@ -169,3 +169,15 @@ def test_scenario_8_hand_entering_and_leaving_resets_stale_sequence() -> None:
     for _ in range(4):
         assert tbuf.push_frame(zero_feat, hand_detected=False) == 6
     assert tbuf.push_frame(zero_feat, hand_detected=False) == 0
+
+
+def test_scenario_9_bottle_and_shirt_contours_rejected() -> None:
+    """Scenario 9: Narrow vertical bottle/cylinder contours & mismatched secondary objects are rejected."""
+    bottle = _make_hand_coords(scale=0.16, offset_x=0.35, offset_y=0.68)
+    # Collapse horizontal width like a vertical bottle silhouette while keeping vertical span
+    bottle[:, 0] = 0.35 + (bottle[:, 0] - 0.35) * 0.10
+    assert is_valid_hand_landmarks(bottle, score=0.92) is False
+
+    # Shirt/collar confidence below 0.72 is rejected even on plausible geometry
+    shirt = _make_hand_coords(scale=0.14, offset_x=0.5, offset_y=0.80)
+    assert is_valid_hand_landmarks(shirt, score=0.69) is False
